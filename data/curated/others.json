@@ -49,6 +49,21 @@
   ]
  },
  "special": {
+  "21": {
+   "641": {
+    "status": "event",
+    "note": "Transfert depuis Pokédex Dream Radar (3DS), Forme Totémique"
+   },
+   "642": {
+    "status": "event",
+    "note": "Transfert depuis Pokédex Dream Radar (3DS), Forme Totémique"
+   },
+   "645": {
+    "status": "event",
+    "note": "Transfert depuis Pokédex Dream Radar (3DS), Forme Totémique"
+   }
+  },
+  "22": "@21",
   "25": {
    "377": {
     "status": "unique",
@@ -75,14 +90,14 @@
     "label": "Légendaire",
     "note": "Rayquaza — Épisode Delta, Pilier Céleste (un seul exemplaire)"
    },
+   "385": {
+    "status": "event",
+    "note": "Jirachi : distribution événementielle"
+   },
    "386": {
     "status": "unique",
     "label": "Fabuleux",
     "note": "Deoxys — fin de l'Épisode Delta (un seul exemplaire)"
-   },
-   "385": {
-    "status": "event",
-    "note": "Jirachi : distribution événementielle"
    }
   },
   "26": {
@@ -111,26 +126,88 @@
     "label": "Légendaire",
     "note": "Rayquaza — Épisode Delta, Pilier Céleste (un seul exemplaire)"
    },
+   "385": {
+    "status": "event",
+    "note": "Jirachi : distribution événementielle"
+   },
    "386": {
     "status": "unique",
     "label": "Fabuleux",
     "note": "Deoxys — fin de l'Épisode Delta (un seul exemplaire)"
-   },
-   "385": {
-    "status": "event",
-    "note": "Jirachi : distribution événementielle"
    }
   },
   "37": {
-   "412": {
+   "150": {
     "status": "unique",
-    "label": "Arbre à Miel",
-    "note": "Cheniti — arbres à Miel (étaler du Miel et revenir plus tard)"
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Mewtwo — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Génétique (un seul exemplaire)"
    },
    "214": {
     "status": "unique",
     "label": "Arbre à Miel",
     "note": "Scarhino — arbres à Miel (rare)"
+   },
+   "251": {
+    "status": "event",
+    "note": "Celebi : pas de capture dans ce jeu, transfert depuis Pokémon HOME"
+   },
+   "377": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Regirock — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Guides (un seul exemplaire)"
+   },
+   "378": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Regice — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Guides (un seul exemplaire)"
+   },
+   "379": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Registeel — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Guides (un seul exemplaire)"
+   },
+   "380": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Latias — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Cœur (un seul exemplaire)"
+   },
+   "381": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Latios — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Cœur (un seul exemplaire)"
+   },
+   "382": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Kyogre — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Océans (un seul exemplaire)"
+   },
+   "383": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Groudon — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Continents (un seul exemplaire)"
+   },
+   "384": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Rayquaza — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Cieux (un seul exemplaire)"
+   },
+   "386": {
+    "status": "event",
+    "note": "Deoxys : pas de capture dans ce jeu, transfert depuis Pokémon HOME"
+   },
+   "412": {
+    "status": "unique",
+    "label": "Arbre à Miel",
+    "note": "Cheniti — arbres à Miel (étaler du Miel et revenir plus tard)"
    },
    "425": {
     "status": "unique",
@@ -141,6 +218,12 @@
     "status": "unique",
     "label": "Fixe",
     "note": "Spiritomb — Tour Perdue de la Route 209 avec la Clé de Voûte"
+   },
+   "479": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Fixe",
+    "note": "Motisma — télévision du Vieux Château, la nuit, après le Pokédex national (un seul exemplaire)"
    },
    "480": {
     "status": "unique",
@@ -162,21 +245,125 @@
     "label": "Légendaire",
     "note": "Dialga — Colonnade Lance, histoire principale (exclusif Diamant Étincelant)"
    },
+   "485": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Heatran — Mont Abrupt (un seul exemplaire)"
+   },
+   "486": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Regigigas — Temple Frimapic, avec Regirock, Regice et Registeel dans l'équipe (un seul exemplaire)"
+   },
+   "487": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Giratina — Grotte Retour (un seul exemplaire)"
+   },
+   "488": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Cresselia — errant dans Sinnoh (un seul exemplaire)"
+   },
+   "489": {
+    "status": "event",
+    "note": "Phione : Œuf de Manaphy (lui-même distribué par événement)"
+   },
    "490": {
     "status": "event",
     "note": "Manaphy : pas de capture directe en jeu (événement / transfert)"
+   },
+   "491": {
+    "status": "event",
+    "note": "Darkrai — Île Nouvellune, avec la Carte Membre (distribution événementielle)"
+   },
+   "492": {
+    "status": "event",
+    "note": "Shaymin — Paradis Fleuri, avec la Lettre de Chen (distribution événementielle)"
+   },
+   "493": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Fabuleux",
+    "note": "Arceus — Salle Originelle (version 1.3.0), avec une sauvegarde de Légendes Arceus dont l'histoire est terminée (un seul exemplaire)"
    }
   },
   "38": {
-   "412": {
+   "150": {
     "status": "unique",
-    "label": "Arbre à Miel",
-    "note": "Cheniti — arbres à Miel (étaler du Miel et revenir plus tard)"
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Mewtwo — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Génétique (un seul exemplaire)"
    },
    "214": {
     "status": "unique",
     "label": "Arbre à Miel",
     "note": "Scarhino — arbres à Miel (rare)"
+   },
+   "251": {
+    "status": "event",
+    "note": "Celebi : pas de capture dans ce jeu, transfert depuis Pokémon HOME"
+   },
+   "377": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Regirock — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Guides (un seul exemplaire)"
+   },
+   "378": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Regice — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Guides (un seul exemplaire)"
+   },
+   "379": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Registeel — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Guides (un seul exemplaire)"
+   },
+   "380": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Latias — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Cœur (un seul exemplaire)"
+   },
+   "381": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Latios — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Cœur (un seul exemplaire)"
+   },
+   "382": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Kyogre — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Océans (un seul exemplaire)"
+   },
+   "383": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Groudon — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Continents (un seul exemplaire)"
+   },
+   "384": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Rayquaza — Parc Rosa Rugosa (version 1.1.0, après la Ligue et le Pokédex national), avec la Tablette Cieux (un seul exemplaire)"
+   },
+   "386": {
+    "status": "event",
+    "note": "Deoxys : pas de capture dans ce jeu, transfert depuis Pokémon HOME"
+   },
+   "412": {
+    "status": "unique",
+    "label": "Arbre à Miel",
+    "note": "Cheniti — arbres à Miel (étaler du Miel et revenir plus tard)"
    },
    "425": {
     "status": "unique",
@@ -187,6 +374,12 @@
     "status": "unique",
     "label": "Fixe",
     "note": "Spiritomb — Tour Perdue de la Route 209 avec la Clé de Voûte"
+   },
+   "479": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Fixe",
+    "note": "Motisma — télévision du Vieux Château, la nuit, après le Pokédex national (un seul exemplaire)"
    },
    "480": {
     "status": "unique",
@@ -203,14 +396,56 @@
     "label": "Légendaire",
     "note": "Créfadet — Caverne du Lac Courage, après l'événement de la Colonnade Lance (un seul exemplaire)"
    },
-   "490": {
-    "status": "event",
-    "note": "Manaphy : pas de capture directe en jeu (événement / transfert)"
-   },
    "484": {
     "status": "unique",
     "label": "Légendaire",
     "note": "Palkia — Colonnade Lance, histoire principale (exclusif Perle Scintillante)"
+   },
+   "485": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Heatran — Mont Abrupt (un seul exemplaire)"
+   },
+   "486": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Regigigas — Temple Frimapic, avec Regirock, Regice et Registeel dans l'équipe (un seul exemplaire)"
+   },
+   "487": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Giratina — Grotte Retour (un seul exemplaire)"
+   },
+   "488": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Légendaire",
+    "note": "Cresselia — errant dans Sinnoh (un seul exemplaire)"
+   },
+   "489": {
+    "status": "event",
+    "note": "Phione : Œuf de Manaphy (lui-même distribué par événement)"
+   },
+   "490": {
+    "status": "event",
+    "note": "Manaphy : pas de capture directe en jeu (événement / transfert)"
+   },
+   "491": {
+    "status": "event",
+    "note": "Darkrai — Île Nouvellune, avec la Carte Membre (distribution événementielle)"
+   },
+   "492": {
+    "status": "event",
+    "note": "Shaymin — Paradis Fleuri, avec la Lettre de Chen (distribution événementielle)"
+   },
+   "493": {
+    "status": "unique",
+    "seg": 2,
+    "label": "Fabuleux",
+    "note": "Arceus — Salle Originelle (version 1.3.0), avec une sauvegarde de Légendes Arceus dont l'histoire est terminée (un seul exemplaire)"
    }
   },
   "39": {
@@ -249,10 +484,33 @@
     "label": "Légendaire",
     "note": "Regigigas — Temple de Frimapic, après l'histoire avec les trois Regis (un seul exemplaire)"
    },
+   "487": {
+    "status": "unique",
+    "label": "Légendaire",
+    "note": "Giratina — après l'histoire (un seul exemplaire)"
+   },
    "488": {
     "status": "unique",
     "label": "Légendaire",
     "note": "Cresselia — après l'histoire (un seul exemplaire)"
+   },
+   "490": {
+    "status": "unique",
+    "label": "Fabuleux",
+    "note": "Manaphy — requête après l'histoire (un seul exemplaire)"
+   },
+   "491": {
+    "status": "event",
+    "note": "Darkrai : bonus de sauvegarde de Diamant Étincelant / Perle Scintillante"
+   },
+   "492": {
+    "status": "event",
+    "note": "Shaymin : bonus de sauvegarde d'Épée / Bouclier"
+   },
+   "493": {
+    "status": "unique",
+    "label": "Fabuleux",
+    "note": "Arceus — après avoir terminé toutes les missions et le Pokédex (un seul exemplaire)"
    },
    "641": {
     "status": "unique",
@@ -273,46 +531,8 @@
     "status": "unique",
     "label": "Légendaire",
     "note": "Amovénus — requête après l'histoire, une fois les trois autres capturés (un seul exemplaire)"
-   },
-   "487": {
-    "status": "unique",
-    "label": "Légendaire",
-    "note": "Giratina — après l'histoire (un seul exemplaire)"
-   },
-   "493": {
-    "status": "unique",
-    "label": "Fabuleux",
-    "note": "Arceus — après avoir terminé toutes les missions et le Pokédex (un seul exemplaire)"
-   },
-   "490": {
-    "status": "unique",
-    "label": "Fabuleux",
-    "note": "Manaphy — requête après l'histoire (un seul exemplaire)"
-   },
-   "492": {
-    "status": "event",
-    "note": "Shaymin : bonus de sauvegarde d'Épée / Bouclier"
-   },
-   "491": {
-    "status": "event",
-    "note": "Darkrai : bonus de sauvegarde de Diamant Étincelant / Perle Scintillante"
    }
-  },
-  "21": {
-   "641": {
-    "status": "event",
-    "note": "Transfert depuis Pokédex Dream Radar (3DS), Forme Totémique"
-   },
-   "642": {
-    "status": "event",
-    "note": "Transfert depuis Pokédex Dream Radar (3DS), Forme Totémique"
-   },
-   "645": {
-    "status": "event",
-    "note": "Transfert depuis Pokédex Dream Radar (3DS), Forme Totémique"
-   }
-  },
-  "22": "@21"
+  }
  },
  "notes": {
   "25": [

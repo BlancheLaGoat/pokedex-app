@@ -1,13 +1,14 @@
 {
   "name": "pokedex-blanche",
   "productName": "Pokédex",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "description": "Pokédex de suivi par jeu : obtention, exclusivités, évolutions, talents, attaques, formes, shiny, routes.",
   "main": "main.js",
   "author": "BlancheLaGoat",
   "license": "MIT",
   "scripts": {
     "start": "electron .",
+    "test": "node --test test/",
     "dist": "electron-builder --win nsis",
     "data": "python tools/build_data.py ../pokeapi/data/v2/csv ../sprites_tree.txt data"
   },

@@ -191,9 +191,6 @@
       }
     ],
     "2": "@1",
-    "44": "@1",
-    "45": "@1",
-    "46": "@1",
     "3": [
       {
         "label": "Fossile du Mont Sélénite (un seul au choix)",
@@ -227,7 +224,10 @@
         ]
       }
     ],
-    "32": "@31"
+    "32": "@31",
+    "44": "@1",
+    "45": "@1",
+    "46": "@1"
   },
   "overrides": {
     "3": {
@@ -241,6 +241,20 @@
         "label": "Échange PNJ",
         "note": "Le Machopeur reçu au Souterrain (contre un Osselait) évolue aussitôt en Mackogneur : obtenable sans échange avec un autre joueur."
       }
+    },
+    "46": {
+      "76": {
+        "status": "unique",
+        "seg": 7,
+        "label": "Échange PNJ",
+        "note": "Le Gravalanch reçu au Labo Pokémon de Cramois'Île (contre un Kadabra) évolue aussitôt en Grolem : obtenable sans échange avec un autre joueur."
+      },
+      "94": {
+        "status": "unique",
+        "seg": 3,
+        "label": "Échange PNJ",
+        "note": "Le Spectrum reçu à Azuria (contre un Machopeur) évolue aussitôt en Ectoplasma : obtenable sans échange avec un autre joueur."
+      }
     }
   },
   "special": {
@@ -252,9 +266,6 @@
     },
     "2": "@1",
     "3": "@1",
-    "44": "@1",
-    "45": "@1",
-    "46": "@1",
     "31": {
       "151": {
         "status": "event",
@@ -269,16 +280,16 @@
         "note": "Évolution de Meltan dans Pokémon GO (400 Bonbons), puis transfert via le Parc GO"
       }
     },
-    "32": "@31"
+    "32": "@31",
+    "44": "@1",
+    "45": "@1",
+    "46": "@1"
   },
   "notes": {
     "1": [
       "Pokémon non enregistrés sur la Ball en 1re génération : pas de « Ball assortie » possible."
     ],
     "2": "@1",
-    "44": "@1",
-    "45": "@1",
-    "46": "@1",
     "3": [
       "Bulbizarre (Azuria, Pikachu doit être heureux), Salamèche (Route 24) et Carapuce (Carmin, après le Badge Foudre) sont offerts : les trois starters sont obtenables sans échange.",
       "Pokémon non enregistrés sur la Ball en 1re génération : pas de « Ball assortie » possible."
@@ -288,15 +299,13 @@
       "Les formes d'Alola s'obtiennent par échanges avec des PNJ (un exemplaire chacune).",
       "Pas d'œufs ni de talents dans Let's Go."
     ],
-    "32": "@31"
+    "32": "@31",
+    "44": "@1",
+    "45": "@1",
+    "46": "@1"
   },
   "npcTrades": {
-    "_info": "Échanges avec des PNJ : Pokémon à donner et étape minimale du lieu de l'échange.",
     "1": {
-      "122": {
-        "give": 63,
-        "seg": 3
-      },
       "29": {
         "give": 32,
         "seg": 3
@@ -305,55 +314,48 @@
         "give": 33,
         "seg": 3
       },
-      "124": {
-        "give": 61,
-        "seg": 2
-      },
       "83": {
         "give": 21,
         "seg": 3
       },
-      "108": {
-        "give": 80,
-        "seg": 5
+      "86": {
+        "give": 77,
+        "seg": 7
       },
       "101": {
         "give": 26,
         "seg": 7
       },
+      "108": {
+        "give": 80,
+        "seg": 5
+      },
       "114": {
         "give": 48,
         "seg": 7
       },
-      "86": {
-        "give": 77,
-        "seg": 7
+      "122": {
+        "give": 63,
+        "seg": 3
+      },
+      "124": {
+        "give": 61,
+        "seg": 2
       }
     },
     "2": "@1",
-    "44": "@1",
-    "45": "@1",
-    "46": "@1",
     "3": {
-      "122": {
-        "give": 35,
-        "seg": 3
-      },
-      "67": {
-        "give": 104,
-        "seg": 3
+      "47": {
+        "give": 114,
+        "seg": 5
       },
       "51": {
         "give": 108,
         "seg": 3
       },
-      "47": {
-        "give": 114,
-        "seg": 5
-      },
-      "112": {
-        "give": 55,
-        "seg": 7
+      "67": {
+        "give": 104,
+        "seg": 3
       },
       "87": {
         "give": 58,
@@ -362,7 +364,56 @@
       "89": {
         "give": 115,
         "seg": 7
+      },
+      "112": {
+        "give": 55,
+        "seg": 7
+      },
+      "122": {
+        "give": 35,
+        "seg": 3
       }
-    }
+    },
+    "44": "@1",
+    "45": "@1",
+    "46": {
+      "60": {
+        "give": 19,
+        "seg": 3
+      },
+      "75": {
+        "give": 64,
+        "seg": 7
+      },
+      "79": {
+        "give": 86,
+        "seg": 7
+      },
+      "83": {
+        "give": 16,
+        "seg": 3
+      },
+      "93": {
+        "give": 67,
+        "seg": 2
+      },
+      "98": {
+        "give": 58,
+        "seg": 7
+      },
+      "115": {
+        "give": 112,
+        "seg": 3
+      },
+      "122": {
+        "give": 39,
+        "seg": 3
+      },
+      "128": {
+        "give": 53,
+        "seg": 5
+      }
+    },
+    "_info": "Échanges avec des PNJ : Pokémon à donner et étape minimale du lieu de l'échange."
   }
 }

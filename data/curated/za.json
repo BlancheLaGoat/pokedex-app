@@ -25,11 +25,11 @@
  },
  "special": {
   "47": {
-   "383": {
+   "150": {
     "status": "event",
-    "note": "Pas de capture en jeu : échange ou transfert uniquement"
+    "note": "Mewtwo — Labo Lysandre, après activation par Cadeau Mystère (un seul exemplaire)"
    },
-   "382": {
+   "380": {
     "status": "event",
     "note": "Pas de capture en jeu : échange ou transfert uniquement"
    },
@@ -37,11 +37,15 @@
     "status": "event",
     "note": "Pas de capture en jeu : échange ou transfert uniquement"
    },
-   "380": {
+   "382": {
     "status": "event",
     "note": "Pas de capture en jeu : échange ou transfert uniquement"
    },
-   "491": {
+   "383": {
+    "status": "event",
+    "note": "Pas de capture en jeu : échange ou transfert uniquement"
+   },
+   "384": {
     "status": "event",
     "note": "Pas de capture en jeu : échange ou transfert uniquement"
    },
@@ -49,11 +53,7 @@
     "status": "event",
     "note": "Pas de capture en jeu : échange ou transfert uniquement"
    },
-   "649": {
-    "status": "event",
-    "note": "Pas de capture en jeu : échange ou transfert uniquement"
-   },
-   "647": {
+   "491": {
     "status": "event",
     "note": "Pas de capture en jeu : échange ou transfert uniquement"
    },
@@ -61,11 +61,35 @@
     "status": "event",
     "note": "Pas de capture en jeu : échange ou transfert uniquement"
    },
+   "639": {
+    "status": "event",
+    "note": "Pas de capture en jeu : échange ou transfert uniquement"
+   },
+   "640": {
+    "status": "event",
+    "note": "Pas de capture en jeu : échange ou transfert uniquement"
+   },
+   "647": {
+    "status": "event",
+    "note": "Pas de capture en jeu : échange ou transfert uniquement"
+   },
+   "648": {
+    "status": "event",
+    "note": "Pas de capture en jeu : échange ou transfert uniquement"
+   },
+   "649": {
+    "status": "event",
+    "note": "Pas de capture en jeu : échange ou transfert uniquement"
+   },
    "719": {
     "status": "event",
-    "note": "Cadeau Mystère (distribution)"
+    "note": "Diancie — secteur Magenta 8, après activation par Cadeau Mystère (un seul exemplaire)"
    },
    "720": {
+    "status": "event",
+    "note": "Pas de capture en jeu : échange ou transfert uniquement"
+   },
+   "721": {
     "status": "event",
     "note": "Pas de capture en jeu : échange ou transfert uniquement"
    },
@@ -77,23 +101,7 @@
     "status": "event",
     "note": "Pas de capture en jeu : échange ou transfert uniquement"
    },
-   "150": {
-    "status": "event",
-    "note": "Cadeau Mystère (distribution)"
-   },
-   "384": {
-    "status": "event",
-    "note": "Pas de capture en jeu : échange ou transfert uniquement"
-   },
-   "648": {
-    "status": "event",
-    "note": "Pas de capture en jeu : échange ou transfert uniquement"
-   },
-   "640": {
-    "status": "event",
-    "note": "Pas de capture en jeu : échange ou transfert uniquement"
-   },
-   "639": {
+   "807": {
     "status": "event",
     "note": "Pas de capture en jeu : échange ou transfert uniquement"
    },
@@ -104,25 +112,25 @@
    "809": {
     "status": "event",
     "note": "Pas de capture en jeu : échange ou transfert uniquement"
-   },
-   "721": {
-    "status": "event",
-    "note": "Pas de capture en jeu : échange ou transfert uniquement"
-   },
-   "807": {
-    "status": "event",
-    "note": "Pas de capture en jeu : échange ou transfert uniquement"
    }
   },
   "48": {
-   "807": {
+   "150": {
     "status": "event",
-    "note": "Cadeau Mystère (distribution)"
+    "note": "Mewtwo — Labo Lysandre, après activation par Cadeau Mystère (un seul exemplaire)"
+   },
+   "719": {
+    "status": "event",
+    "note": "Diancie — secteur Magenta 8, après activation par Cadeau Mystère (un seul exemplaire)"
    },
    "721": {
     "status": "unique",
     "label": "Fabuleux",
     "note": "Volcanion — mission secondaire 194 « Volcanion Unleashed », Labo Pokémon du secteur Vert (un seul exemplaire)"
+   },
+   "807": {
+    "status": "event",
+    "note": "Cadeau Mystère (distribution)"
    }
   }
  },

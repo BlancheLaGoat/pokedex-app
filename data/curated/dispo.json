@@ -1,0 +1,4368 @@
+{
+ "25": {
+  "1": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "2": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "3": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "4": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "5": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "6": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "7": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "8": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "9": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "10": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "11": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "12": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "13": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "16": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "21": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "22": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "23": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "24": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "29": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "30": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "31": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "32": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "33": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "34": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "48": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "52": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "60": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "61": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "62": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "69": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "70": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "71": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "83": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "90": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "91": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "92": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "93": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "94": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "96": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "102": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "103": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "104": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "105": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "108": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "115": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "122": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "123": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "124": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "128": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "131": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "138": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "139": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "143": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "144": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "145": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "146": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "147": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "148": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "149": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "150": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "151": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "161": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "162": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "163": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "164": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "165": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "166": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "167": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "172": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "173": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "174": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "177": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "179": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "180": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "181": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "185": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "186": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "187": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "188": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "189": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "193": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "194": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "195": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "204": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "206": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "207": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "209": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "210": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "211": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "212": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "213": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "215": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "216": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "217": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "220": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "221": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "222": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "228": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "229": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "231": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "235": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "238": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "241": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "246": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "247": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "248": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "249": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "251": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "270": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "271": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "272": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "296": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "298": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "300": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "302": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "336": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "337": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "362": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "382": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "385": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "396": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "397": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "398": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "399": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "400": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "401": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "403": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "406": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "408": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "409": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "412": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "413": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "414": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "415": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "416": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "417": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "418": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "419": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "420": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "433": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "434": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "435": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "438": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "439": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "446": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "447": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "448": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "449": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "450": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "453": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "454": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "455": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "459": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "460": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "461": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "463": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "469": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "472": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "473": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "479": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "483": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "489": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "490": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "491": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "492": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "493": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "494": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "504": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "505": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "509": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "510": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "511": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "512": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "513": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "514": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "515": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "516": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "522": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "527": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "528": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "529": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "539": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "543": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "544": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "545": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "550": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "554": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "561": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "562": {
+   "status": "event",
+   "note": "Œuf de Manaphy, lui-même distribué par événement ou transféré"
+  },
+  "564": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "565": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "577": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "578": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "579": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "580": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "581": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "582": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "583": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "584": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "587": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "588": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "589": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "590": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "591": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "597": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "598": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "607": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "608": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "609": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "615": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "616": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "617": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "618": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "619": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "620": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "622": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "623": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "624": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "625": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "631": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "632": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "642": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "644": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "647": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "648": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "649": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "650": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "651": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "652": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "653": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "654": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "655": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "656": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "657": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "658": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "659": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "660": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "661": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "662": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "663": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "664": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "665": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "666": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "667": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "668": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "669": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "670": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "671": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "672": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "673": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "674": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "675": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "676": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "677": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "678": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "679": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "680": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "681": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "682": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "683": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "684": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "685": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "686": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "687": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "692": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "693": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "694": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "695": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "696": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "697": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "698": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "699": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "701": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "702": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "703": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "704": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "705": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "706": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "710": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "711": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "712": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "713": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "714": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "715": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon"
+  },
+  "716": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "717": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "718": {
+   "status": "transfer",
+   "note": "Échange avec X / Y, ou transfert par la Banque Pokémon (ou distribution événementielle passée)"
+  },
+  "719": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "720": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  },
+  "721": {
+   "status": "event",
+   "note": "Distribution événementielle ou transfert"
+  }
+ },
+ "26": "@25",
+ "47": {
+  "10": {
+   "status": "none",
+   "note": "Chenipan : seulement avec l'extension Méga-Dimension"
+  },
+  "11": {
+   "status": "none",
+   "note": "Chrysacier : seulement avec l'extension Méga-Dimension"
+  },
+  "12": {
+   "status": "none",
+   "note": "Papilusion : seulement avec l'extension Méga-Dimension"
+  },
+  "19": {
+   "status": "none",
+   "note": "Rattata : seulement avec l'extension Méga-Dimension"
+  },
+  "20": {
+   "status": "none",
+   "note": "Rattatac : seulement avec l'extension Méga-Dimension"
+  },
+  "21": {
+   "status": "none",
+   "note": "Piafabec : seulement avec l'extension Méga-Dimension"
+  },
+  "22": {
+   "status": "none",
+   "note": "Rapasdepic : seulement avec l'extension Méga-Dimension"
+  },
+  "26": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "27": {
+   "status": "none",
+   "note": "Sabelette : seulement avec l'extension Méga-Dimension"
+  },
+  "28": {
+   "status": "none",
+   "note": "Sablaireau : seulement avec l'extension Méga-Dimension"
+  },
+  "29": {
+   "status": "none",
+   "note": "Nidoran♀ : seulement avec l'extension Méga-Dimension"
+  },
+  "30": {
+   "status": "none",
+   "note": "Nidorina : seulement avec l'extension Méga-Dimension"
+  },
+  "31": {
+   "status": "none",
+   "note": "Nidoqueen : seulement avec l'extension Méga-Dimension"
+  },
+  "32": {
+   "status": "none",
+   "note": "Nidoran♂ : seulement avec l'extension Méga-Dimension"
+  },
+  "33": {
+   "status": "none",
+   "note": "Nidorino : seulement avec l'extension Méga-Dimension"
+  },
+  "34": {
+   "status": "none",
+   "note": "Nidoking : seulement avec l'extension Méga-Dimension"
+  },
+  "37": {
+   "status": "none",
+   "note": "Goupix : seulement avec l'extension Méga-Dimension"
+  },
+  "38": {
+   "status": "none",
+   "note": "Feunard : seulement avec l'extension Méga-Dimension"
+  },
+  "39": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "40": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "41": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "42": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "43": {
+   "status": "none",
+   "note": "Mystherbe : seulement avec l'extension Méga-Dimension"
+  },
+  "44": {
+   "status": "none",
+   "note": "Ortide : seulement avec l'extension Méga-Dimension"
+  },
+  "45": {
+   "status": "none",
+   "note": "Rafflesia : seulement avec l'extension Méga-Dimension"
+  },
+  "46": {
+   "status": "none",
+   "note": "Paras : seulement avec l'extension Méga-Dimension"
+  },
+  "47": {
+   "status": "none",
+   "note": "Parasect : seulement avec l'extension Méga-Dimension"
+  },
+  "48": {
+   "status": "none",
+   "note": "Mimitoss : seulement avec l'extension Méga-Dimension"
+  },
+  "49": {
+   "status": "none",
+   "note": "Aéromite : seulement avec l'extension Méga-Dimension"
+  },
+  "50": {
+   "status": "none",
+   "note": "Taupiqueur : seulement avec l'extension Méga-Dimension"
+  },
+  "51": {
+   "status": "none",
+   "note": "Triopikeur : seulement avec l'extension Méga-Dimension"
+  },
+  "52": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "53": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "54": {
+   "status": "none",
+   "note": "Psykokwak : seulement avec l'extension Méga-Dimension"
+  },
+  "55": {
+   "status": "none",
+   "note": "Akwakwak : seulement avec l'extension Méga-Dimension"
+  },
+  "56": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "57": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "58": {
+   "status": "none",
+   "note": "Caninos : seulement avec l'extension Méga-Dimension"
+  },
+  "59": {
+   "status": "none",
+   "note": "Arcanin : seulement avec l'extension Méga-Dimension"
+  },
+  "60": {
+   "status": "none",
+   "note": "Ptitard : seulement avec l'extension Méga-Dimension"
+  },
+  "61": {
+   "status": "none",
+   "note": "Têtarte : seulement avec l'extension Méga-Dimension"
+  },
+  "62": {
+   "status": "none",
+   "note": "Tartard : seulement avec l'extension Méga-Dimension"
+  },
+  "72": {
+   "status": "none",
+   "note": "Tentacool : seulement avec l'extension Méga-Dimension"
+  },
+  "73": {
+   "status": "none",
+   "note": "Tentacruel : seulement avec l'extension Méga-Dimension"
+  },
+  "74": {
+   "status": "none",
+   "note": "Racaillou : seulement avec l'extension Méga-Dimension"
+  },
+  "75": {
+   "status": "none",
+   "note": "Gravalanch : seulement avec l'extension Méga-Dimension"
+  },
+  "76": {
+   "status": "none",
+   "note": "Grolem : seulement avec l'extension Méga-Dimension"
+  },
+  "77": {
+   "status": "none",
+   "note": "Ponyta : seulement avec l'extension Méga-Dimension"
+  },
+  "78": {
+   "status": "none",
+   "note": "Galopa : seulement avec l'extension Méga-Dimension"
+  },
+  "79": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "81": {
+   "status": "none",
+   "note": "Magnéti : seulement avec l'extension Méga-Dimension"
+  },
+  "82": {
+   "status": "none",
+   "note": "Magnéton : seulement avec l'extension Méga-Dimension"
+  },
+  "83": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "84": {
+   "status": "none",
+   "note": "Doduo : seulement avec l'extension Méga-Dimension"
+  },
+  "85": {
+   "status": "none",
+   "note": "Dodrio : seulement avec l'extension Méga-Dimension"
+  },
+  "86": {
+   "status": "none",
+   "note": "Otaria : seulement avec l'extension Méga-Dimension"
+  },
+  "87": {
+   "status": "none",
+   "note": "Lamantine : seulement avec l'extension Méga-Dimension"
+  },
+  "88": {
+   "status": "none",
+   "note": "Tadmorv : seulement avec l'extension Méga-Dimension"
+  },
+  "89": {
+   "status": "none",
+   "note": "Grotadmorv : seulement avec l'extension Méga-Dimension"
+  },
+  "90": {
+   "status": "none",
+   "note": "Kokiyas : seulement avec l'extension Méga-Dimension"
+  },
+  "91": {
+   "status": "none",
+   "note": "Crustabri : seulement avec l'extension Méga-Dimension"
+  },
+  "96": {
+   "status": "none",
+   "note": "Soporifik : seulement avec l'extension Méga-Dimension"
+  },
+  "97": {
+   "status": "none",
+   "note": "Hypnomade : seulement avec l'extension Méga-Dimension"
+  },
+  "98": {
+   "status": "none",
+   "note": "Krabby : seulement avec l'extension Méga-Dimension"
+  },
+  "99": {
+   "status": "none",
+   "note": "Krabboss : seulement avec l'extension Méga-Dimension"
+  },
+  "100": {
+   "status": "none",
+   "note": "Voltorbe : seulement avec l'extension Méga-Dimension"
+  },
+  "101": {
+   "status": "none",
+   "note": "Électrode : seulement avec l'extension Méga-Dimension"
+  },
+  "102": {
+   "status": "none",
+   "note": "Noeunoeuf : seulement avec l'extension Méga-Dimension"
+  },
+  "103": {
+   "status": "none",
+   "note": "Noadkoko : seulement avec l'extension Méga-Dimension"
+  },
+  "104": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "105": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "106": {
+   "status": "none",
+   "note": "Kicklee : seulement avec l'extension Méga-Dimension"
+  },
+  "107": {
+   "status": "none",
+   "note": "Tygnon : seulement avec l'extension Méga-Dimension"
+  },
+  "108": {
+   "status": "none",
+   "note": "Excelangue : seulement avec l'extension Méga-Dimension"
+  },
+  "109": {
+   "status": "none",
+   "note": "Smogo : seulement avec l'extension Méga-Dimension"
+  },
+  "110": {
+   "status": "none",
+   "note": "Smogogo : seulement avec l'extension Méga-Dimension"
+  },
+  "111": {
+   "status": "none",
+   "note": "Rhinocorne : seulement avec l'extension Méga-Dimension"
+  },
+  "112": {
+   "status": "none",
+   "note": "Rhinoféros : seulement avec l'extension Méga-Dimension"
+  },
+  "113": {
+   "status": "none",
+   "note": "Leveinard : seulement avec l'extension Méga-Dimension"
+  },
+  "114": {
+   "status": "none",
+   "note": "Saquedeneu : seulement avec l'extension Méga-Dimension"
+  },
+  "116": {
+   "status": "none",
+   "note": "Hypotrempe : seulement avec l'extension Méga-Dimension"
+  },
+  "117": {
+   "status": "none",
+   "note": "Hypocéan : seulement avec l'extension Méga-Dimension"
+  },
+  "118": {
+   "status": "none",
+   "note": "Poissirène : seulement avec l'extension Méga-Dimension"
+  },
+  "119": {
+   "status": "none",
+   "note": "Poissoroy : seulement avec l'extension Méga-Dimension"
+  },
+  "122": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "124": {
+   "status": "none",
+   "note": "Lippoutou : seulement avec l'extension Méga-Dimension"
+  },
+  "125": {
+   "status": "none",
+   "note": "Élektek : seulement avec l'extension Méga-Dimension"
+  },
+  "126": {
+   "status": "none",
+   "note": "Magmar : seulement avec l'extension Méga-Dimension"
+  },
+  "128": {
+   "status": "none",
+   "note": "Tauros : seulement avec l'extension Méga-Dimension"
+  },
+  "131": {
+   "status": "none",
+   "note": "Lokhlass : seulement avec l'extension Méga-Dimension"
+  },
+  "132": {
+   "status": "none",
+   "note": "Métamorph : seulement avec l'extension Méga-Dimension"
+  },
+  "137": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "138": {
+   "status": "none",
+   "note": "Amonita : seulement avec l'extension Méga-Dimension"
+  },
+  "139": {
+   "status": "none",
+   "note": "Amonistar : seulement avec l'extension Méga-Dimension"
+  },
+  "140": {
+   "status": "none",
+   "note": "Kabuto : seulement avec l'extension Méga-Dimension"
+  },
+  "141": {
+   "status": "none",
+   "note": "Kabutops : seulement avec l'extension Méga-Dimension"
+  },
+  "143": {
+   "status": "none",
+   "note": "Ronflex : seulement avec l'extension Méga-Dimension"
+  },
+  "144": {
+   "status": "none",
+   "note": "Artikodin : seulement avec l'extension Méga-Dimension"
+  },
+  "145": {
+   "status": "none",
+   "note": "Électhor : seulement avec l'extension Méga-Dimension"
+  },
+  "146": {
+   "status": "none",
+   "note": "Sulfura : seulement avec l'extension Méga-Dimension"
+  },
+  "151": {
+   "status": "none",
+   "note": "Mew : seulement avec l'extension Méga-Dimension"
+  },
+  "155": {
+   "status": "none",
+   "note": "Héricendre : seulement avec l'extension Méga-Dimension"
+  },
+  "156": {
+   "status": "none",
+   "note": "Feurisson : seulement avec l'extension Méga-Dimension"
+  },
+  "157": {
+   "status": "none",
+   "note": "Typhlosion : seulement avec l'extension Méga-Dimension"
+  },
+  "161": {
+   "status": "none",
+   "note": "Fouinette : seulement avec l'extension Méga-Dimension"
+  },
+  "162": {
+   "status": "none",
+   "note": "Fouinar : seulement avec l'extension Méga-Dimension"
+  },
+  "163": {
+   "status": "none",
+   "note": "Hoothoot : seulement avec l'extension Méga-Dimension"
+  },
+  "164": {
+   "status": "none",
+   "note": "Noarfang : seulement avec l'extension Méga-Dimension"
+  },
+  "165": {
+   "status": "none",
+   "note": "Coxy : seulement avec l'extension Méga-Dimension"
+  },
+  "166": {
+   "status": "none",
+   "note": "Coxyclaque : seulement avec l'extension Méga-Dimension"
+  },
+  "169": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "170": {
+   "status": "none",
+   "note": "Loupio : seulement avec l'extension Méga-Dimension"
+  },
+  "171": {
+   "status": "none",
+   "note": "Lanturn : seulement avec l'extension Méga-Dimension"
+  },
+  "174": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "175": {
+   "status": "none",
+   "note": "Togepi : seulement avec l'extension Méga-Dimension"
+  },
+  "176": {
+   "status": "none",
+   "note": "Togetic : seulement avec l'extension Méga-Dimension"
+  },
+  "177": {
+   "status": "none",
+   "note": "Natu : seulement avec l'extension Méga-Dimension"
+  },
+  "178": {
+   "status": "none",
+   "note": "Xatu : seulement avec l'extension Méga-Dimension"
+  },
+  "182": {
+   "status": "none",
+   "note": "Joliflor : seulement avec l'extension Méga-Dimension"
+  },
+  "183": {
+   "status": "none",
+   "note": "Marill : seulement avec l'extension Méga-Dimension"
+  },
+  "184": {
+   "status": "none",
+   "note": "Azumarill : seulement avec l'extension Méga-Dimension"
+  },
+  "185": {
+   "status": "none",
+   "note": "Simularbre : seulement avec l'extension Méga-Dimension"
+  },
+  "186": {
+   "status": "none",
+   "note": "Tarpaud : seulement avec l'extension Méga-Dimension"
+  },
+  "187": {
+   "status": "none",
+   "note": "Granivol : seulement avec l'extension Méga-Dimension"
+  },
+  "188": {
+   "status": "none",
+   "note": "Floravol : seulement avec l'extension Méga-Dimension"
+  },
+  "189": {
+   "status": "none",
+   "note": "Cotovol : seulement avec l'extension Méga-Dimension"
+  },
+  "190": {
+   "status": "none",
+   "note": "Capumain : seulement avec l'extension Méga-Dimension"
+  },
+  "191": {
+   "status": "none",
+   "note": "Tournegrin : seulement avec l'extension Méga-Dimension"
+  },
+  "192": {
+   "status": "none",
+   "note": "Héliatronc : seulement avec l'extension Méga-Dimension"
+  },
+  "193": {
+   "status": "none",
+   "note": "Yanma : seulement avec l'extension Méga-Dimension"
+  },
+  "194": {
+   "status": "none",
+   "note": "Axoloto : seulement avec l'extension Méga-Dimension"
+  },
+  "195": {
+   "status": "none",
+   "note": "Maraiste : seulement avec l'extension Méga-Dimension"
+  },
+  "198": {
+   "status": "none",
+   "note": "Cornèbre : seulement avec l'extension Méga-Dimension"
+  },
+  "200": {
+   "status": "none",
+   "note": "Feuforêve : seulement avec l'extension Méga-Dimension"
+  },
+  "201": {
+   "status": "none",
+   "note": "Zarbi : seulement avec l'extension Méga-Dimension"
+  },
+  "202": {
+   "status": "none",
+   "note": "Qulbutoké : seulement avec l'extension Méga-Dimension"
+  },
+  "203": {
+   "status": "none",
+   "note": "Girafarig : seulement avec l'extension Méga-Dimension"
+  },
+  "204": {
+   "status": "none",
+   "note": "Pomdepik : seulement avec l'extension Méga-Dimension"
+  },
+  "205": {
+   "status": "none",
+   "note": "Foretress : seulement avec l'extension Méga-Dimension"
+  },
+  "206": {
+   "status": "none",
+   "note": "Insolourdo : seulement avec l'extension Méga-Dimension"
+  },
+  "207": {
+   "status": "none",
+   "note": "Scorplane : seulement avec l'extension Méga-Dimension"
+  },
+  "209": {
+   "status": "none",
+   "note": "Snubbull : seulement avec l'extension Méga-Dimension"
+  },
+  "210": {
+   "status": "none",
+   "note": "Granbull : seulement avec l'extension Méga-Dimension"
+  },
+  "211": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "213": {
+   "status": "none",
+   "note": "Caratroc : seulement avec l'extension Méga-Dimension"
+  },
+  "214": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "215": {
+   "status": "none",
+   "note": "Farfuret : seulement avec l'extension Méga-Dimension"
+  },
+  "216": {
+   "status": "none",
+   "note": "Teddiursa : seulement avec l'extension Méga-Dimension"
+  },
+  "217": {
+   "status": "none",
+   "note": "Ursaring : seulement avec l'extension Méga-Dimension"
+  },
+  "218": {
+   "status": "none",
+   "note": "Limagma : seulement avec l'extension Méga-Dimension"
+  },
+  "219": {
+   "status": "none",
+   "note": "Volcaropod : seulement avec l'extension Méga-Dimension"
+  },
+  "220": {
+   "status": "none",
+   "note": "Marcacrin : seulement avec l'extension Méga-Dimension"
+  },
+  "221": {
+   "status": "none",
+   "note": "Cochignon : seulement avec l'extension Méga-Dimension"
+  },
+  "222": {
+   "status": "none",
+   "note": "Corayon : seulement avec l'extension Méga-Dimension"
+  },
+  "223": {
+   "status": "none",
+   "note": "Rémoraid : seulement avec l'extension Méga-Dimension"
+  },
+  "224": {
+   "status": "none",
+   "note": "Octillery : seulement avec l'extension Méga-Dimension"
+  },
+  "226": {
+   "status": "none",
+   "note": "Démanta : seulement avec l'extension Méga-Dimension"
+  },
+  "230": {
+   "status": "none",
+   "note": "Hyporoi : seulement avec l'extension Méga-Dimension"
+  },
+  "231": {
+   "status": "none",
+   "note": "Phanpy : seulement avec l'extension Méga-Dimension"
+  },
+  "232": {
+   "status": "none",
+   "note": "Donphan : seulement avec l'extension Méga-Dimension"
+  },
+  "233": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "234": {
+   "status": "none",
+   "note": "Cerfrousse : seulement avec l'extension Méga-Dimension"
+  },
+  "235": {
+   "status": "none",
+   "note": "Queulorior : seulement avec l'extension Méga-Dimension"
+  },
+  "236": {
+   "status": "none",
+   "note": "Debugant : seulement avec l'extension Méga-Dimension"
+  },
+  "237": {
+   "status": "none",
+   "note": "Kapoera : seulement avec l'extension Méga-Dimension"
+  },
+  "238": {
+   "status": "none",
+   "note": "Lippouti : seulement avec l'extension Méga-Dimension"
+  },
+  "239": {
+   "status": "none",
+   "note": "Élekid : seulement avec l'extension Méga-Dimension"
+  },
+  "240": {
+   "status": "none",
+   "note": "Magby : seulement avec l'extension Méga-Dimension"
+  },
+  "241": {
+   "status": "none",
+   "note": "Écrémeuh : seulement avec l'extension Méga-Dimension"
+  },
+  "242": {
+   "status": "none",
+   "note": "Leuphorie : seulement avec l'extension Méga-Dimension"
+  },
+  "243": {
+   "status": "none",
+   "note": "Raikou : seulement avec l'extension Méga-Dimension"
+  },
+  "244": {
+   "status": "none",
+   "note": "Entei : seulement avec l'extension Méga-Dimension"
+  },
+  "245": {
+   "status": "none",
+   "note": "Suicune : seulement avec l'extension Méga-Dimension"
+  },
+  "249": {
+   "status": "none",
+   "note": "Lugia : seulement avec l'extension Méga-Dimension"
+  },
+  "250": {
+   "status": "none",
+   "note": "Ho-Oh : seulement avec l'extension Méga-Dimension"
+  },
+  "251": {
+   "status": "none",
+   "note": "Celebi : seulement avec l'extension Méga-Dimension"
+  },
+  "252": {
+   "status": "none",
+   "note": "Arcko : seulement avec l'extension Méga-Dimension"
+  },
+  "253": {
+   "status": "none",
+   "note": "Massko : seulement avec l'extension Méga-Dimension"
+  },
+  "254": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "255": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "256": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "257": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "258": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "259": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "260": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "261": {
+   "status": "none",
+   "note": "Medhyèna : seulement avec l'extension Méga-Dimension"
+  },
+  "262": {
+   "status": "none",
+   "note": "Grahyèna : seulement avec l'extension Méga-Dimension"
+  },
+  "263": {
+   "status": "none",
+   "note": "Zigzaton : seulement avec l'extension Méga-Dimension"
+  },
+  "264": {
+   "status": "none",
+   "note": "Linéon : seulement avec l'extension Méga-Dimension"
+  },
+  "265": {
+   "status": "none",
+   "note": "Chenipotte : seulement avec l'extension Méga-Dimension"
+  },
+  "266": {
+   "status": "none",
+   "note": "Armulys : seulement avec l'extension Méga-Dimension"
+  },
+  "267": {
+   "status": "none",
+   "note": "Charmillon : seulement avec l'extension Méga-Dimension"
+  },
+  "268": {
+   "status": "none",
+   "note": "Blindalys : seulement avec l'extension Méga-Dimension"
+  },
+  "269": {
+   "status": "none",
+   "note": "Papinox : seulement avec l'extension Méga-Dimension"
+  },
+  "270": {
+   "status": "none",
+   "note": "Nénupiot : seulement avec l'extension Méga-Dimension"
+  },
+  "271": {
+   "status": "none",
+   "note": "Lombre : seulement avec l'extension Méga-Dimension"
+  },
+  "272": {
+   "status": "none",
+   "note": "Ludicolo : seulement avec l'extension Méga-Dimension"
+  },
+  "273": {
+   "status": "none",
+   "note": "Grainipiot : seulement avec l'extension Méga-Dimension"
+  },
+  "274": {
+   "status": "none",
+   "note": "Pifeuil : seulement avec l'extension Méga-Dimension"
+  },
+  "275": {
+   "status": "none",
+   "note": "Tengalice : seulement avec l'extension Méga-Dimension"
+  },
+  "276": {
+   "status": "none",
+   "note": "Nirondelle : seulement avec l'extension Méga-Dimension"
+  },
+  "277": {
+   "status": "none",
+   "note": "Hélédelle : seulement avec l'extension Méga-Dimension"
+  },
+  "278": {
+   "status": "none",
+   "note": "Goélise : seulement avec l'extension Méga-Dimension"
+  },
+  "279": {
+   "status": "none",
+   "note": "Bekipan : seulement avec l'extension Méga-Dimension"
+  },
+  "283": {
+   "status": "none",
+   "note": "Arakdo : seulement avec l'extension Méga-Dimension"
+  },
+  "284": {
+   "status": "none",
+   "note": "Maskadra : seulement avec l'extension Méga-Dimension"
+  },
+  "285": {
+   "status": "none",
+   "note": "Balignon : seulement avec l'extension Méga-Dimension"
+  },
+  "286": {
+   "status": "none",
+   "note": "Chapignon : seulement avec l'extension Méga-Dimension"
+  },
+  "287": {
+   "status": "none",
+   "note": "Parecool : seulement avec l'extension Méga-Dimension"
+  },
+  "288": {
+   "status": "none",
+   "note": "Vigoroth : seulement avec l'extension Méga-Dimension"
+  },
+  "289": {
+   "status": "none",
+   "note": "Monaflèmit : seulement avec l'extension Méga-Dimension"
+  },
+  "290": {
+   "status": "none",
+   "note": "Ningale : seulement avec l'extension Méga-Dimension"
+  },
+  "291": {
+   "status": "none",
+   "note": "Ninjask : seulement avec l'extension Méga-Dimension"
+  },
+  "292": {
+   "status": "none",
+   "note": "Munja : seulement avec l'extension Méga-Dimension"
+  },
+  "293": {
+   "status": "none",
+   "note": "Chuchmur : seulement avec l'extension Méga-Dimension"
+  },
+  "294": {
+   "status": "none",
+   "note": "Ramboum : seulement avec l'extension Méga-Dimension"
+  },
+  "295": {
+   "status": "none",
+   "note": "Brouhabam : seulement avec l'extension Méga-Dimension"
+  },
+  "296": {
+   "status": "none",
+   "note": "Makuhita : seulement avec l'extension Méga-Dimension"
+  },
+  "297": {
+   "status": "none",
+   "note": "Hariyama : seulement avec l'extension Méga-Dimension"
+  },
+  "298": {
+   "status": "none",
+   "note": "Azurill : seulement avec l'extension Méga-Dimension"
+  },
+  "299": {
+   "status": "none",
+   "note": "Tarinor : seulement avec l'extension Méga-Dimension"
+  },
+  "300": {
+   "status": "none",
+   "note": "Skitty : seulement avec l'extension Méga-Dimension"
+  },
+  "301": {
+   "status": "none",
+   "note": "Delcatty : seulement avec l'extension Méga-Dimension"
+  },
+  "311": {
+   "status": "none",
+   "note": "Posipi : seulement avec l'extension Méga-Dimension"
+  },
+  "312": {
+   "status": "none",
+   "note": "Négapi : seulement avec l'extension Méga-Dimension"
+  },
+  "313": {
+   "status": "none",
+   "note": "Muciole : seulement avec l'extension Méga-Dimension"
+  },
+  "314": {
+   "status": "none",
+   "note": "Lumivole : seulement avec l'extension Méga-Dimension"
+  },
+  "316": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "317": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "320": {
+   "status": "none",
+   "note": "Wailmer : seulement avec l'extension Méga-Dimension"
+  },
+  "321": {
+   "status": "none",
+   "note": "Wailord : seulement avec l'extension Méga-Dimension"
+  },
+  "324": {
+   "status": "none",
+   "note": "Chartor : seulement avec l'extension Méga-Dimension"
+  },
+  "325": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "326": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "327": {
+   "status": "none",
+   "note": "Spinda : seulement avec l'extension Méga-Dimension"
+  },
+  "328": {
+   "status": "none",
+   "note": "Kraknoix : seulement avec l'extension Méga-Dimension"
+  },
+  "329": {
+   "status": "none",
+   "note": "Vibraninf : seulement avec l'extension Méga-Dimension"
+  },
+  "330": {
+   "status": "none",
+   "note": "Libégon : seulement avec l'extension Méga-Dimension"
+  },
+  "331": {
+   "status": "none",
+   "note": "Cacnea : seulement avec l'extension Méga-Dimension"
+  },
+  "332": {
+   "status": "none",
+   "note": "Cacturne : seulement avec l'extension Méga-Dimension"
+  },
+  "335": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "336": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "337": {
+   "status": "none",
+   "note": "Séléroc : seulement avec l'extension Méga-Dimension"
+  },
+  "338": {
+   "status": "none",
+   "note": "Solaroc : seulement avec l'extension Méga-Dimension"
+  },
+  "339": {
+   "status": "none",
+   "note": "Barloche : seulement avec l'extension Méga-Dimension"
+  },
+  "340": {
+   "status": "none",
+   "note": "Barbicha : seulement avec l'extension Méga-Dimension"
+  },
+  "341": {
+   "status": "none",
+   "note": "Écrapince : seulement avec l'extension Méga-Dimension"
+  },
+  "342": {
+   "status": "none",
+   "note": "Colhomard : seulement avec l'extension Méga-Dimension"
+  },
+  "343": {
+   "status": "none",
+   "note": "Balbuto : seulement avec l'extension Méga-Dimension"
+  },
+  "344": {
+   "status": "none",
+   "note": "Kaorine : seulement avec l'extension Méga-Dimension"
+  },
+  "345": {
+   "status": "none",
+   "note": "Lilia : seulement avec l'extension Méga-Dimension"
+  },
+  "346": {
+   "status": "none",
+   "note": "Vacilys : seulement avec l'extension Méga-Dimension"
+  },
+  "347": {
+   "status": "none",
+   "note": "Anorith : seulement avec l'extension Méga-Dimension"
+  },
+  "348": {
+   "status": "none",
+   "note": "Armaldo : seulement avec l'extension Méga-Dimension"
+  },
+  "349": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "350": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "351": {
+   "status": "none",
+   "note": "Morphéo : seulement avec l'extension Méga-Dimension"
+  },
+  "352": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "355": {
+   "status": "none",
+   "note": "Skelénox : seulement avec l'extension Méga-Dimension"
+  },
+  "356": {
+   "status": "none",
+   "note": "Téraclope : seulement avec l'extension Méga-Dimension"
+  },
+  "357": {
+   "status": "none",
+   "note": "Tropius : seulement avec l'extension Méga-Dimension"
+  },
+  "358": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "360": {
+   "status": "none",
+   "note": "Okéoké : seulement avec l'extension Méga-Dimension"
+  },
+  "363": {
+   "status": "none",
+   "note": "Obalie : seulement avec l'extension Méga-Dimension"
+  },
+  "364": {
+   "status": "none",
+   "note": "Phogleur : seulement avec l'extension Méga-Dimension"
+  },
+  "365": {
+   "status": "none",
+   "note": "Kaimorse : seulement avec l'extension Méga-Dimension"
+  },
+  "366": {
+   "status": "none",
+   "note": "Coquiperl : seulement avec l'extension Méga-Dimension"
+  },
+  "367": {
+   "status": "none",
+   "note": "Serpang : seulement avec l'extension Méga-Dimension"
+  },
+  "368": {
+   "status": "none",
+   "note": "Rosabyss : seulement avec l'extension Méga-Dimension"
+  },
+  "369": {
+   "status": "none",
+   "note": "Relicanth : seulement avec l'extension Méga-Dimension"
+  },
+  "370": {
+   "status": "none",
+   "note": "Lovdisc : seulement avec l'extension Méga-Dimension"
+  },
+  "377": {
+   "status": "none",
+   "note": "Regirock : seulement avec l'extension Méga-Dimension"
+  },
+  "378": {
+   "status": "none",
+   "note": "Regice : seulement avec l'extension Méga-Dimension"
+  },
+  "379": {
+   "status": "none",
+   "note": "Registeel : seulement avec l'extension Méga-Dimension"
+  },
+  "380": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "381": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "382": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "383": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "384": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "385": {
+   "status": "none",
+   "note": "Jirachi : seulement avec l'extension Méga-Dimension"
+  },
+  "386": {
+   "status": "none",
+   "note": "Deoxys : seulement avec l'extension Méga-Dimension"
+  },
+  "387": {
+   "status": "none",
+   "note": "Tortipouss : seulement avec l'extension Méga-Dimension"
+  },
+  "388": {
+   "status": "none",
+   "note": "Boskara : seulement avec l'extension Méga-Dimension"
+  },
+  "389": {
+   "status": "none",
+   "note": "Torterra : seulement avec l'extension Méga-Dimension"
+  },
+  "390": {
+   "status": "none",
+   "note": "Ouisticram : seulement avec l'extension Méga-Dimension"
+  },
+  "391": {
+   "status": "none",
+   "note": "Chimpenfeu : seulement avec l'extension Méga-Dimension"
+  },
+  "392": {
+   "status": "none",
+   "note": "Simiabraz : seulement avec l'extension Méga-Dimension"
+  },
+  "393": {
+   "status": "none",
+   "note": "Tiplouf : seulement avec l'extension Méga-Dimension"
+  },
+  "394": {
+   "status": "none",
+   "note": "Prinplouf : seulement avec l'extension Méga-Dimension"
+  },
+  "395": {
+   "status": "none",
+   "note": "Pingoléon : seulement avec l'extension Méga-Dimension"
+  },
+  "396": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "397": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "398": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "399": {
+   "status": "none",
+   "note": "Keunotor : seulement avec l'extension Méga-Dimension"
+  },
+  "400": {
+   "status": "none",
+   "note": "Castorno : seulement avec l'extension Méga-Dimension"
+  },
+  "401": {
+   "status": "none",
+   "note": "Crikzik : seulement avec l'extension Méga-Dimension"
+  },
+  "402": {
+   "status": "none",
+   "note": "Mélokrik : seulement avec l'extension Méga-Dimension"
+  },
+  "403": {
+   "status": "none",
+   "note": "Lixy : seulement avec l'extension Méga-Dimension"
+  },
+  "404": {
+   "status": "none",
+   "note": "Luxio : seulement avec l'extension Méga-Dimension"
+  },
+  "405": {
+   "status": "none",
+   "note": "Luxray : seulement avec l'extension Méga-Dimension"
+  },
+  "408": {
+   "status": "none",
+   "note": "Kranidos : seulement avec l'extension Méga-Dimension"
+  },
+  "409": {
+   "status": "none",
+   "note": "Charkos : seulement avec l'extension Méga-Dimension"
+  },
+  "410": {
+   "status": "none",
+   "note": "Dinoclier : seulement avec l'extension Méga-Dimension"
+  },
+  "411": {
+   "status": "none",
+   "note": "Bastiodon : seulement avec l'extension Méga-Dimension"
+  },
+  "412": {
+   "status": "none",
+   "note": "Cheniti : seulement avec l'extension Méga-Dimension"
+  },
+  "413": {
+   "status": "none",
+   "note": "Cheniselle : seulement avec l'extension Méga-Dimension"
+  },
+  "414": {
+   "status": "none",
+   "note": "Papilord : seulement avec l'extension Méga-Dimension"
+  },
+  "415": {
+   "status": "none",
+   "note": "Apitrini : seulement avec l'extension Méga-Dimension"
+  },
+  "416": {
+   "status": "none",
+   "note": "Apireine : seulement avec l'extension Méga-Dimension"
+  },
+  "417": {
+   "status": "none",
+   "note": "Pachirisu : seulement avec l'extension Méga-Dimension"
+  },
+  "418": {
+   "status": "none",
+   "note": "Mustébouée : seulement avec l'extension Méga-Dimension"
+  },
+  "419": {
+   "status": "none",
+   "note": "Mustéflott : seulement avec l'extension Méga-Dimension"
+  },
+  "420": {
+   "status": "none",
+   "note": "Ceribou : seulement avec l'extension Méga-Dimension"
+  },
+  "421": {
+   "status": "none",
+   "note": "Ceriflor : seulement avec l'extension Méga-Dimension"
+  },
+  "422": {
+   "status": "none",
+   "note": "Sancoki : seulement avec l'extension Méga-Dimension"
+  },
+  "423": {
+   "status": "none",
+   "note": "Tritosor : seulement avec l'extension Méga-Dimension"
+  },
+  "424": {
+   "status": "none",
+   "note": "Capidextre : seulement avec l'extension Méga-Dimension"
+  },
+  "425": {
+   "status": "none",
+   "note": "Baudrive : seulement avec l'extension Méga-Dimension"
+  },
+  "426": {
+   "status": "none",
+   "note": "Grodrive : seulement avec l'extension Méga-Dimension"
+  },
+  "429": {
+   "status": "none",
+   "note": "Magirêve : seulement avec l'extension Méga-Dimension"
+  },
+  "430": {
+   "status": "none",
+   "note": "Corboss : seulement avec l'extension Méga-Dimension"
+  },
+  "431": {
+   "status": "none",
+   "note": "Chaglam : seulement avec l'extension Méga-Dimension"
+  },
+  "432": {
+   "status": "none",
+   "note": "Chaffreux : seulement avec l'extension Méga-Dimension"
+  },
+  "433": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "434": {
+   "status": "none",
+   "note": "Moufouette : seulement avec l'extension Méga-Dimension"
+  },
+  "435": {
+   "status": "none",
+   "note": "Moufflair : seulement avec l'extension Méga-Dimension"
+  },
+  "436": {
+   "status": "none",
+   "note": "Archéomire : seulement avec l'extension Méga-Dimension"
+  },
+  "437": {
+   "status": "none",
+   "note": "Archéodong : seulement avec l'extension Méga-Dimension"
+  },
+  "438": {
+   "status": "none",
+   "note": "Manzaï : seulement avec l'extension Méga-Dimension"
+  },
+  "439": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "440": {
+   "status": "none",
+   "note": "Ptiravi : seulement avec l'extension Méga-Dimension"
+  },
+  "441": {
+   "status": "none",
+   "note": "Pijako : seulement avec l'extension Méga-Dimension"
+  },
+  "442": {
+   "status": "none",
+   "note": "Spiritomb : seulement avec l'extension Méga-Dimension"
+  },
+  "446": {
+   "status": "none",
+   "note": "Goinfrex : seulement avec l'extension Méga-Dimension"
+  },
+  "447": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "451": {
+   "status": "none",
+   "note": "Rapion : seulement avec l'extension Méga-Dimension"
+  },
+  "452": {
+   "status": "none",
+   "note": "Drascore : seulement avec l'extension Méga-Dimension"
+  },
+  "453": {
+   "status": "none",
+   "note": "Cradopaud : seulement avec l'extension Méga-Dimension"
+  },
+  "454": {
+   "status": "none",
+   "note": "Coatox : seulement avec l'extension Méga-Dimension"
+  },
+  "455": {
+   "status": "none",
+   "note": "Vortente : seulement avec l'extension Méga-Dimension"
+  },
+  "456": {
+   "status": "none",
+   "note": "Écayon : seulement avec l'extension Méga-Dimension"
+  },
+  "457": {
+   "status": "none",
+   "note": "Luminéon : seulement avec l'extension Méga-Dimension"
+  },
+  "458": {
+   "status": "none",
+   "note": "Babimanta : seulement avec l'extension Méga-Dimension"
+  },
+  "461": {
+   "status": "none",
+   "note": "Dimoret : seulement avec l'extension Méga-Dimension"
+  },
+  "462": {
+   "status": "none",
+   "note": "Magnézone : seulement avec l'extension Méga-Dimension"
+  },
+  "463": {
+   "status": "none",
+   "note": "Coudlangue : seulement avec l'extension Méga-Dimension"
+  },
+  "464": {
+   "status": "none",
+   "note": "Rhinastoc : seulement avec l'extension Méga-Dimension"
+  },
+  "465": {
+   "status": "none",
+   "note": "Bouldeneu : seulement avec l'extension Méga-Dimension"
+  },
+  "466": {
+   "status": "none",
+   "note": "Élekable : seulement avec l'extension Méga-Dimension"
+  },
+  "467": {
+   "status": "none",
+   "note": "Maganon : seulement avec l'extension Méga-Dimension"
+  },
+  "468": {
+   "status": "none",
+   "note": "Togekiss : seulement avec l'extension Méga-Dimension"
+  },
+  "469": {
+   "status": "none",
+   "note": "Yanmega : seulement avec l'extension Méga-Dimension"
+  },
+  "472": {
+   "status": "none",
+   "note": "Scorvol : seulement avec l'extension Méga-Dimension"
+  },
+  "473": {
+   "status": "none",
+   "note": "Mammochon : seulement avec l'extension Méga-Dimension"
+  },
+  "474": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "476": {
+   "status": "none",
+   "note": "Tarinorme : seulement avec l'extension Méga-Dimension"
+  },
+  "477": {
+   "status": "none",
+   "note": "Noctunoir : seulement avec l'extension Méga-Dimension"
+  },
+  "479": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "480": {
+   "status": "none",
+   "note": "Créhelf : seulement avec l'extension Méga-Dimension"
+  },
+  "481": {
+   "status": "none",
+   "note": "Créfollet : seulement avec l'extension Méga-Dimension"
+  },
+  "482": {
+   "status": "none",
+   "note": "Créfadet : seulement avec l'extension Méga-Dimension"
+  },
+  "483": {
+   "status": "none",
+   "note": "Dialga : seulement avec l'extension Méga-Dimension"
+  },
+  "484": {
+   "status": "none",
+   "note": "Palkia : seulement avec l'extension Méga-Dimension"
+  },
+  "485": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "486": {
+   "status": "none",
+   "note": "Regigigas : seulement avec l'extension Méga-Dimension"
+  },
+  "487": {
+   "status": "none",
+   "note": "Giratina : seulement avec l'extension Méga-Dimension"
+  },
+  "488": {
+   "status": "none",
+   "note": "Cresselia : seulement avec l'extension Méga-Dimension"
+  },
+  "489": {
+   "status": "none",
+   "note": "Phione : seulement avec l'extension Méga-Dimension"
+  },
+  "490": {
+   "status": "none",
+   "note": "Manaphy : seulement avec l'extension Méga-Dimension"
+  },
+  "491": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "492": {
+   "status": "none",
+   "note": "Shaymin : seulement avec l'extension Méga-Dimension"
+  },
+  "493": {
+   "status": "none",
+   "note": "Arceus : seulement avec l'extension Méga-Dimension"
+  },
+  "494": {
+   "status": "none",
+   "note": "Victini : seulement avec l'extension Méga-Dimension"
+  },
+  "495": {
+   "status": "none",
+   "note": "Vipélierre : seulement avec l'extension Méga-Dimension"
+  },
+  "496": {
+   "status": "none",
+   "note": "Lianaja : seulement avec l'extension Méga-Dimension"
+  },
+  "497": {
+   "status": "none",
+   "note": "Majaspic : seulement avec l'extension Méga-Dimension"
+  },
+  "501": {
+   "status": "none",
+   "note": "Moustillon : seulement avec l'extension Méga-Dimension"
+  },
+  "502": {
+   "status": "none",
+   "note": "Mateloutre : seulement avec l'extension Méga-Dimension"
+  },
+  "503": {
+   "status": "none",
+   "note": "Clamiral : seulement avec l'extension Méga-Dimension"
+  },
+  "506": {
+   "status": "none",
+   "note": "Ponchiot : seulement avec l'extension Méga-Dimension"
+  },
+  "507": {
+   "status": "none",
+   "note": "Ponchien : seulement avec l'extension Méga-Dimension"
+  },
+  "508": {
+   "status": "none",
+   "note": "Mastouffe : seulement avec l'extension Méga-Dimension"
+  },
+  "509": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "510": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "517": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "518": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "519": {
+   "status": "none",
+   "note": "Poichigeon : seulement avec l'extension Méga-Dimension"
+  },
+  "520": {
+   "status": "none",
+   "note": "Colombeau : seulement avec l'extension Méga-Dimension"
+  },
+  "521": {
+   "status": "none",
+   "note": "Déflaisan : seulement avec l'extension Méga-Dimension"
+  },
+  "522": {
+   "status": "none",
+   "note": "Zébibron : seulement avec l'extension Méga-Dimension"
+  },
+  "523": {
+   "status": "none",
+   "note": "Zéblitz : seulement avec l'extension Méga-Dimension"
+  },
+  "524": {
+   "status": "none",
+   "note": "Nodulithe : seulement avec l'extension Méga-Dimension"
+  },
+  "525": {
+   "status": "none",
+   "note": "Géolithe : seulement avec l'extension Méga-Dimension"
+  },
+  "526": {
+   "status": "none",
+   "note": "Gigalithe : seulement avec l'extension Méga-Dimension"
+  },
+  "527": {
+   "status": "none",
+   "note": "Chovsourir : seulement avec l'extension Méga-Dimension"
+  },
+  "528": {
+   "status": "none",
+   "note": "Rhinolove : seulement avec l'extension Méga-Dimension"
+  },
+  "532": {
+   "status": "none",
+   "note": "Charpenti : seulement avec l'extension Méga-Dimension"
+  },
+  "533": {
+   "status": "none",
+   "note": "Ouvrifier : seulement avec l'extension Méga-Dimension"
+  },
+  "534": {
+   "status": "none",
+   "note": "Bétochef : seulement avec l'extension Méga-Dimension"
+  },
+  "535": {
+   "status": "none",
+   "note": "Tritonde : seulement avec l'extension Méga-Dimension"
+  },
+  "536": {
+   "status": "none",
+   "note": "Batracné : seulement avec l'extension Méga-Dimension"
+  },
+  "537": {
+   "status": "none",
+   "note": "Crapustule : seulement avec l'extension Méga-Dimension"
+  },
+  "538": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "539": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "540": {
+   "status": "none",
+   "note": "Larveyette : seulement avec l'extension Méga-Dimension"
+  },
+  "541": {
+   "status": "none",
+   "note": "Couverdure : seulement avec l'extension Méga-Dimension"
+  },
+  "542": {
+   "status": "none",
+   "note": "Manternel : seulement avec l'extension Méga-Dimension"
+  },
+  "546": {
+   "status": "none",
+   "note": "Doudouvet : seulement avec l'extension Méga-Dimension"
+  },
+  "547": {
+   "status": "none",
+   "note": "Farfaduvet : seulement avec l'extension Méga-Dimension"
+  },
+  "548": {
+   "status": "none",
+   "note": "Chlorobule : seulement avec l'extension Méga-Dimension"
+  },
+  "549": {
+   "status": "none",
+   "note": "Fragilady : seulement avec l'extension Méga-Dimension"
+  },
+  "550": {
+   "status": "none",
+   "note": "Bargantua : seulement avec l'extension Méga-Dimension"
+  },
+  "554": {
+   "status": "none",
+   "note": "Darumarond : seulement avec l'extension Méga-Dimension"
+  },
+  "555": {
+   "status": "none",
+   "note": "Darumacho : seulement avec l'extension Méga-Dimension"
+  },
+  "556": {
+   "status": "none",
+   "note": "Maracachi : seulement avec l'extension Méga-Dimension"
+  },
+  "557": {
+   "status": "none",
+   "note": "Crabicoque : seulement avec l'extension Méga-Dimension"
+  },
+  "558": {
+   "status": "none",
+   "note": "Crabaraque : seulement avec l'extension Méga-Dimension"
+  },
+  "561": {
+   "status": "none",
+   "note": "Cryptéro : seulement avec l'extension Méga-Dimension"
+  },
+  "562": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "563": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "564": {
+   "status": "none",
+   "note": "Carapagos : seulement avec l'extension Méga-Dimension"
+  },
+  "565": {
+   "status": "none",
+   "note": "Mégapagos : seulement avec l'extension Méga-Dimension"
+  },
+  "566": {
+   "status": "none",
+   "note": "Arkéapti : seulement avec l'extension Méga-Dimension"
+  },
+  "567": {
+   "status": "none",
+   "note": "Aéroptéryx : seulement avec l'extension Méga-Dimension"
+  },
+  "570": {
+   "status": "none",
+   "note": "Zorua : seulement avec l'extension Méga-Dimension"
+  },
+  "571": {
+   "status": "none",
+   "note": "Zoroark : seulement avec l'extension Méga-Dimension"
+  },
+  "572": {
+   "status": "none",
+   "note": "Chinchidou : seulement avec l'extension Méga-Dimension"
+  },
+  "573": {
+   "status": "none",
+   "note": "Pashmilla : seulement avec l'extension Méga-Dimension"
+  },
+  "574": {
+   "status": "none",
+   "note": "Scrutella : seulement avec l'extension Méga-Dimension"
+  },
+  "575": {
+   "status": "none",
+   "note": "Mesmérella : seulement avec l'extension Méga-Dimension"
+  },
+  "576": {
+   "status": "none",
+   "note": "Sidérella : seulement avec l'extension Méga-Dimension"
+  },
+  "577": {
+   "status": "none",
+   "note": "Nucléos : seulement avec l'extension Méga-Dimension"
+  },
+  "578": {
+   "status": "none",
+   "note": "Méios : seulement avec l'extension Méga-Dimension"
+  },
+  "579": {
+   "status": "none",
+   "note": "Symbios : seulement avec l'extension Méga-Dimension"
+  },
+  "580": {
+   "status": "none",
+   "note": "Couaneton : seulement avec l'extension Méga-Dimension"
+  },
+  "581": {
+   "status": "none",
+   "note": "Lakmécygne : seulement avec l'extension Méga-Dimension"
+  },
+  "585": {
+   "status": "none",
+   "note": "Vivaldaim : seulement avec l'extension Méga-Dimension"
+  },
+  "586": {
+   "status": "none",
+   "note": "Haydaim : seulement avec l'extension Méga-Dimension"
+  },
+  "588": {
+   "status": "none",
+   "note": "Carabing : seulement avec l'extension Méga-Dimension"
+  },
+  "589": {
+   "status": "none",
+   "note": "Lançargot : seulement avec l'extension Méga-Dimension"
+  },
+  "590": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "591": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "592": {
+   "status": "none",
+   "note": "Viskuse : seulement avec l'extension Méga-Dimension"
+  },
+  "593": {
+   "status": "none",
+   "note": "Moyade : seulement avec l'extension Méga-Dimension"
+  },
+  "594": {
+   "status": "none",
+   "note": "Mamanbo : seulement avec l'extension Méga-Dimension"
+  },
+  "595": {
+   "status": "none",
+   "note": "Statitik : seulement avec l'extension Méga-Dimension"
+  },
+  "596": {
+   "status": "none",
+   "note": "Mygavolt : seulement avec l'extension Méga-Dimension"
+  },
+  "597": {
+   "status": "none",
+   "note": "Grindur : seulement avec l'extension Méga-Dimension"
+  },
+  "598": {
+   "status": "none",
+   "note": "Noacier : seulement avec l'extension Méga-Dimension"
+  },
+  "599": {
+   "status": "none",
+   "note": "Tic : seulement avec l'extension Méga-Dimension"
+  },
+  "600": {
+   "status": "none",
+   "note": "Clic : seulement avec l'extension Méga-Dimension"
+  },
+  "601": {
+   "status": "none",
+   "note": "Cliticlic : seulement avec l'extension Méga-Dimension"
+  },
+  "605": {
+   "status": "none",
+   "note": "Lewsor : seulement avec l'extension Méga-Dimension"
+  },
+  "606": {
+   "status": "none",
+   "note": "Neitram : seulement avec l'extension Méga-Dimension"
+  },
+  "610": {
+   "status": "none",
+   "note": "Coupenotte : seulement avec l'extension Méga-Dimension"
+  },
+  "611": {
+   "status": "none",
+   "note": "Incisache : seulement avec l'extension Méga-Dimension"
+  },
+  "612": {
+   "status": "none",
+   "note": "Tranchodon : seulement avec l'extension Méga-Dimension"
+  },
+  "613": {
+   "status": "none",
+   "note": "Polarhume : seulement avec l'extension Méga-Dimension"
+  },
+  "614": {
+   "status": "none",
+   "note": "Polagriffe : seulement avec l'extension Méga-Dimension"
+  },
+  "615": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "616": {
+   "status": "none",
+   "note": "Escargaume : seulement avec l'extension Méga-Dimension"
+  },
+  "617": {
+   "status": "none",
+   "note": "Limaspeed : seulement avec l'extension Méga-Dimension"
+  },
+  "619": {
+   "status": "none",
+   "note": "Kungfouine : seulement avec l'extension Méga-Dimension"
+  },
+  "620": {
+   "status": "none",
+   "note": "Shaofouine : seulement avec l'extension Méga-Dimension"
+  },
+  "621": {
+   "status": "none",
+   "note": "Drakkarmin : seulement avec l'extension Méga-Dimension"
+  },
+  "622": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "623": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "624": {
+   "status": "none",
+   "note": "Scalpion : seulement avec l'extension Méga-Dimension"
+  },
+  "625": {
+   "status": "none",
+   "note": "Scalproie : seulement avec l'extension Méga-Dimension"
+  },
+  "626": {
+   "status": "none",
+   "note": "Frison : seulement avec l'extension Méga-Dimension"
+  },
+  "627": {
+   "status": "none",
+   "note": "Furaiglon : seulement avec l'extension Méga-Dimension"
+  },
+  "628": {
+   "status": "none",
+   "note": "Gueriaigle : seulement avec l'extension Méga-Dimension"
+  },
+  "629": {
+   "status": "none",
+   "note": "Vostourno : seulement avec l'extension Méga-Dimension"
+  },
+  "630": {
+   "status": "none",
+   "note": "Vaututrice : seulement avec l'extension Méga-Dimension"
+  },
+  "631": {
+   "status": "none",
+   "note": "Aflamanoir : seulement avec l'extension Méga-Dimension"
+  },
+  "632": {
+   "status": "none",
+   "note": "Fermite : seulement avec l'extension Méga-Dimension"
+  },
+  "633": {
+   "status": "none",
+   "note": "Solochi : seulement avec l'extension Méga-Dimension"
+  },
+  "634": {
+   "status": "none",
+   "note": "Diamat : seulement avec l'extension Méga-Dimension"
+  },
+  "635": {
+   "status": "none",
+   "note": "Trioxhydre : seulement avec l'extension Méga-Dimension"
+  },
+  "636": {
+   "status": "none",
+   "note": "Pyronille : seulement avec l'extension Méga-Dimension"
+  },
+  "637": {
+   "status": "none",
+   "note": "Pyrax : seulement avec l'extension Méga-Dimension"
+  },
+  "638": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "639": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "640": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "641": {
+   "status": "none",
+   "note": "Boréas : seulement avec l'extension Méga-Dimension"
+  },
+  "642": {
+   "status": "none",
+   "note": "Fulguris : seulement avec l'extension Méga-Dimension"
+  },
+  "643": {
+   "status": "none",
+   "note": "Reshiram : seulement avec l'extension Méga-Dimension"
+  },
+  "644": {
+   "status": "none",
+   "note": "Zekrom : seulement avec l'extension Méga-Dimension"
+  },
+  "645": {
+   "status": "none",
+   "note": "Démétéros : seulement avec l'extension Méga-Dimension"
+  },
+  "646": {
+   "status": "none",
+   "note": "Kyurem : seulement avec l'extension Méga-Dimension"
+  },
+  "647": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "648": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "649": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "666": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus) (ou distribution événementielle passée)"
+  },
+  "705": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "706": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "713": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "720": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "721": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "722": {
+   "status": "none",
+   "note": "Brindibou : seulement avec l'extension Méga-Dimension"
+  },
+  "723": {
+   "status": "none",
+   "note": "Efflèche : seulement avec l'extension Méga-Dimension"
+  },
+  "724": {
+   "status": "none",
+   "note": "Archéduc : seulement avec l'extension Méga-Dimension"
+  },
+  "725": {
+   "status": "none",
+   "note": "Flamiaou : seulement avec l'extension Méga-Dimension"
+  },
+  "726": {
+   "status": "none",
+   "note": "Matoufeu : seulement avec l'extension Méga-Dimension"
+  },
+  "727": {
+   "status": "none",
+   "note": "Félinferno : seulement avec l'extension Méga-Dimension"
+  },
+  "728": {
+   "status": "none",
+   "note": "Otaquin : seulement avec l'extension Méga-Dimension"
+  },
+  "729": {
+   "status": "none",
+   "note": "Otarlette : seulement avec l'extension Méga-Dimension"
+  },
+  "730": {
+   "status": "none",
+   "note": "Oratoria : seulement avec l'extension Méga-Dimension"
+  },
+  "731": {
+   "status": "none",
+   "note": "Picassaut : seulement avec l'extension Méga-Dimension"
+  },
+  "732": {
+   "status": "none",
+   "note": "Piclairon : seulement avec l'extension Méga-Dimension"
+  },
+  "733": {
+   "status": "none",
+   "note": "Bazoucan : seulement avec l'extension Méga-Dimension"
+  },
+  "734": {
+   "status": "none",
+   "note": "Manglouton : seulement avec l'extension Méga-Dimension"
+  },
+  "735": {
+   "status": "none",
+   "note": "Argouste : seulement avec l'extension Méga-Dimension"
+  },
+  "736": {
+   "status": "none",
+   "note": "Larvibule : seulement avec l'extension Méga-Dimension"
+  },
+  "737": {
+   "status": "none",
+   "note": "Chrysapile : seulement avec l'extension Méga-Dimension"
+  },
+  "738": {
+   "status": "none",
+   "note": "Lucanon : seulement avec l'extension Méga-Dimension"
+  },
+  "739": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "740": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "741": {
+   "status": "none",
+   "note": "Plumeline : seulement avec l'extension Méga-Dimension"
+  },
+  "742": {
+   "status": "none",
+   "note": "Bombydou : seulement avec l'extension Méga-Dimension"
+  },
+  "743": {
+   "status": "none",
+   "note": "Rubombelle : seulement avec l'extension Méga-Dimension"
+  },
+  "744": {
+   "status": "none",
+   "note": "Rocabot : seulement avec l'extension Méga-Dimension"
+  },
+  "745": {
+   "status": "none",
+   "note": "Lougaroc : seulement avec l'extension Méga-Dimension"
+  },
+  "746": {
+   "status": "none",
+   "note": "Froussardine : seulement avec l'extension Méga-Dimension"
+  },
+  "747": {
+   "status": "none",
+   "note": "Vorastérie : seulement avec l'extension Méga-Dimension"
+  },
+  "748": {
+   "status": "none",
+   "note": "Prédastérie : seulement avec l'extension Méga-Dimension"
+  },
+  "749": {
+   "status": "none",
+   "note": "Tiboudet : seulement avec l'extension Méga-Dimension"
+  },
+  "750": {
+   "status": "none",
+   "note": "Bourrinos : seulement avec l'extension Méga-Dimension"
+  },
+  "751": {
+   "status": "none",
+   "note": "Araqua : seulement avec l'extension Méga-Dimension"
+  },
+  "752": {
+   "status": "none",
+   "note": "Tarenbulle : seulement avec l'extension Méga-Dimension"
+  },
+  "753": {
+   "status": "none",
+   "note": "Mimantis : seulement avec l'extension Méga-Dimension"
+  },
+  "754": {
+   "status": "none",
+   "note": "Floramantis : seulement avec l'extension Méga-Dimension"
+  },
+  "755": {
+   "status": "none",
+   "note": "Spododo : seulement avec l'extension Méga-Dimension"
+  },
+  "756": {
+   "status": "none",
+   "note": "Lampignon : seulement avec l'extension Méga-Dimension"
+  },
+  "757": {
+   "status": "none",
+   "note": "Tritox : seulement avec l'extension Méga-Dimension"
+  },
+  "758": {
+   "status": "none",
+   "note": "Malamandre : seulement avec l'extension Méga-Dimension"
+  },
+  "759": {
+   "status": "none",
+   "note": "Nounourson : seulement avec l'extension Méga-Dimension"
+  },
+  "760": {
+   "status": "none",
+   "note": "Chelours : seulement avec l'extension Méga-Dimension"
+  },
+  "761": {
+   "status": "none",
+   "note": "Croquine : seulement avec l'extension Méga-Dimension"
+  },
+  "762": {
+   "status": "none",
+   "note": "Candine : seulement avec l'extension Méga-Dimension"
+  },
+  "763": {
+   "status": "none",
+   "note": "Sucreine : seulement avec l'extension Méga-Dimension"
+  },
+  "764": {
+   "status": "none",
+   "note": "Guérilande : seulement avec l'extension Méga-Dimension"
+  },
+  "765": {
+   "status": "none",
+   "note": "Gouroutan : seulement avec l'extension Méga-Dimension"
+  },
+  "766": {
+   "status": "none",
+   "note": "Quartermac : seulement avec l'extension Méga-Dimension"
+  },
+  "767": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "768": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "769": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "770": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "771": {
+   "status": "none",
+   "note": "Concombaffe : seulement avec l'extension Méga-Dimension"
+  },
+  "772": {
+   "status": "none",
+   "note": "Type:0 : seulement avec l'extension Méga-Dimension"
+  },
+  "773": {
+   "status": "none",
+   "note": "Silvallié : seulement avec l'extension Méga-Dimension"
+  },
+  "774": {
+   "status": "none",
+   "note": "Météno : seulement avec l'extension Méga-Dimension"
+  },
+  "775": {
+   "status": "none",
+   "note": "Dodoala : seulement avec l'extension Méga-Dimension"
+  },
+  "776": {
+   "status": "none",
+   "note": "Boumata : seulement avec l'extension Méga-Dimension"
+  },
+  "777": {
+   "status": "none",
+   "note": "Togedemaru : seulement avec l'extension Méga-Dimension"
+  },
+  "778": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "779": {
+   "status": "none",
+   "note": "Denticrisse : seulement avec l'extension Méga-Dimension"
+  },
+  "781": {
+   "status": "none",
+   "note": "Sinistrail : seulement avec l'extension Méga-Dimension"
+  },
+  "782": {
+   "status": "none",
+   "note": "Bébécaille : seulement avec l'extension Méga-Dimension"
+  },
+  "783": {
+   "status": "none",
+   "note": "Écaïd : seulement avec l'extension Méga-Dimension"
+  },
+  "784": {
+   "status": "none",
+   "note": "Ékaïser : seulement avec l'extension Méga-Dimension"
+  },
+  "785": {
+   "status": "none",
+   "note": "Tokorico : seulement avec l'extension Méga-Dimension"
+  },
+  "786": {
+   "status": "none",
+   "note": "Tokopiyon : seulement avec l'extension Méga-Dimension"
+  },
+  "787": {
+   "status": "none",
+   "note": "Tokotoro : seulement avec l'extension Méga-Dimension"
+  },
+  "788": {
+   "status": "none",
+   "note": "Tokopisco : seulement avec l'extension Méga-Dimension"
+  },
+  "789": {
+   "status": "none",
+   "note": "Cosmog : seulement avec l'extension Méga-Dimension"
+  },
+  "790": {
+   "status": "none",
+   "note": "Cosmovum : seulement avec l'extension Méga-Dimension"
+  },
+  "791": {
+   "status": "none",
+   "note": "Solgaleo : seulement avec l'extension Méga-Dimension"
+  },
+  "792": {
+   "status": "none",
+   "note": "Lunala : seulement avec l'extension Méga-Dimension"
+  },
+  "793": {
+   "status": "none",
+   "note": "Zéroïd : seulement avec l'extension Méga-Dimension"
+  },
+  "794": {
+   "status": "none",
+   "note": "Mouscoto : seulement avec l'extension Méga-Dimension"
+  },
+  "795": {
+   "status": "none",
+   "note": "Cancrelove : seulement avec l'extension Méga-Dimension"
+  },
+  "796": {
+   "status": "none",
+   "note": "Câblifère : seulement avec l'extension Méga-Dimension"
+  },
+  "797": {
+   "status": "none",
+   "note": "Bamboiselle : seulement avec l'extension Méga-Dimension"
+  },
+  "798": {
+   "status": "none",
+   "note": "Katagami : seulement avec l'extension Méga-Dimension"
+  },
+  "799": {
+   "status": "none",
+   "note": "Engloutyran : seulement avec l'extension Méga-Dimension"
+  },
+  "800": {
+   "status": "none",
+   "note": "Necrozma : seulement avec l'extension Méga-Dimension"
+  },
+  "801": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "802": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "803": {
+   "status": "none",
+   "note": "Vémini : seulement avec l'extension Méga-Dimension"
+  },
+  "804": {
+   "status": "none",
+   "note": "Mandrillon : seulement avec l'extension Méga-Dimension"
+  },
+  "805": {
+   "status": "none",
+   "note": "Ama-Ama : seulement avec l'extension Méga-Dimension"
+  },
+  "806": {
+   "status": "none",
+   "note": "Pierroteknik : seulement avec l'extension Méga-Dimension"
+  },
+  "807": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "808": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "809": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "810": {
+   "status": "none",
+   "note": "Ouistempo : seulement avec l'extension Méga-Dimension"
+  },
+  "811": {
+   "status": "none",
+   "note": "Badabouin : seulement avec l'extension Méga-Dimension"
+  },
+  "812": {
+   "status": "none",
+   "note": "Gorythmic : seulement avec l'extension Méga-Dimension"
+  },
+  "813": {
+   "status": "none",
+   "note": "Flambino : seulement avec l'extension Méga-Dimension"
+  },
+  "814": {
+   "status": "none",
+   "note": "Lapyro : seulement avec l'extension Méga-Dimension"
+  },
+  "815": {
+   "status": "none",
+   "note": "Pyrobut : seulement avec l'extension Méga-Dimension"
+  },
+  "816": {
+   "status": "none",
+   "note": "Larméléon : seulement avec l'extension Méga-Dimension"
+  },
+  "817": {
+   "status": "none",
+   "note": "Arrozard : seulement avec l'extension Méga-Dimension"
+  },
+  "818": {
+   "status": "none",
+   "note": "Lézargus : seulement avec l'extension Méga-Dimension"
+  },
+  "819": {
+   "status": "none",
+   "note": "Rongourmand : seulement avec l'extension Méga-Dimension"
+  },
+  "820": {
+   "status": "none",
+   "note": "Rongrigou : seulement avec l'extension Méga-Dimension"
+  },
+  "821": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "822": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "823": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "824": {
+   "status": "none",
+   "note": "Larvadar : seulement avec l'extension Méga-Dimension"
+  },
+  "825": {
+   "status": "none",
+   "note": "Coléodôme : seulement avec l'extension Méga-Dimension"
+  },
+  "826": {
+   "status": "none",
+   "note": "Astronelle : seulement avec l'extension Méga-Dimension"
+  },
+  "827": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "828": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "829": {
+   "status": "none",
+   "note": "Tournicoton : seulement avec l'extension Méga-Dimension"
+  },
+  "830": {
+   "status": "none",
+   "note": "Blancoton : seulement avec l'extension Méga-Dimension"
+  },
+  "831": {
+   "status": "none",
+   "note": "Moumouton : seulement avec l'extension Méga-Dimension"
+  },
+  "832": {
+   "status": "none",
+   "note": "Moumouflon : seulement avec l'extension Méga-Dimension"
+  },
+  "833": {
+   "status": "none",
+   "note": "Khélocrok : seulement avec l'extension Méga-Dimension"
+  },
+  "834": {
+   "status": "none",
+   "note": "Torgamord : seulement avec l'extension Méga-Dimension"
+  },
+  "835": {
+   "status": "none",
+   "note": "Voltoutou : seulement avec l'extension Méga-Dimension"
+  },
+  "836": {
+   "status": "none",
+   "note": "Fulgudog : seulement avec l'extension Méga-Dimension"
+  },
+  "837": {
+   "status": "none",
+   "note": "Charbi : seulement avec l'extension Méga-Dimension"
+  },
+  "838": {
+   "status": "none",
+   "note": "Wagomine : seulement avec l'extension Méga-Dimension"
+  },
+  "839": {
+   "status": "none",
+   "note": "Monthracite : seulement avec l'extension Méga-Dimension"
+  },
+  "840": {
+   "status": "none",
+   "note": "Verpom : seulement avec l'extension Méga-Dimension"
+  },
+  "841": {
+   "status": "none",
+   "note": "Pomdrapi : seulement avec l'extension Méga-Dimension"
+  },
+  "842": {
+   "status": "none",
+   "note": "Dratatin : seulement avec l'extension Méga-Dimension"
+  },
+  "843": {
+   "status": "none",
+   "note": "Dunaja : seulement avec l'extension Méga-Dimension"
+  },
+  "844": {
+   "status": "none",
+   "note": "Dunaconda : seulement avec l'extension Méga-Dimension"
+  },
+  "845": {
+   "status": "none",
+   "note": "Nigosier : seulement avec l'extension Méga-Dimension"
+  },
+  "846": {
+   "status": "none",
+   "note": "Embrochet : seulement avec l'extension Méga-Dimension"
+  },
+  "847": {
+   "status": "none",
+   "note": "Hastacuda : seulement avec l'extension Méga-Dimension"
+  },
+  "848": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "849": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "850": {
+   "status": "none",
+   "note": "Grillepattes : seulement avec l'extension Méga-Dimension"
+  },
+  "851": {
+   "status": "none",
+   "note": "Scolocendre : seulement avec l'extension Méga-Dimension"
+  },
+  "852": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "853": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "854": {
+   "status": "none",
+   "note": "Théffroi : seulement avec l'extension Méga-Dimension"
+  },
+  "855": {
+   "status": "none",
+   "note": "Polthégeist : seulement avec l'extension Méga-Dimension"
+  },
+  "856": {
+   "status": "none",
+   "note": "Bibichut : seulement avec l'extension Méga-Dimension"
+  },
+  "857": {
+   "status": "none",
+   "note": "Chapotus : seulement avec l'extension Méga-Dimension"
+  },
+  "858": {
+   "status": "none",
+   "note": "Sorcilence : seulement avec l'extension Méga-Dimension"
+  },
+  "859": {
+   "status": "none",
+   "note": "Grimalin : seulement avec l'extension Méga-Dimension"
+  },
+  "860": {
+   "status": "none",
+   "note": "Fourbelin : seulement avec l'extension Méga-Dimension"
+  },
+  "861": {
+   "status": "none",
+   "note": "Angoliath : seulement avec l'extension Méga-Dimension"
+  },
+  "862": {
+   "status": "none",
+   "note": "Ixon : seulement avec l'extension Méga-Dimension"
+  },
+  "863": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "864": {
+   "status": "none",
+   "note": "Corayôme : seulement avec l'extension Méga-Dimension"
+  },
+  "865": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "866": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "867": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "868": {
+   "status": "none",
+   "note": "Crèmy : seulement avec l'extension Méga-Dimension"
+  },
+  "869": {
+   "status": "none",
+   "note": "Charmilly : seulement avec l'extension Méga-Dimension"
+  },
+  "871": {
+   "status": "none",
+   "note": "Wattapik : seulement avec l'extension Méga-Dimension"
+  },
+  "872": {
+   "status": "none",
+   "note": "Frissonille : seulement avec l'extension Méga-Dimension"
+  },
+  "873": {
+   "status": "none",
+   "note": "Beldeneige : seulement avec l'extension Méga-Dimension"
+  },
+  "874": {
+   "status": "none",
+   "note": "Dolman : seulement avec l'extension Méga-Dimension"
+  },
+  "875": {
+   "status": "none",
+   "note": "Bekaglaçon : seulement avec l'extension Méga-Dimension"
+  },
+  "876": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "877": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "878": {
+   "status": "none",
+   "note": "Charibari : seulement avec l'extension Méga-Dimension"
+  },
+  "879": {
+   "status": "none",
+   "note": "Pachyradjah : seulement avec l'extension Méga-Dimension"
+  },
+  "880": {
+   "status": "none",
+   "note": "Galvagon : seulement avec l'extension Méga-Dimension"
+  },
+  "881": {
+   "status": "none",
+   "note": "Galvagla : seulement avec l'extension Méga-Dimension"
+  },
+  "882": {
+   "status": "none",
+   "note": "Hydragon : seulement avec l'extension Méga-Dimension"
+  },
+  "883": {
+   "status": "none",
+   "note": "Hydragla : seulement avec l'extension Méga-Dimension"
+  },
+  "884": {
+   "status": "none",
+   "note": "Duralugon : seulement avec l'extension Méga-Dimension"
+  },
+  "885": {
+   "status": "none",
+   "note": "Fantyrm : seulement avec l'extension Méga-Dimension"
+  },
+  "886": {
+   "status": "none",
+   "note": "Dispareptil : seulement avec l'extension Méga-Dimension"
+  },
+  "887": {
+   "status": "none",
+   "note": "Lanssorien : seulement avec l'extension Méga-Dimension"
+  },
+  "888": {
+   "status": "none",
+   "note": "Zacian : seulement avec l'extension Méga-Dimension"
+  },
+  "889": {
+   "status": "none",
+   "note": "Zamazenta : seulement avec l'extension Méga-Dimension"
+  },
+  "890": {
+   "status": "none",
+   "note": "Éthernatos : seulement avec l'extension Méga-Dimension"
+  },
+  "891": {
+   "status": "none",
+   "note": "Wushours : seulement avec l'extension Méga-Dimension"
+  },
+  "892": {
+   "status": "none",
+   "note": "Shifours : seulement avec l'extension Méga-Dimension"
+  },
+  "893": {
+   "status": "none",
+   "note": "Zarude : seulement avec l'extension Méga-Dimension"
+  },
+  "894": {
+   "status": "none",
+   "note": "Regieleki : seulement avec l'extension Méga-Dimension"
+  },
+  "895": {
+   "status": "none",
+   "note": "Regidrago : seulement avec l'extension Méga-Dimension"
+  },
+  "896": {
+   "status": "none",
+   "note": "Blizzeval : seulement avec l'extension Méga-Dimension"
+  },
+  "897": {
+   "status": "none",
+   "note": "Spectreval : seulement avec l'extension Méga-Dimension"
+  },
+  "898": {
+   "status": "none",
+   "note": "Sylveroy : seulement avec l'extension Méga-Dimension"
+  },
+  "899": {
+   "status": "none",
+   "note": "Cerbyllin : seulement avec l'extension Méga-Dimension"
+  },
+  "901": {
+   "status": "none",
+   "note": "Ursaking : seulement avec l'extension Méga-Dimension"
+  },
+  "902": {
+   "status": "none",
+   "note": "Paragruel : seulement avec l'extension Méga-Dimension"
+  },
+  "903": {
+   "status": "none",
+   "note": "Farfurex : seulement avec l'extension Méga-Dimension"
+  },
+  "904": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "905": {
+   "status": "none",
+   "note": "Amovénus : seulement avec l'extension Méga-Dimension"
+  },
+  "906": {
+   "status": "none",
+   "note": "Poussacha : seulement avec l'extension Méga-Dimension"
+  },
+  "907": {
+   "status": "none",
+   "note": "Matourgeon : seulement avec l'extension Méga-Dimension"
+  },
+  "908": {
+   "status": "none",
+   "note": "Miascarade : seulement avec l'extension Méga-Dimension"
+  },
+  "909": {
+   "status": "none",
+   "note": "Chochodile : seulement avec l'extension Méga-Dimension"
+  },
+  "910": {
+   "status": "none",
+   "note": "Crocogril : seulement avec l'extension Méga-Dimension"
+  },
+  "911": {
+   "status": "none",
+   "note": "Flâmigator : seulement avec l'extension Méga-Dimension"
+  },
+  "912": {
+   "status": "none",
+   "note": "Coiffeton : seulement avec l'extension Méga-Dimension"
+  },
+  "913": {
+   "status": "none",
+   "note": "Canarbello : seulement avec l'extension Méga-Dimension"
+  },
+  "914": {
+   "status": "none",
+   "note": "Palmaval : seulement avec l'extension Méga-Dimension"
+  },
+  "915": {
+   "status": "none",
+   "note": "Gourmelet : seulement avec l'extension Méga-Dimension"
+  },
+  "916": {
+   "status": "none",
+   "note": "Fragroin : seulement avec l'extension Méga-Dimension"
+  },
+  "917": {
+   "status": "none",
+   "note": "Tissenboule : seulement avec l'extension Méga-Dimension"
+  },
+  "918": {
+   "status": "none",
+   "note": "Filentrappe : seulement avec l'extension Méga-Dimension"
+  },
+  "919": {
+   "status": "none",
+   "note": "Lilliterelle : seulement avec l'extension Méga-Dimension"
+  },
+  "920": {
+   "status": "none",
+   "note": "Gambex : seulement avec l'extension Méga-Dimension"
+  },
+  "921": {
+   "status": "none",
+   "note": "Pohm : seulement avec l'extension Méga-Dimension"
+  },
+  "922": {
+   "status": "none",
+   "note": "Pohmotte : seulement avec l'extension Méga-Dimension"
+  },
+  "923": {
+   "status": "none",
+   "note": "Pohmarmotte : seulement avec l'extension Méga-Dimension"
+  },
+  "924": {
+   "status": "none",
+   "note": "Compagnol : seulement avec l'extension Méga-Dimension"
+  },
+  "925": {
+   "status": "none",
+   "note": "Famignol : seulement avec l'extension Méga-Dimension"
+  },
+  "926": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "927": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "928": {
+   "status": "none",
+   "note": "Olivini : seulement avec l'extension Méga-Dimension"
+  },
+  "929": {
+   "status": "none",
+   "note": "Olivado : seulement avec l'extension Méga-Dimension"
+  },
+  "930": {
+   "status": "none",
+   "note": "Arboliva : seulement avec l'extension Méga-Dimension"
+  },
+  "931": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "932": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "933": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "934": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "935": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "936": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "937": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "938": {
+   "status": "none",
+   "note": "Têtampoule : seulement avec l'extension Méga-Dimension"
+  },
+  "939": {
+   "status": "none",
+   "note": "Ampibidou : seulement avec l'extension Méga-Dimension"
+  },
+  "940": {
+   "status": "none",
+   "note": "Zapétrel : seulement avec l'extension Méga-Dimension"
+  },
+  "941": {
+   "status": "none",
+   "note": "Fulgulairo : seulement avec l'extension Méga-Dimension"
+  },
+  "942": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "943": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "944": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "945": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "946": {
+   "status": "none",
+   "note": "Virovent : seulement avec l'extension Méga-Dimension"
+  },
+  "947": {
+   "status": "none",
+   "note": "Virevorreur : seulement avec l'extension Méga-Dimension"
+  },
+  "948": {
+   "status": "none",
+   "note": "Terracool : seulement avec l'extension Méga-Dimension"
+  },
+  "949": {
+   "status": "none",
+   "note": "Terracruel : seulement avec l'extension Méga-Dimension"
+  },
+  "950": {
+   "status": "none",
+   "note": "Craparoi : seulement avec l'extension Méga-Dimension"
+  },
+  "951": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "952": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "953": {
+   "status": "none",
+   "note": "Léboulérou : seulement avec l'extension Méga-Dimension"
+  },
+  "954": {
+   "status": "none",
+   "note": "Bérasca : seulement avec l'extension Méga-Dimension"
+  },
+  "955": {
+   "status": "none",
+   "note": "Flotillon : seulement avec l'extension Méga-Dimension"
+  },
+  "956": {
+   "status": "none",
+   "note": "Cléopsytra : seulement avec l'extension Méga-Dimension"
+  },
+  "957": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "958": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "959": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "960": {
+   "status": "none",
+   "note": "Taupikeau : seulement avec l'extension Méga-Dimension"
+  },
+  "961": {
+   "status": "none",
+   "note": "Triopikeau : seulement avec l'extension Méga-Dimension"
+  },
+  "962": {
+   "status": "none",
+   "note": "Lestombaile : seulement avec l'extension Méga-Dimension"
+  },
+  "963": {
+   "status": "none",
+   "note": "Dofin : seulement avec l'extension Méga-Dimension"
+  },
+  "964": {
+   "status": "none",
+   "note": "Superdofin : seulement avec l'extension Méga-Dimension"
+  },
+  "965": {
+   "status": "none",
+   "note": "Vrombi : seulement avec l'extension Méga-Dimension"
+  },
+  "966": {
+   "status": "none",
+   "note": "Vrombotor : seulement avec l'extension Méga-Dimension"
+  },
+  "967": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "968": {
+   "status": "none",
+   "note": "Ferdeter : seulement avec l'extension Méga-Dimension"
+  },
+  "969": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "970": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "971": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "972": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "973": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "974": {
+   "status": "none",
+   "note": "Piétacé : seulement avec l'extension Méga-Dimension"
+  },
+  "975": {
+   "status": "none",
+   "note": "Balbalèze : seulement avec l'extension Méga-Dimension"
+  },
+  "976": {
+   "status": "none",
+   "note": "Délestin : seulement avec l'extension Méga-Dimension"
+  },
+  "977": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "978": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "979": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "980": {
+   "status": "none",
+   "note": "Terraiste : seulement avec l'extension Méga-Dimension"
+  },
+  "981": {
+   "status": "none",
+   "note": "Farigiraf : seulement avec l'extension Méga-Dimension"
+  },
+  "982": {
+   "status": "none",
+   "note": "Deusolourdo : seulement avec l'extension Méga-Dimension"
+  },
+  "983": {
+   "status": "none",
+   "note": "Scalpereur : seulement avec l'extension Méga-Dimension"
+  },
+  "984": {
+   "status": "none",
+   "note": "Fort-Ivoire : seulement avec l'extension Méga-Dimension"
+  },
+  "985": {
+   "status": "none",
+   "note": "Hurle-Queue : seulement avec l'extension Méga-Dimension"
+  },
+  "986": {
+   "status": "none",
+   "note": "Fongus-Furie : seulement avec l'extension Méga-Dimension"
+  },
+  "987": {
+   "status": "none",
+   "note": "Flotte-Mèche : seulement avec l'extension Méga-Dimension"
+  },
+  "988": {
+   "status": "none",
+   "note": "Rampe-Ailes : seulement avec l'extension Méga-Dimension"
+  },
+  "989": {
+   "status": "none",
+   "note": "Pelage-Sablé : seulement avec l'extension Méga-Dimension"
+  },
+  "990": {
+   "status": "none",
+   "note": "Roue-de-Fer : seulement avec l'extension Méga-Dimension"
+  },
+  "991": {
+   "status": "none",
+   "note": "Hotte-de-Fer : seulement avec l'extension Méga-Dimension"
+  },
+  "992": {
+   "status": "none",
+   "note": "Paume-de-Fer : seulement avec l'extension Méga-Dimension"
+  },
+  "993": {
+   "status": "none",
+   "note": "Têtes-de-Fer : seulement avec l'extension Méga-Dimension"
+  },
+  "994": {
+   "status": "none",
+   "note": "Mite-de-Fer : seulement avec l'extension Méga-Dimension"
+  },
+  "995": {
+   "status": "none",
+   "note": "Épine-de-Fer : seulement avec l'extension Méga-Dimension"
+  },
+  "996": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "997": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "998": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "999": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "1000": {
+   "status": "transfer",
+   "note": "Échange avec un autre joueur (mise à jour 2.0.0 ou plus)"
+  },
+  "1001": {
+   "status": "none",
+   "note": "Chongjian : seulement avec l'extension Méga-Dimension"
+  },
+  "1002": {
+   "status": "none",
+   "note": "Baojian : seulement avec l'extension Méga-Dimension"
+  },
+  "1003": {
+   "status": "none",
+   "note": "Dinglu : seulement avec l'extension Méga-Dimension"
+  },
+  "1004": {
+   "status": "none",
+   "note": "Yuyu : seulement avec l'extension Méga-Dimension"
+  },
+  "1005": {
+   "status": "none",
+   "note": "Rugit-Lune : seulement avec l'extension Méga-Dimension"
+  },
+  "1006": {
+   "status": "none",
+   "note": "Garde-de-Fer : seulement avec l'extension Méga-Dimension"
+  },
+  "1007": {
+   "status": "none",
+   "note": "Koraidon : seulement avec l'extension Méga-Dimension"
+  },
+  "1008": {
+   "status": "none",
+   "note": "Miraidon : seulement avec l'extension Méga-Dimension"
+  },
+  "1009": {
+   "status": "none",
+   "note": "Serpente-Eau : seulement avec l'extension Méga-Dimension"
+  },
+  "1010": {
+   "status": "none",
+   "note": "Vert-de-Fer : seulement avec l'extension Méga-Dimension"
+  },
+  "1011": {
+   "status": "none",
+   "note": "Pomdramour : seulement avec l'extension Méga-Dimension"
+  },
+  "1012": {
+   "status": "none",
+   "note": "Poltchageist : seulement avec l'extension Méga-Dimension"
+  },
+  "1013": {
+   "status": "none",
+   "note": "Théffroyable : seulement avec l'extension Méga-Dimension"
+  },
+  "1014": {
+   "status": "none",
+   "note": "Félicanis : seulement avec l'extension Méga-Dimension"
+  },
+  "1015": {
+   "status": "none",
+   "note": "Fortusimia : seulement avec l'extension Méga-Dimension"
+  },
+  "1016": {
+   "status": "none",
+   "note": "Favianos : seulement avec l'extension Méga-Dimension"
+  },
+  "1017": {
+   "status": "none",
+   "note": "Ogerpon : seulement avec l'extension Méga-Dimension"
+  },
+  "1018": {
+   "status": "none",
+   "note": "Pondralugon : seulement avec l'extension Méga-Dimension"
+  },
+  "1019": {
+   "status": "none",
+   "note": "Pomdorochi : seulement avec l'extension Méga-Dimension"
+  },
+  "1020": {
+   "status": "none",
+   "note": "Feu-Perçant : seulement avec l'extension Méga-Dimension"
+  },
+  "1021": {
+   "status": "none",
+   "note": "Ire-Foudre : seulement avec l'extension Méga-Dimension"
+  },
+  "1022": {
+   "status": "none",
+   "note": "Roc-de-Fer : seulement avec l'extension Méga-Dimension"
+  },
+  "1023": {
+   "status": "none",
+   "note": "Chef-de-Fer : seulement avec l'extension Méga-Dimension"
+  },
+  "1024": {
+   "status": "none",
+   "note": "Terapagos : seulement avec l'extension Méga-Dimension"
+  },
+  "1025": {
+   "status": "none",
+   "note": "Pêchaminus : seulement avec l'extension Méga-Dimension"
+  }
+ },
+ "_info": "Généré par tools/import_bulba_dispo.js. Sert seulement aux Pokémon sans lieu connu dans le jeu."
+}
