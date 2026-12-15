@@ -28,8 +28,9 @@ function mvgOptions() {
 // génération d'un groupe de versions, et valeurs des attaques à l'époque de ce jeu
 function genOfMvg(mvg) { const g = Object.values(S.core.games).find((x) => x.mvg === mvg); return g ? g.gen : 9; }
 async function useGame(mvg) {
-  if (!S.movesChanges) S.movesChanges = (await readJSON('moves-changes.json')) || [];
-  if (!S.core._stpast) S.core._stpast = (await readJSON('stats-past.json')) || {};
+  if (!S.items) S.items = (await readJSON('items.json')) || { items: {}, games: {} };
+  if (mvg === 23) await ensureMvg(25); // liste de secours de learnable()
+  S.core._noAb = S.global.noAbilityVg.includes(mvg); // jeux sans talents
   if (S.core._movesVg !== mvg) { S.core._moves = Battle.movesForGame(S.moves.moves, S.movesChanges, mvg, S.core.vgOrder); S.core._movesVg = mvg; }
   return genOfMvg(mvg);
 }
@@ -37,23 +38,70 @@ async function ensureMvg(mvg) {
   if (!S.movesVg[mvg]) S.movesVg[mvg] = (await readJSON(`moves/${mvg}.json`)) || { machines: {}, learn: {} };
   return S.movesVg[mvg];
 }
-// attaques que le Pokémon peut apprendre dans ce jeu (sinon : celles de sa forme de base, sinon dans Écarlate/Violet)
+// ------------------------------------------------------------------ ce qui existe dans le jeu choisi
+const verOfMvg = (mvg) => Object.values(S.core.games).find((x) => x.mvg === mvg && !x.dlc);
+const speciesIn = (mvg, sid) => { const g = verOfMvg(mvg); return !g || S.engine.exists(g.id, sid); };
+// forme présente dans le jeu ? (la forme de base compte toujours si PokeAPI ne liste aucune autre forme de l'espèce)
+function formIn(mvg, pid) {
+  const pres = S.core.presence[mvg] || [];
+  return pres.includes(pid) || (!!S.core.pokemon[pid].def && !S.core.species[S.core.pokemon[pid].sp].vars.some((p) => pres.includes(p)));
+}
+const formsForGame = (mvg, sid) => S.core.species[sid].vars.filter((p) => formIn(mvg, p));
+const abilitiesOf = (pk, mvg) => (S.global.noAbilityVg.includes(mvg) ? [] : abilitiesFor(pk, genOfMvg(mvg)));
+// attaques que le Pokémon peut connaître dans ce jeu : les siennes et celles de ses pré-évolutions (attaques Œuf, anciennes CT…)
 function learnable(pkId, mvg) {
-  const pk = S.core.pokemon[pkId];
-  if (!pk) return [];
-  for (const g of [mvg, 25]) {
-    const data = S.movesVg[g];
-    if (!data) continue;
-    const list = data.learn[pkId] || data.learn[S.defPk[pk.sp]];
-    if (list && list.length) return [...new Set(list.map((x) => x[0]))].filter((m) => S.moves.moves[m]);
+  const data = S.movesVg[mvg];
+  const out = new Set();
+  const region = (p) => (/-(alola|galar|hisui|paldea)/.exec(p.ident) || [])[1] || '';
+  let pk = S.core.pokemon[pkId];
+  const reg = pk && region(pk);
+  while (data && pk) {
+    for (const x of data.learn[pk.id] || data.learn[S.defPk[pk.sp]] || []) out.add(x[0]);
+    const from = S.core.species[pk.sp].from;
+    if (!from) break;
+    pk = S.core.pokemon[(reg && S.core.species[from].vars.find((p) => region(S.core.pokemon[p]) === reg)) || S.defPk[from]];
   }
-  return [];
+  // fabuleux présents dans Diamant Étincelant / Perle Scintillante mais sans attaques dans PokeAPI : leur liste d'Écarlate / Violet,
+  // réduite aux attaques qui existent dans le jeu
+  if (data && !out.size && S.movesVg[25] && speciesIn(mvg, S.core.pokemon[pkId].sp)) {
+    const known = new Set(Object.values(data.learn).flatMap((l) => l.map((x) => x[0])));
+    for (const x of S.movesVg[25].learn[pkId] || []) if (known.has(x[0])) out.add(x[0]);
+  }
+  if (out.has(166)) for (const l of Object.values(data.learn)) for (const x of l) out.add(x[0]); // Gribouille : n'importe quelle attaque du jeu
+  return [...out].filter((m) => S.moves.moves[m]);
+}
+// objets qui donnent cette forme (Méga-Gemme, Orbe…), dans ce jeu si possible
+function itemsForForm(pkId, mvg) {
+  const ident = S.core.pokemon[pkId].ident;
+  const all = Object.keys(S.items.items).filter((id) => (S.items.items[id][2] || []).includes(ident));
+  const here = all.filter((id) => (S.items.games[mvg] || []).includes(id));
+  return here;
+}
+// ce qui est impossible dans le jeu choisi (les fiches des lieux de combat viennent des jeux : pas vérifiées)
+function teamIssues(mon, mvg, pool) {
+  if (mon.src && mon.src.fac) return [];
+  const out = [], gen = genOfMvg(mvg), pk = S.core.pokemon[mon.pk];
+  if (!speciesIn(mvg, mon.sp)) return [S.core.species[mon.sp].fr + ' n\'existe pas dans ce jeu.'];
+  if (!formIn(mvg, mon.pk)) out.push('La forme « ' + variantName(mon.pk) + ' » n\'existe pas dans ce jeu.');
+  const abs = abilitiesOf(pk, mvg);
+  if (abs.length && mon.ab && !abs.some((a) => a[0] === mon.ab)) out.push('Talent impossible dans ce jeu : ' + ((S.core.abilities[mon.ab] || {}).fr || '?') + '.');
+  if (mon.item && !(S.items.games[mvg] || []).includes(mon.item)) out.push('Objet absent de ce jeu : ' + (S.items.items[mon.item] || [mon.item])[0] + '.');
+  const need = itemsForForm(mon.pk, mvg);
+  if (need.length && !need.includes(mon.item)) out.push('Cette forme demande de tenir : ' + need.map((i) => S.items.items[i][0]).join(' ou ') + '.');
+  const mv = mon.moves.filter(Boolean);
+  const name = (m) => (S.moves.moves[m] || ['?'])[0];
+  const bad = mv.filter((m) => !pool.includes(m));
+  if (pool.length && bad.length) out.push('Pas apprise dans ce jeu (seulement par transfert ou événement, si elle existe) : ' + [...new Set(bad)].map(name).join(', ') + '.');
+  const twice = mv.filter((m, i) => mv.indexOf(m) !== i);
+  if (twice.length) out.push('Attaque choisie deux fois : ' + [...new Set(twice)].map(name).join(', ') + '.');
+  if (gen >= 3 && mvg !== 19 && mvg !== 24 && mon.ev.reduce((a, x) => a + (+x || 0), 0) > 510) out.push('Plus de 510 EV au total.');
+  return out;
 }
 // attaques apprises par montée de niveau jusqu'au niveau donné (ce qu'un Pokémon sauvage ou de dresseur a le plus souvent)
 function levelMoves(pkId, mvg, lvl) {
   const pk = S.core.pokemon[pkId];
   if (!pk) return [];
-  for (const g of [mvg, 25]) {
+  for (const g of [mvg]) {
     const data = S.movesVg[g];
     if (!data) continue;
     const list = data.learn[pkId] || data.learn[S.defPk[pk.sp]];
@@ -63,16 +111,19 @@ function levelMoves(pkId, mvg, lvl) {
 }
 const damaging = (mids) => mids.filter((m) => { const mv = (S.core._moves || S.moves.moves)[m]; return mv && mv[2] !== 1; });
 
-function newMon(sid) {
-  const pkId = S.defPk[sid] || sid;
+function newMon(sid, mvg) {
+  const here = mvg ? formsForGame(mvg, sid) : [];
+  const pkId = !here.length || here.includes(S.defPk[sid]) ? S.defPk[sid] || sid : here[0];
   const pk = S.core.pokemon[pkId];
-  const ab = pk && pk.ab && pk.ab[0] ? pk.ab[0][0] : 0;
+  const list = pk && mvg ? abilitiesOf(pk, mvg) : (pk && pk.ab) || [];
+  const ab = list[0] ? list[0][0] : 0;
   return { sp: sid, pk: pkId, lvl: 50, nature: 'hardy', ab, item: '', tera: pk ? pk.types[0] : 0, teraOn: false, moves: [0, 0, 0, 0], iv: [31, 31, 31, 31, 31, 31], ev: [0, 0, 0, 0, 0, 0], hpPct: 100, burned: false, boosts: [0, 0, 0, 0, 0, 0] };
 }
-function speciesDatalist() {
-  if ($('dl-species')) return;
-  const dl = h('datalist', { id: 'dl-species' });
-  for (const sp of Object.values(S.core.species)) dl.append(h('option', { value: sp.fr }));
+function speciesDatalist(mvg) {
+  const old = $('dl-species');
+  if (old) { if (+old.dataset.mvg === mvg) return; old.remove(); }
+  const dl = h('datalist', { id: 'dl-species', 'data-mvg': mvg });
+  for (const sp of Object.values(S.core.species)) if (speciesIn(mvg, sp.id)) dl.append(h('option', { value: sp.fr }));
   document.body.append(dl);
 }
 function findSpecies(txt) {
@@ -80,6 +131,13 @@ function findSpecies(txt) {
   if (!n) return null;
   const sp = Object.values(S.core.species).find((s) => norm(s.fr) === n || norm(s.en) === n || String(s.id) === n);
   return sp ? sp.id : null;
+}
+// espèce saisie par son nom, seulement si elle existe dans le jeu
+function pickSpecies(txt, mvg) {
+  const sid = findSpecies(txt);
+  if (!sid) { toast('Pokémon introuvable : ' + txt); return null; }
+  if (!speciesIn(mvg, sid)) { toast(S.core.species[sid].fr + ' n\'existe pas dans ce jeu'); return null; }
+  return sid;
 }
 function monSprite(mon) {
   const pk = S.core.pokemon[mon.pk];
@@ -104,11 +162,20 @@ function sel(value, options, onchange, attrs) {
 function num(value, min, max, onchange, attrs) {
   return h('input', Object.assign({ type: 'number', min, max, value, onchange: (e) => { let v = e.target.value === '' ? min : Math.round(+e.target.value); v = Math.max(min, Math.min(max, v)); onchange(v); } }, attrs || {}));
 }
+// liste des objets du jeu choisi, rangés par groupe
+function itemSelect(mon, mvg, redraw) {
+  const groups = Battle.itemGroups(S.items, mvg, genOfMvg(mvg), mon.item);
+  const none = (S.items.games[mvg] || []).length ? 'Aucun objet' : 'Pas d\'objet tenu dans ce jeu';
+  const s = h('select', { onchange: (e) => { mon.item = e.target.value; mon.itemName = ''; redraw(); } }, h('option', { value: '', selected: !mon.item }, none));
+  for (const [label, opts] of groups) s.append(h('optgroup', { label }, ...opts.map(([v, l]) => h('option', { value: v, selected: v === mon.item }, l))));
+  return s;
+}
 function field(label, el) { return h('label', { class: 'tm-field' }, h('span', null, label), el); }
 
 // fiche d'un Pokémon : variante, niveau, nature, talent, objet, téra, attaques, IV/EV et stats calculées
 function monEditor(mon, mvg, redraw, opts) {
   opts = opts || {};
+  mon.item = Battle.resolveItem(S.items, mon, mvg);
   const pk = S.core.pokemon[mon.pk];
   const sp = S.core.species[mon.sp];
   const box = h('div', { class: 'tm-card' });
@@ -116,20 +183,38 @@ function monEditor(mon, mvg, redraw, opts) {
   if (opts.onRemove) head.append(h('button', { class: 'tm-x', title: 'Retirer', onclick: opts.onRemove }, '✕'));
   box.append(head);
   const g = h('div', { class: 'tm-grid' });
-  if (sp.vars.length > 1) g.append(field('Forme', sel(mon.pk, sp.vars.map((p) => [p, variantName(p)]), (v) => { mon.pk = +v; const p2 = S.core.pokemon[mon.pk]; mon.ab = p2.ab[0] ? p2.ab[0][0] : 0; mon.moves = [0, 0, 0, 0]; redraw(); })));
+  const gen = genOfMvg(mvg);
+  const forms = sp.vars.filter((p) => p === mon.pk || formIn(mvg, p));
+  if (forms.length > 1) g.append(field('Forme', sel(mon.pk, forms.map((p) => [p, variantName(p)]), (v) => {
+    const before = itemsForForm(mon.pk, mvg);
+    mon.pk = +v;
+    const abs = abilitiesOf(S.core.pokemon[mon.pk], mvg);
+    mon.ab = abs[0] ? abs[0][0] : 0;
+    const pool2 = learnable(mon.pk, mvg); // Méga-Évolution… : on garde les attaques encore possibles
+    mon.moves = mon.moves.map((m) => (pool2.includes(m) ? m : 0));
+    // la forme dépend de l'objet tenu (Méga-Gemme, Orbe…)
+    const need = itemsForForm(mon.pk, mvg);
+    if (need.length && !need.includes(mon.item)) { mon.item = need[0]; mon.itemName = ''; } else if (!need.length && before.includes(mon.item)) { mon.item = ''; mon.itemName = ''; }
+    redraw();
+  })));
   g.append(field('Niveau', num(mon.lvl, 1, 100, (v) => { mon.lvl = v; redraw(); })));
-  g.append(field('Nature', sel(mon.nature, Object.entries(Battle.NATURES).sort((a, b) => a[1][0].localeCompare(b[1][0], 'fr')).map(([k, n]) => [k, n[0] + (n[1] !== n[2] ? ` (+${Battle.STAT_SHORT[n[1]]} −${Battle.STAT_SHORT[n[2]]})` : ' (neutre)')]), (v) => { mon.nature = v; redraw(); })));
-  g.append(field('Talent', sel(mon.ab, pk.ab.map(([id, hidden]) => [id, ((S.core.abilities[id] || {}).fr || '?') + (hidden ? ' (caché)' : '')]), (v) => { mon.ab = +v; redraw(); })));
-  g.append(field('Objet', sel(mon.item, Battle.ITEMS, (v) => { mon.item = v; mon.itemName = ''; redraw(); })));
+  if (gen >= 3) g.append(field('Nature', sel(mon.nature, Object.entries(Battle.NATURES).sort((a, b) => a[1][0].localeCompare(b[1][0], 'fr')).map(([k, n]) => [k, n[0] + (n[1] !== n[2] ? ` (+${Battle.STAT_SHORT[n[1]]} −${Battle.STAT_SHORT[n[2]]})` : ' (neutre)')]), (v) => { mon.nature = v; redraw(); })));
+  const abs = abilitiesOf(pk, mvg);
+  if (abs.length && mon.ab && !abs.some((a) => a[0] === mon.ab)) abs.push([mon.ab, 0]); // talent d'un autre jeu : gardé et signalé
+  if (abs.length) g.append(field('Talent', sel(mon.ab, abs.map(([id, hidden]) => [id, ((S.core.abilities[id] || {}).fr || '?') + (hidden ? ' (caché)' : '')]), (v) => { mon.ab = +v; redraw(); })));
+  g.append(field('Objet', itemSelect(mon, mvg, redraw)));
   if (mvg >= 25) g.append(field('Téracristal', sel(mon.tera, Object.entries(Battle.TYPE_FR).map(([t, n]) => [t, n]), (v) => { mon.tera = +v; redraw(); })));
   box.append(g);
-  if (mon.itemName && !mon.item) box.append(h('div', { class: 'muted', style: 'font-size:11px;margin:-4px 0 6px' }, 'Objet tenu : ' + mon.itemName + ' (sans effet sur les dégâts dans ce calcul)'));
+  const itemName = mon.item ? (S.items.items[mon.item] || [mon.item])[0] : mon.itemName;
+  if (itemName && !Battle.itemEffect(mon.item, genOfMvg(mvg))) box.append(h('div', { class: 'muted', style: 'font-size:11px;margin:-4px 0 6px' }, 'Objet tenu : ' + itemName + ' (son effet n\'est pas compté dans ce calcul)'));
   // attaques
   const pool = learnable(mon.pk, mvg).sort((a, b) => S.moves.moves[a][0].localeCompare(S.moves.moves[b][0], 'fr'));
+  const issues = teamIssues(mon, mvg, pool);
+  if (issues.length) box.append(h('div', { class: 'tm-verdict warn', style: 'margin:0 0 8px;padding:6px 8px;font-size:12px' }, ...issues.map((x) => h('div', null, '⚠ ' + x))));
   const mv = h('div', { class: 'tm-moves' });
   for (let i = 0; i < 4; i++) {
     const cur = mon.moves[i] || 0; // attaque venue d'une sauvegarde ou d'un lieu de combat : on la garde même si elle n'est pas dans la liste du jeu
-    mv.append(sel(cur, [[0, '— attaque ' + (i + 1) + ' —'], ...(cur && !pool.includes(cur) && S.moves.moves[cur] ? [cur] : []).concat(pool).map((m) => [m, moveLabel(m)])], (v) => { mon.moves[i] = +v; redraw(); }));
+    mv.append(sel(cur, [[0, '— attaque ' + (i + 1) + ' —'], ...(cur && !pool.includes(cur) && S.moves.moves[cur] ? [cur] : []).concat(pool.filter((m) => m === cur || !mon.moves.includes(m))).map((m) => [m, moveLabel(m)])], (v) => { mon.moves[i] = +v; redraw(); }));
   }
   if (!pool.length) mv.append(h('div', { class: 'muted' }, 'Pas de liste d\'attaques pour ce Pokémon dans ce jeu.'));
   box.append(mv);
@@ -140,21 +225,24 @@ function monEditor(mon, mvg, redraw, opts) {
 function statTable(mon, redraw) {
   const pk = S.core.pokemon[mon.pk];
   const b = Battle.build(S.core, mon, genOfMvg(S.core._movesVg || 25));
-  const nat = Battle.NATURES[mon.nature] || Battle.NATURES.hardy;
   const oldGen = genOfMvg(S.core._movesVg || 25) <= 2; // Gen 1-2 : pas de limite de 510 (Stat Exp), 255 par stat
-  const t = h('table', { class: 't tm-stats' }, h('tr', null, h('th', null, ''), h('th', null, 'Base'), h('th', null, 'IV'), h('th', null, 'EV'), h('th', null, 'Stat')));
+  const nat = (!oldGen && Battle.NATURES[mon.nature]) || Battle.NATURES.hardy;
+  const lgpe = S.core._movesVg === 19, pla = S.core._movesVg === 24; // Let's Go : PC (bonbons) ; Légendes Arceus : niveaux d'effort
+  const others = (i) => mon.ev.reduce((a, x, k) => a + (k === i ? 0 : +x || 0), 0);
+  const setEv = (i, v) => { const max = oldGen || lgpe || pla ? v : Math.max(0, 510 - others(i)); if (v > max) toast('510 EV au maximum : réduit à ' + max); mon.ev[i] = Math.min(v, max); redraw(); };
+  const t = h('table', { class: 't tm-stats' }, h('tr', null, h('th', null, ''), h('th', null, 'Base'), h('th', null, 'IV'), h('th', null, lgpe ? 'PC' : 'EV'), h('th', null, 'Stat')));
   for (let i = 0; i < 6; i++) {
     const cls = nat[1] !== nat[2] && i === nat[1] ? 'up' : nat[1] !== nat[2] && i === nat[2] ? 'down' : '';
     t.append(h('tr', null, h('td', { class: cls }, Battle.STAT_SHORT[i] + (cls === 'up' ? ' +' : cls === 'down' ? ' −' : '')), h('td', null, b.base[i]),
-      h('td', null, num(mon.iv[i], 0, 31, (v) => { mon.iv[i] = v; redraw(); })),
-      h('td', null, num(mon.ev[i], 0, oldGen ? 255 : 252, (v) => { mon.ev[i] = v; redraw(); }, oldGen ? {} : { step: 4 })),
+      h('td', null, num(oldGen ? mon.iv[i] & 30 : mon.iv[i], 0, oldGen ? 30 : 31, (v) => { mon.iv[i] = v; redraw(); }, oldGen ? { step: 2 } : {})),
+      h('td', null, num(mon.ev[i], 0, oldGen ? 255 : lgpe ? 200 : 252, (v) => setEv(i, v), oldGen || lgpe ? {} : { step: 4 })),
       h('td', { class: 'tm-final ' + cls }, b.stats[i])));
   }
   const total = mon.ev.reduce((a, x) => a + (+x || 0), 0);
   const fixedNote = (mon.fixed || []).length === 6 ? h('div', { class: 'muted', style: 'font-size:11px' }, (mon.lvl === 50 ? 'Stats données par Bulbapedia (niveau 50) : IV et EV ne changent rien.' : 'Stats de Bulbapedia valables au niveau 50 seulement : ici, calcul avec les IV et EV saisis.')) : '';
-  const foot = oldGen ? h('div', { class: 'tm-evtotal' }, 'EV = racine carrée de la Stat Exp (255 au maximum par stat)') : h('div', { class: 'tm-evtotal' + (total > 510 ? ' over' : '') }, `EV : ${total} / 510` + (total > 510 ? ' — trop d\'EV, le jeu en autorise 510 au total' : ''));
+  const foot = lgpe ? h('div', { class: 'tm-evtotal' }, 'PC : points gagnés avec les bonbons, 200 au maximum par stat (pas d\'EV dans Let\'s Go). Le bonus d\'amitié n\'est pas compté.') : pla ? h('div', { class: 'tm-evtotal' }, 'Légendes Arceus n\'a pas d\'EV mais des niveaux d\'effort et une autre formule : stats approximatives.') : oldGen ? h('div', { class: 'tm-evtotal' }, 'EV = racine carrée de la Stat Exp (255 au maximum par stat)') : h('div', { class: 'tm-evtotal' + (total > 510 ? ' over' : '') }, `EV : ${total} / 510` + (total > 510 ? ' — trop d\'EV, le jeu en autorise 510 au total' : ''));
   const quick = h('div', { class: 'tm-quick' },
-    h('button', { onclick: () => { mon.iv = [31, 31, 31, 31, 31, 31]; redraw(); } }, 'IV 31 partout'),
+    h('button', { onclick: () => { mon.iv = Array(6).fill(oldGen ? 30 : 31); redraw(); } }, oldGen ? 'IV 30 (DV 15) partout' : 'IV 31 partout'),
     h('button', { onclick: () => { mon.ev = [0, 0, 0, 0, 0, 0]; redraw(); } }, 'EV à 0'));
   return h('div', null, t, fixedNote, foot, quick);
 }
@@ -165,7 +253,7 @@ async function renderTeams(content) {
   const team = curTeam(st);
   await ensureMvg(team.mvg);
   const gen = await useGame(team.mvg);
-  speciesDatalist();
+  speciesDatalist(team.mvg);
   const redraw = () => { persist(); renderTools(); };
   const bar = h('div', { class: 'tool-ctrl' });
   bar.append(field('Équipe', sel(team.id, st.teams.map((t) => [t.id, t.name]), (v) => { st.cur = v; redraw(); })));
@@ -175,12 +263,12 @@ async function renderTeams(content) {
   if (st.teams.length > 1) bar.append(h('button', { class: 'tm-btn danger', onclick: () => { if (!confirm('Supprimer l\'équipe « ' + team.name + ' » ?')) return; st.teams = st.teams.filter((t) => t !== team); st.cur = st.teams[0].id; redraw(); } }, 'Supprimer'));
   bar.append(field('Jeu', sel(team.mvg, mvgOptions(), async (v) => { team.mvg = +v; await ensureMvg(team.mvg); redraw(); })));
   content.append(bar);
-  content.append(h('div', { class: 'muted', style: 'font-size:12px;margin-bottom:10px' }, 'Le jeu choisi sert pour la liste des attaques et leur puissance, précision et type à l\'époque de ce jeu.' + (gen <= 2 ? ' En 1re et 2e génération, les stats utilisent les DV (0 à 15) et la « Stat Exp » : saisis IV = 2 × DV et EV = racine carrée de la Stat Exp (fait automatiquement pour un Pokémon pris dans une sauvegarde). En 1re génération, la stat Spécial unique n\'est pas reproduite.' : '')));
+  content.append(h('div', { class: 'muted', style: 'font-size:12px;margin-bottom:10px' }, 'Le jeu choisi sert pour la liste des objets, celle des attaques et leur puissance, précision et type à l\'époque de ce jeu.' + (gen <= 2 ? ' En 1re et 2e génération, les stats utilisent les DV (0 à 15) et la « Stat Exp » : saisis IV = 2 × DV et EV = racine carrée de la Stat Exp (fait automatiquement pour un Pokémon pris dans une sauvegarde). En 1re génération, la stat Spécial unique n\'est pas reproduite.' : '')));
   const grid = h('div', { class: 'tm-team' });
   team.mons.forEach((mon, i) => {
     if (!mon) {
       const inp = h('input', { list: 'dl-species', placeholder: 'Nom du Pokémon…' });
-      const add = () => { const sid = findSpecies(inp.value); if (!sid) { toast('Pokémon introuvable : ' + inp.value); return; } team.mons[i] = newMon(sid); redraw(); };
+      const add = () => { const sid = pickSpecies(inp.value, team.mvg); if (!sid) return; team.mons[i] = newMon(sid, team.mvg); redraw(); };
       inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') add(); });
       inp.addEventListener('change', () => { if (findSpecies(inp.value)) add(); });
       grid.append(h('div', { class: 'tm-card tm-empty' }, h('div', { class: 'muted' }, 'Emplacement ' + (i + 1)), inp, h('button', { class: 'tm-btn', onclick: add }, 'Ajouter')));
@@ -193,12 +281,6 @@ async function renderTeams(content) {
 // ------------------------------------------------------------------ Pokémon des boîtes d'une sauvegarde (onglet Équipes)
 const NATURE_KEYS = ['hardy', 'lonely', 'brave', 'adamant', 'naughty', 'bold', 'docile', 'relaxed', 'impish', 'lax', 'timid', 'hasty', 'serious', 'jolly',
   'naive', 'modest', 'mild', 'quiet', 'bashful', 'rash', 'calm', 'gentle', 'sassy', 'careful', 'quirky'];
-// objets qui changent les dégâts (Battle.ITEMS) ; objets de type et Plaques -> type
-const ITEM_BATTLE = new Set(['choice-band', 'choice-specs', 'choice-scarf', 'life-orb', 'expert-belt', 'muscle-band', 'wise-glasses', 'assault-vest', 'eviolite']);
-const ITEM_TYPE = { 'silk-scarf': 1, 'black-belt': 2, 'sharp-beak': 3, 'poison-barb': 4, 'soft-sand': 5, 'hard-stone': 6, 'silver-powder': 7, 'spell-tag': 8, 'metal-coat': 9,
-  charcoal: 10, 'mystic-water': 11, 'miracle-seed': 12, magnet: 13, 'twisted-spoon': 14, 'never-melt-ice': 15, 'dragon-fang': 16, 'black-glasses': 17, 'fairy-feather': 18,
-  'fist-plate': 2, 'sky-plate': 3, 'toxic-plate': 4, 'earth-plate': 5, 'stone-plate': 6, 'insect-plate': 7, 'spooky-plate': 8, 'iron-plate': 9, 'flame-plate': 10,
-  'splash-plate': 11, 'meadow-plate': 12, 'zap-plate': 13, 'mind-plate': 14, 'icicle-plate': 15, 'draco-plate': 16, 'dread-plate': 17, 'pixie-plate': 18 };
 function levelFromExp(sid, exp) {
   const sv = S.saveMaps, tbl = sv && sv.exp && sv.exp[sv.growth[sid]];
   if (!tbl || exp == null) return 50;
@@ -215,12 +297,13 @@ function monFromSave(m, gen) {
   mon.lvl = d.lvl || levelFromExp(m.sid, d.exp);
   mon.nature = NATURE_KEYS[d.nature] || 'hardy';
   if (pk && pk.ab) {
-    if (d.ab && pk.ab.some((a) => a[0] === d.ab)) mon.ab = d.ab;
-    else if (d.abSlot != null) { const a = pk.ab.filter((x) => !x[1])[d.abSlot] || pk.ab[0]; if (a) mon.ab = a[0]; }
+    const abs = abilitiesFor(pk, gen); // talents de l'époque (Ectoplasma : Lévitation jusqu'à la 6e génération)
+    if (d.ab && abs.some((a) => a[0] === d.ab)) mon.ab = d.ab;
+    else if (d.abSlot != null) { const a = abs.filter((x) => !x[1])[d.abSlot] || abs[0]; if (a) mon.ab = a[0]; }
   }
   const iid = d.item && S.saveMaps.items[gen] ? S.saveMaps.items[gen][d.item] : 0;
   const info = iid ? S.saveMaps.itemInfo[iid] : null;
-  if (info) { mon.item = ITEM_BATTLE.has(info[0]) ? info[0] : ITEM_TYPE[info[0]] ? 'type-' + ITEM_TYPE[info[0]] : ''; mon.itemName = info[1]; }
+  if (info) { const ident = info[0].replace(/--(held|bag)$/, ''); mon.item = S.items.items[ident] ? ident : ''; mon.itemName = info[1]; }
   mon.moves = d.moves.map((x) => (S.moves.moves[x] ? x : 0));
   mon.iv = d.iv.slice();
   mon.ev = d.ev.slice();
@@ -513,13 +596,15 @@ async function renderCalc(content) {
   const mvg = team.mvg;
   await ensureMvg(mvg);
   await ensureMvg(25);
-  speciesDatalist();
+  speciesDatalist(mvg);
   const gen = await useGame(mvg);
-  const fieldG = Object.assign({}, C.field, { gen });
+  // météos existantes : aucune en 1re génération, grêle à partir de la 3e
+  const weathers = WEATHER.filter(([k]) => !k || (gen >= 2 && (k !== 'snow' || gen >= 3)));
+  const fieldG = Object.assign({}, C.field, { gen, weather: weathers.some(([k]) => k === C.field.weather) ? C.field.weather : '' });
   const redraw = () => { persist(); renderTools(); };
   const bar = h('div', { class: 'tool-ctrl' });
   bar.append(field('Mon équipe', sel(team.id, st.teams.map((t) => [t.id, t.name]), (v) => { C.team = v; C.active = 0; redraw(); })));
-  bar.append(field('Météo', sel(C.field.weather, WEATHER, (v) => { C.field.weather = v; redraw(); })));
+  bar.append(field('Météo', sel(fieldG.weather, weathers, (v) => { C.field.weather = v; redraw(); })));
   bar.append(field('Coup critique', h('input', { type: 'checkbox', checked: !!C.field.crit, onchange: (e) => { C.field.crit = e.target.checked; redraw(); } })));
   content.append(bar);
   const mons = team.mons;
@@ -538,7 +623,7 @@ async function renderCalc(content) {
   // côté adversaire
   const right = h('div', { class: 'box' }, h('h4', null, 'Pokémon adverse'));
   const inp = h('input', { list: 'dl-species', placeholder: 'Nom du Pokémon adverse…', value: C.opp ? S.core.species[C.opp.sp].fr : '' });
-  const setOpp = () => { const sid = findSpecies(inp.value); if (!sid) { toast('Pokémon introuvable : ' + inp.value); return; } C.opp = newMon(sid); C.opp.lvl = A0.lvl; redraw(); };
+  const setOpp = () => { const sid = pickSpecies(inp.value, mvg); if (!sid) return; C.opp = newMon(sid, mvg); C.opp.lvl = A0.lvl; redraw(); };
   inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') setOpp(); });
   inp.addEventListener('change', () => { if (findSpecies(inp.value) && (!C.opp || findSpecies(inp.value) !== C.opp.sp)) setOpp(); });
   const fac = await facilityPicker(C, mvg, redraw, team);
@@ -594,15 +679,21 @@ function paneStats(pane, sid) {
   let pid = S.drawer.stPk && pids.includes(S.drawer.stPk) ? S.drawer.stPk : (S.defPk[sid] || pids[0]);
   if (pids.length > 1) pane.append(sel(pid, pids.map((p) => [p, variantName(p)]), (v) => { S.drawer.stPk = +v; renderDrawer(); }, { class: 'st-select' }));
   const pk = S.core.pokemon[pid];
-  const bars = h('div', { class: 'box' }, h('h4', null, 'Stats de base', h('span', { class: 'muted' }, 'Total ' + pk.st.reduce((a, b) => a + b, 0))));
-  pk.st.forEach((v, i) => {
+  // stats de base à l'époque du jeu choisi
+  const v = S.drawer.ctx === 'all' ? null : S.drawer.ctx;
+  const gen = v ? S.core.games[v].gen : 9;
+  const base = v ? Battle.statsInGen(S.core, pk, gen) : pk.st;
+  if (v && !S.engine.exists(v, sid)) { pane.append(h('div', { class: 'box' }, sp.fr + ' n\'existe pas dans ' + vName(v) + '.')); return; }
+  const bars = h('div', { class: 'box' }, h('h4', null, 'Stats de base', h('span', { class: 'muted' }, 'Total ' + base.reduce((a, b) => a + b, 0))));
+  base.forEach((v, i) => {
     const col = v < 50 ? '#e3350d' : v < 80 ? '#e8913a' : v < 100 ? '#e8d23a' : v < 130 ? '#3fb67a' : '#5b9cf0';
     bars.append(h('div', { class: 'st-row' }, h('span', { class: 'st-lab' }, Battle.STAT_FR[i]), h('b', null, v), h('div', { class: 'st-bar' }, h('i', { style: `width:${Math.min(100, v / 2.55)}%;background:${col}` }))));
   });
   pane.append(bars);
+  if (gen <= 2) { pane.append(h('div', { class: 'muted', style: 'font-size:12px' }, 'En 1re et 2e génération, il n\'y a ni nature ni IV / EV modernes (DV et Stat Exp).' + (gen === 1 ? ' Atq. Spé. et Déf. Spé. ne font qu\'une : le Spécial.' : ''))); return; }
   for (const lvl of [50, 100]) {
     const t = h('table', { class: 't' }, h('tr', null, h('th', null, 'Niveau ' + lvl), h('th', null, 'Min −'), h('th', null, 'Min'), h('th', null, 'Max'), h('th', null, 'Max +')));
-    pk.st.forEach((b, i) => {
+    base.forEach((b, i) => {
       const r = Battle.statRange(b, i, lvl);
       t.append(h('tr', null, h('td', null, Battle.STAT_FR[i]), ...r.map((x) => h('td', null, x))));
     });

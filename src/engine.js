@@ -31,6 +31,14 @@
   // Région de la famille (pour les évolutions régionales : Raichu d'Alola, etc.)
   const FAMILY_REGION = { sl: 7, usul: 7, eb: 8, pla: 9, ev: 10, za: 6 };
 
+  // Pokémon oubliés par PokeAPI dans la liste des Pokémon d'un jeu (groupe de versions -> variétés) : Diamant Étincelant /
+  // Perle Scintillante contiennent les 493 premiers Pokémon, Légendes Arceus a Porygon2
+  const MISSING_PRESENCE = { 23: [386, 489, 491, 492, 493], 24: [233] };
+  // Évolutions liées à un lieu : seulement dans les jeux où ce lieu existe (groupe de versions de la ligne -> groupes valables)
+  const PLACE_GAMES = { 8: [8, 9, 23], 11: [11, 14], 15: [15], 16: [16], 17: [17, 18], 20: [20] };
+  const BEAUTY_GAMES = [5, 6, 8, 9, 10, 16, 23]; // jeux avec la condition Beauté
+  const NO_CLOCK = [7]; // Rouge Feu / Vert Feuille : ni jour ni nuit
+
   class Engine {
     constructor(core, global, curated, loader) {
       this.core = core;
@@ -43,6 +51,10 @@
       this.children = {};
       for (const s of Object.values(core.species)) {
         if (s.from) (this.children[s.from] = this.children[s.from] || []).push(s.id);
+      }
+      for (const [mvg, pids] of Object.entries(MISSING_PRESENCE)) {
+        const list = core.presence[mvg];
+        if (list) for (const p of pids) if (!list.includes(p)) list.push(p);
       }
       this.sets = {
         starters: new Set(global.starters),
@@ -235,10 +247,55 @@
         'roaming-grass': 'Errant', 'roaming-water': 'Errant', snag: 'Pokémon Obscur', 'snag-rematch': 'Pokémon Obscur' }[m] || 'Unique';
     }
 
+    // le Pokémon existe-t-il dans les données de ce jeu (attrapé, échangé, transféré ou distribué) ?
+    exists(v, sid) {
+      this.existCache = this.existCache || {};
+      let set = this.existCache[v];
+      if (!set) {
+        const g = this.game(v);
+        set = new Set((this.core.presence[g.mvg] || []).map((p) => this.core.pokemon[p].sp));
+        if (!set.size) { // Légendes Z-A : pas de liste dans PokeAPI, on prend les Pokédex du jeu et de son DLC
+          for (const o of Object.values(this.core.games)) if (o.fam === g.fam) for (const d of o.dex) for (const [, s] of (this.core.dex[d] || { list: [] }).list) set.add(s);
+          for (const pid of Object.keys(this.enc[v] || {})) if (this.core.pokemon[pid]) set.add(this.core.pokemon[pid].sp);
+        }
+        this.existCache[v] = set;
+      }
+      return set.has(+sid);
+    }
+
+    // cette façon d'évoluer existe-t-elle dans ce jeu ?
     evoRowApplies(row, v) {
-      if (!row.reg) return true;
       const g = this.game(v);
-      return FAMILY_REGION[g.fam] === row.reg;
+      if (row.reg && FAMILY_REGION[g.fam] !== row.reg) return false;
+      const order = this.core.vgOrder;
+      if (g.mvg === 24 && row.vg === 25 && /Pierre Foudre/.test(row.txt)) return true; // Tarinorme : dès Légendes Arceus
+      if (!g.extra && order[row.vg] != null && order[row.vg] > order[g.vg]) return false; // arrivée dans un jeu plus récent
+      const t = row.txt;
+      if (/à Mont Ardent/.test(t)) return g.mvg === 18; // Ultra-Soleil / Ultra-Lune seulement (Bulbapedia, « Special magnetic field »)
+      if (g.mvg >= 30 && /arche de pierre/.test(t)) return true; // Z-A : sous les ponts du canal d'Illumis
+      if (/^Monter de niveau à |arche de pierre/.test(t)) return (PLACE_GAMES[row.vg] || []).includes(g.mvg);
+      if (/Beauté/.test(t)) return BEAUTY_GAMES.includes(g.mvg) && (row.vg === 16) === (g.mvg === 16);
+      if (/Affection/.test(t)) return g.gen === 6 || g.gen === 7;
+      if (/en Style (Rapide|Puissant)/.test(t)) return g.mvg === 24;
+      if (/Bloc de Tourbe|Obsidienne/.test(t)) return g.mvg === 24 || g.fam === 'za'; // objets de Légendes Arceus
+      if (/de jour|de nuit/.test(t) && NO_CLOCK.includes(g.mvg)) return false;
+      return true;
+    }
+
+    // façons d'évoluer vers une espèce dans un jeu ; pids : variétés de la pré-évolution qu'on y rencontre
+    // (Canarticho de Galar seul évolue en Palarticho)
+    evoRows(v, sid, pids) {
+      const rows = (this.core.evolutions[sid] || []).filter((r) => this.evoRowApplies(r, v))
+        .map((r) => (this.game(v).mvg >= 30 && /arche de pierre/.test(r.txt) ? { ...r, txt: 'Subir au moins 49 PV de dégâts sans être K.O., puis passer sous un pont du canal d\'Illumis' } : r));
+      if (!pids || !pids.size) return rows;
+      const regional = (r) => { const f = r.rform && this.core.forms[r.rform]; const p = f && this.core.pokemon[f.pk]; return p && !p.def ? p.id : null; };
+      const pres = this.core.presence[this.game(v).mvg] || [];
+      // si la forme de base n'est pas dans le jeu, les rencontres notées sous cette forme sont en fait la forme régionale
+      const onlyHere = (p) => pres.includes(p) && !this.core.species[this.core.pokemon[p].sp].vars.some((q) => this.core.pokemon[q].def && pres.includes(q));
+      const ok = rows.filter((r) => { const p = regional(r); return p == null || pids.has(p) || onlyHere(p); });
+      const onlyRegional = [...pids].every((p) => !this.core.pokemon[p].def);
+      const exact = onlyRegional ? ok.filter((r) => regional(r) != null) : [];
+      return exact.length ? exact : ok;
     }
 
     // ------------------------------------------------ calcul sans exclusivités
@@ -258,6 +315,7 @@
       const compute = (sid) => {
         if (map.has(sid)) return map.get(sid);
         if (visiting.has(sid)) return { sid, avail: false, kind: 'none' };
+        if (!this.exists(v, sid)) { const no = { sid, avail: false, kind: 'absent', needTrade: false, needEgg: false, seg: null, entries: [] }; map.set(sid, no); return no; }
         visiting.add(sid);
         const sp = this.core.species[sid];
         let info = { sid, avail: false, kind: 'none', needTrade: false, needEgg: false, seg: null, entries: [] };
@@ -291,7 +349,7 @@
         if (sp.from && info.kind !== 'event' && info.kind !== 'go') {
           const pre = compute(sp.from);
           if (pre.avail) {
-            const rows = (this.core.evolutions[sid] || []).filter((r) => this.evoRowApplies(r, v));
+            const rows = this.evoRows(v, sid, new Set((pre.entries || []).map((e) => e.pid)));
             let best = null;
             for (const r of rows) {
               let seg = pre.seg;
@@ -345,7 +403,7 @@
           return null;
         };
         for (const [sid, info] of map) {
-          if (info.avail) continue;
+          if (info.avail || info.kind === 'absent') continue;
           const sp = this.core.species[sid];
           if (sp.eggs.includes(UNDISCOVERED) && !sp.baby) continue;
           const src = eggFrom(sid);
@@ -359,11 +417,11 @@
         while (changed) {
           changed = false;
           for (const [sid, info] of map) {
-            if (info.avail) continue;
+            if (info.avail || info.kind === 'absent') continue;
             const sp = this.core.species[sid];
             const pre = sp.from && map.get(sp.from);
             if (!pre || !pre.avail) continue;
-            const rows = (this.core.evolutions[sid] || []).filter((r) => this.evoRowApplies(r, v));
+            const rows = this.evoRows(v, sid, new Set((pre.entries || []).map((e) => e.pid)));
             if (!rows.length) continue;
             const r = rows.find((x) => !x.trade) || rows[0];
             map.set(sid, { sid, avail: true, kind: r.trade ? 'tradeEvo' : 'evo', needTrade: r.trade || pre.needTrade,
@@ -376,7 +434,7 @@
       // corrections saisies à la main
       for (const [sid, o] of Object.entries(overrides)) {
         const info = map.get(+sid);
-        if (!info) continue;
+        if (!info || info.kind === 'absent') continue;
         if (o.status === 'trade') Object.assign(info, { avail: true, kind: 'tradeOnly', needTrade: true, seg: null, note: o.note });
         else if (o.status === 'none') Object.assign(info, { avail: false, kind: 'none', note: o.note });
         else if (o.status === 'unique') Object.assign(info, { avail: true, kind: 'unique', needTrade: false, needEgg: false,
@@ -446,16 +504,20 @@
       const map = new Map();
       for (const [sid, info] of base) {
         const copy = { ...info };
+        if (copy.kind === 'absent') { map.set(sid, copy); continue; }
         const incomplete = (this.global.incompleteEncounters || []).includes(v);
         if (!copy.avail && (!this.hasEncounterData(v) || incomplete)) {
           copy.kind = 'unknown';
         } else if (!copy.avail) {
           const partial = (this.global.partialEncounters || []).includes(v);
-          const where = sibMaps.filter(([, m]) => m.get(sid) && m.get(sid).avail && !m.get(sid).needTrade).map(([s]) => s);
+          const where = sibMaps.filter(([, m]) => { const i = m.get(sid); return i && i.avail && (!i.needTrade || (i.kind === 'tradeEvo' && !(m.get(i.via.from) || {}).needTrade)); }).map(([s]) => s);
           if (where.length) {
             copy.avail = true; copy.kind = 'exclusive'; copy.needTrade = true; copy.exclusiveTo = where;
-          } else if (partial) {
-            copy.kind = 'unknown';
+          } else {
+            // pas de lieu connu : ce que dit Bulbapedia (échange, événement, impossible), sinon « Données manquantes »
+            const d = (this.ref(this.global.dispo, v) || {})[sid];
+            if (d) Object.assign(copy, { avail: d.status !== 'none', kind: d.status, needTrade: d.status === 'transfer', note: d.note, sure: true });
+            else if (partial) copy.kind = 'unknown';
           }
         } else {
           // exclusif à cette version ?
@@ -465,7 +527,7 @@
         }
         this.applyOfficialExclusives(v, sid, copy, sibs);
         // toujours introuvable : fabuleux = événement, ancien Pokémon = transfert depuis un jeu précédent
-        if (!copy.avail && copy.kind === 'none') {
+        if (!copy.avail && copy.kind === 'none' && !copy.sure) {
           const sp = this.core.species[sid];
           const g = this.game(v);
           if (sp.myth) Object.assign(copy, { avail: true, kind: 'event', note: copy.note || 'Distribution événementielle uniquement' });
@@ -652,7 +714,7 @@
       if (info.via && info.kind !== 'egg') {
         const pre = this.howEasy(v, info.via.from, opts, depth + 1, mode, target);
         if (pre) {
-          const row = (this.core.evolutions[sid] || []).find((r) => r.txt === info.via.txt && this.evoRowApplies(r, v));
+          const row = this.evoRows(v, sid).find((r) => r.txt === info.via.txt);
           const c = pre.cost + this.evoCost(row, pre.level) + (info.via.trade ? 6 : 0);
           const lvl = row && row.lvl ? Math.max(row.lvl, pre.level || 0) : pre.level;
           const cand = { cost: c, chance: pre.chance, level: lvl, evo: { from: info.via.from, txt: info.via.txt, trade: info.via.trade }, pre };

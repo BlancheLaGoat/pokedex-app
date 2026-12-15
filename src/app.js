@@ -11,11 +11,11 @@ const TYPE_COLORS = {
 const KIND_LABEL = {
   wild: 'Sauvage', unique: 'Unique', evo: 'Évolution', tradeEvo: 'Évo. par échange', egg: 'Œuf',
   exclusive: 'Exclusivité', tradeOnly: 'Échange requis', event: 'Événement', go: 'Pokémon GO',
-  none: 'Introuvable', unknown: 'Données manquantes', transfer: 'Transfert',
+  none: 'Introuvable', absent: 'Absent du jeu', unknown: 'Données manquantes', transfer: 'Transfert',
 };
 const KIND_CLASS = {
   wild: 'k-wild', unique: 'k-unique', evo: 'k-evo', tradeEvo: 'k-trade', egg: 'k-egg', exclusive: 'k-trade',
-  tradeOnly: 'k-trade', event: 'k-event', go: 'k-event', none: 'k-none', unknown: 'k-none', transfer: 'k-trade',
+  tradeOnly: 'k-trade', event: 'k-event', go: 'k-event', none: 'k-none', absent: 'k-none', unknown: 'k-none', transfer: 'k-trade',
 };
 // nom français d'un objet à partir de son identifiant (ex. metal-coat -> Peau Métal)
 function itemFr(ident) { const id = S.core.itemIdent && S.core.itemIdent[ident]; return (id && S.core.items[id]) || ident; }
@@ -24,6 +24,11 @@ function tradeEvoLabel(info) {
   if (!info || !info.via) return 'Évo. par échange';
   return info.via.tradeItem ? 'Échange + ' + itemFr(info.via.tradeItem) : 'Échange simple';
 }
+// niveau d'une rencontre ; '' quand la source ne le donne pas (null ou 0)
+const lvlTxt = (e) => (e.min ? (e.min === e.max || !e.max ? '' + e.min : e.min + '-' + e.max) : '');
+const genName = (g) => (+g === 1 ? '1re' : g + 'e') + ' génération';
+// types d'un Pokémon à l'époque du jeu affiché (ex. Mélofée : Normal avant la 6e génération)
+function typesFor(pk, v) { return v && v !== 'all' ? Battle.typesInGen(pk, S.core.games[v].gen) : pk.types; }
 const CLASS_FR = { 1: 'Statut', 2: 'Physique', 3: 'Spéciale' };
 
 const S = {
@@ -96,11 +101,14 @@ async function readJSON(rel) {
 async function init() {
   S.core = await readJSON('core.json');
   S.global = await readJSON('curated/global.json');
+  S.global.dispo = await readJSON('curated/dispo.json');
   S.gen1 = await readJSON('curated/gen1.json');
   S.sv = await readJSON('curated/sv.json');
   S.others = await readJSON('curated/others.json');
   S.za = await readJSON('curated/za.json');
   S.moves = await readJSON('moves.json');
+  S.movesChanges = (await readJSON('moves-changes.json')) || [];
+  S.core._stpast = (await readJSON('stats-past.json')) || {};
   S.maps = (await readJSON('curated/maps.json')) || { maps: {}, byFamily: {} };
   S.match = (await readJSON('curated/matching-balls.json')) || { species: {}, forms: {}, female: {} };
   Object.assign(S.core.ballNames, { 'strange-ball': 'Étrange Ball', 'cherish-ball': 'Mémoire Ball' }, S.core.ballNames);
@@ -126,7 +134,9 @@ async function init() {
   render();
   $('btn-export').onclick = async () => { if (await window.api.exportSave(S.save)) toast('Suivi exporté'); };
   $('btn-import').onclick = async () => {
-    const d = await window.api.importSave();
+    let d;
+    try { d = await window.api.importSave(); } catch { toast('Fichier illisible : choisis un suivi exporté par l\'appli (.json)'); return; }
+    if (d && !d.tracking) toast('Ce fichier n\'est pas un suivi exporté par l\'appli');
     if (d && d.tracking) { S.save.tracking = d.tracking; persist(); renderNav(); render(); toast('Suivi importé'); }
   };
   $('btn-journal').onclick = () => window.api.openJournal();
@@ -143,7 +153,7 @@ async function init() {
     }
   });
   $('drawer-close').onclick = () => { S.sel = null; $('drawer').classList.add('closed'); $('drawer').classList.remove('wide'); render(); };
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('drawer-close').click(); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('modal').classList.contains('hidden')) closeModal(); else if (!$('drawer').classList.contains('closed')) $('drawer-close').click(); });
 }
 
 // ------------------------------------------------------------------ sauvegarde du suivi
@@ -254,7 +264,7 @@ function caughtCtx(it) {
 function setupToolbar() {
   const opt = (sel, list) => { sel.innerHTML = ''; for (const [v, l] of list) sel.append(h('option', { value: v }, l)); };
   opt($('f-type'), [['', 'Tous les types'], ...Object.entries(S.core.types).filter(([k]) => +k < 19).map(([k, v]) => [k, v])]);
-  opt($('f-gen'), [['', 'Toutes les générations'], ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((g) => [g, g + 'e génération'])]);
+  opt($('f-gen'), [['', 'Toutes les générations'], ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((g) => [g, genName(g)])]);
   opt($('f-cat'), [['', 'Toutes catégories'], ['starter', 'Starters'], ['leg', 'Légendaires'], ['myth', 'Fabuleux'],
     ['baby', 'Bébés'], ['fossil', 'Fossiles'], ['ub', 'Ultra-Chimères'], ['paradox', 'Paradoxes'],
     ['unique', 'Uniques dans ce jeu'], ['exclHere', 'Exclusifs à cette version'], ['choice', 'Au choix'],
@@ -311,7 +321,7 @@ function passFilters(it) {
     if (!hay.includes(q)) return false;
   }
   const pk = it.form ? S.core.pokemon[it.form.pk] : S.core.pokemon[S.defPk[it.sid]];
-  if (f.type && !pk.types.includes(+f.type)) return false;
+  if (f.type && !typesFor(pk, viewVersions()[0]).includes(+f.type)) return false;
   if (f.gen && sp.gen !== +f.gen) return false;
   const info = ctxInfo(it.sid);
   if (f.cat) {
@@ -384,7 +394,7 @@ function renderNav() {
   let lastGen = 0;
   const openFams = S.save.settings.open || (S.save.settings.open = {});
   for (const fam of S.core.families) {
-    if (fam.gen !== lastGen) { nav.append(h('div', { class: 'nav-gen' }, fam.gen + 'e génération')); lastGen = fam.gen; }
+    if (fam.gen !== lastGen) { nav.append(h('div', { class: 'nav-gen' }, genName(fam.gen))); lastGen = fam.gen; }
     const famVersions = fam.versions;
     const wrap = h('div', { class: 'nav-fam' + (openFams[fam.key] ? ' open' : '') });
     const head = h('button', {
@@ -586,7 +596,7 @@ function card(it) {
   el.append(h('div', { class: 'form' }, it.form ? (it.form.fname || it.form.name) : it.female ? 'Différence femelle' : (sp.gd ? 'Diff. mâle/femelle' : '')));
   const pk = it.form ? S.core.pokemon[it.form.pk] : S.core.pokemon[S.defPk[it.sid]];
   const meta = h('div', { class: 'meta' });
-  pk.types.forEach((t) => meta.append(typeBadge(t)));
+  typesFor(pk, viewVersions()[0]).forEach((t) => meta.append(typeBadge(t)));
   if (info && !it.form && !it.female) {
     const lbl = info.kind === 'unique' ? (info.uniqueLabel || 'Unique') : info.kind === 'exclusive'
       ? 'Exclu ' + info.exclusiveTo.map(shortV).join('/') : info.kind === 'tradeEvo' ? tradeEvoLabel(info) : KIND_LABEL[info.kind];
@@ -815,7 +825,7 @@ function easyHow(r, short) {
     const e = r.entry;
     const where = e.areaFr && e.areaFr !== e.locFr && !e.areaFr.startsWith(e.locFr) ? e.locFr + ' — ' + e.areaFr : (e.areaFr || e.locFr);
     const conds = e.conds.map((c) => S.core.encConds[c]).join(', ');
-    return [where, methodShort(e) + (e.give ? ' contre ' + name(e.give) : ''), e.min ? 'niv. ' + (e.min === e.max ? e.min : e.min + '-' + e.max) : null, conds].filter(Boolean).join(' · ');
+    return [where, methodShort(e) + (e.give ? ' contre ' + name(e.give) : ''), lvlTxt(e) ? 'niv. ' + lvlTxt(e) : null, conds].filter(Boolean).join(' · ');
   }
   if (r.evo) return 'Évolution de ' + name(r.evo.from) + ' (' + r.evo.txt + ')' + (short ? '' : ' ← ' + name(r.evo.from) + ' : ' + easyHow(r.pre, true));
   if (r.egg) return 'Œuf de ' + name(r.egg) + (short ? '' : ' ← ' + name(r.egg) + ' : ' + easyHow(r.pre, true));
@@ -928,7 +938,7 @@ function renderRoute(content) {
       where = (info.kind === 'egg' ? '' : 'Évolution de ' + S.core.species[info.via.from].fr + ' — ') + info.via.txt + (info.via.itemNote ? ' (' + info.via.itemNote + ')' : '');
     } else {
       const b = r.bestSpot(sid);
-      if (b) where = `${b.areaFr || b.locFr} · ${methodShort(b)} · Niv. ${b.min}${b.max !== b.min ? '-' + b.max : ''}${b.rate && !b.unique ? ' · ' + rateTxt(b.method, b.rate) : ''}${b.give ? ' · contre ' + S.core.species[b.give].fr : ''}`;
+      if (b) where = `${b.areaFr || b.locFr} · ${methodShort(b)}${lvlTxt(b) ? ' · Niv. ' + lvlTxt(b) : ''}${b.rate && !b.unique ? ' · ' + rateTxt(b.method, b.rate) : ''}${b.give ? ' · contre ' + S.core.species[b.give].fr : ''}`;
       else if (info.note) where = info.note;
     }
     const done = isC(v, key);
@@ -1048,10 +1058,10 @@ function renderDrawer() {
   const head = h('div', { class: 'd-head' });
   const spriteBox = h('div', { class: 'd-sprite' }, img(df && df.spr, S.drawer.shiny, S.drawer.female, sp.fr));
   const info = h('div', null,
-    h('div', { class: 'muted', style: 'font-size:12px' }, '#' + pad(sid, 4) + ' · ' + sp.gen + 'e génération'),
+    h('div', { class: 'muted', style: 'font-size:12px' }, '#' + pad(sid, 4) + ' · ' + genName(sp.gen)),
     h('div', { class: 'd-name' }, sp.fr),
     h('div', { class: 'd-sub' }, sp.genus + (sp.en ? ' · ' + sp.en : '')),
-    h('div', { class: 'meta' }, ...pk.types.map(typeBadge)));
+    h('div', { class: 'meta' }, ...typesFor(pk, S.drawer.ctx).map(typeBadge)));
   const sw = h('div', { class: 'd-switch' },
     h('button', { class: S.drawer.shiny ? '' : 'on', onclick: () => { S.drawer.shiny = false; renderDrawer(); } }, 'Normal'),
     h('button', { class: S.drawer.shiny ? 'on' : '', onclick: () => { S.drawer.shiny = true; renderDrawer(); } }, '★ Shiny'));
@@ -1104,6 +1114,7 @@ function versionBlock(v, sid) {
     h('span', null, h('span', { class: 'pill ' + (KIND_CLASS[i && i.kind] || '') }, lbl), ' ',
       i && i.avail ? h('span', { class: 'pill' + (i.post ? ' post' : '') }, S.engine.stageLabel(i, v)) : null)));
   if (!i) return box;
+  if (i.kind === 'absent') { box.append(h('div', { class: 'muted' }, 'Ce Pokémon n\'existe pas dans ce jeu : impossible de l\'attraper, de l\'échanger ou de l\'y transférer.')); return box; }
   if (i.kind === 'exclusive') box.append(h('div', null, 'Exclusif à ' + i.exclusiveTo.map((x) => S.core.games[x].name).join(' / ') + ' : échange nécessaire.'));
   if (i.exclusiveHere) box.append(h('div', null, 'Exclusif à cette version.'));
   if (i.via) box.append(h('div', null, (i.kind === 'egg' ? '' : 'Évolution de ' + S.core.species[i.via.from].fr + ' : ') + i.via.txt + (i.via.itemNote ? ' — ' + i.via.itemNote : '')));
@@ -1122,7 +1133,7 @@ function versionBlock(v, sid) {
       t.append(h('tr', null,
         h('td', null, (e.areaFr || e.locFr + (e.areaIdent ? ' (' + e.areaIdent + ')' : '')) + formTxt + (e.fromBase ? ' (jeu de base)' : '')),
         h('td', null, methodShort(e) + (conds ? ' · ' + conds : '') + (e.give ? ' · contre ' + S.core.species[e.give].fr : '')),
-        h('td', null, e.min === e.max ? e.min : `${e.min}-${e.max}`),
+        h('td', null, lvlTxt(e) || '—'),
         h('td', null, e.unique ? '—' : rateTxt(e.method, e.rate) || '—')));
     }
     box.append(t);
@@ -1181,9 +1192,12 @@ function paneEvolution(pane, sid) {
       img(S.defForm[s.id] && S.defForm[s.id].spr, false, false));
     const txt = h('div', null, h('div', { style: 'font-weight:600' }, s.fr));
     if (s.from) {
-      const rows = S.core.evolutions[s.id] || [];
+      const all = S.core.evolutions[s.id] || [];
+      const here = ctxV ? S.engine.evoRows(ctxV, s.id) : all; // méthodes du jeu choisi seulement
+      const seenTxt = new Set();
+      const rows = here.filter((r) => { const k = r.txt + '|' + r.form; if (seenTxt.has(k)) return false; seenTxt.add(k); return true; });
       for (const r of rows) txt.append(h('div', { class: 'evo-cond' }, '← ' + r.txt + (r.form ? ' [' + (S.core.forms[r.form] ? S.core.forms[r.form].name : 'forme') + ']' : '')));
-      if (!rows.length) txt.append(h('div', { class: 'evo-cond' }, '← condition non renseignée'));
+      if (!rows.length) txt.append(h('div', { class: 'evo-cond' }, all.length ? '← pas d\'évolution possible dans ce jeu' : '← condition non renseignée'));
     }
     if (ctxV) {
       const i = S.engine.status(ctxV).get(s.id);
@@ -1214,6 +1228,7 @@ function abilitiesFor(pk, gen) {
 function paneAbilities(pane, sid) {
   const v = S.drawer.ctx === 'all' ? Math.max(...allMainVersions().filter((x) => S.core.games[x].mvg !== 30 && S.core.games[x].mvg !== 31)) : S.drawer.ctx;
   const g = S.core.games[v];
+  if (S.drawer.ctx !== 'all' && !S.engine.exists(v, sid)) { pane.append(h('div', { class: 'box' }, S.core.species[sid].fr + ' n\'existe pas dans ' + vName(v) + '.')); return; }
   if (S.global.noAbilityVg.includes(g.vg)) { pane.append(h('div', { class: 'box' }, S.global.hiddenAbility[g.vg] || 'Pas de talents dans ce jeu.')); return; }
   if (S.drawer.ctx === 'all') pane.append(h('div', { class: 'muted', style: 'margin-bottom:8px' }, 'Talents actuels (choisis un jeu pour voir ceux de sa génération).'));
   const sp = S.core.species[sid];
@@ -1241,11 +1256,14 @@ async function paneMoves(pane, sid) {
   const v = S.drawer.ctx === 'all' ? 40 : S.drawer.ctx;
   const g = S.core.games[v];
   if (!S.movesVg[g.mvg]) S.movesVg[g.mvg] = (await readJSON(`moves/${g.mvg}.json`)) || { machines: {}, learn: {} };
-  if (S.sel !== sid || S.drawer.tab !== 'mv') return;
+  if (S.sel !== sid || S.drawer.tab !== 'mv' || !pane.isConnected) return;
+  // puissance, précision, PP et type à l'époque de ce jeu ; avant la 4e génération, la catégorie dépend du type
+  const vals = Battle.movesForGame(S.moves.moves, S.movesChanges, g.mvg, S.core.vgOrder);
+  const cat = (mv) => (g.gen <= 3 && mv[2] !== 1 ? (Battle.PHYS_TYPES.has(mv[1]) ? 2 : 3) : mv[2]);
   const data = S.movesVg[g.mvg];
   const sp = S.core.species[sid];
   const pids = sp.vars.filter((p) => data.learn[p]);
-  if (!pids.length) { pane.append(h('div', { class: 'box' }, 'Pas de données d\'attaques pour ' + g.name + '.')); return; }
+  if (!pids.length) { pane.append(h('div', { class: 'box' }, S.drawer.ctx !== 'all' && !S.engine.exists(v, sid) ? sp.fr + ' n\'existe pas dans ' + vName(v) + '.' : 'Pas de données d\'attaques pour ' + g.name + '.')); return; }
   if (S.drawer.ctx === 'all') pane.append(h('div', { class: 'muted', style: 'margin-bottom:8px' }, 'Attaques dans Écarlate/Violet (choisis un jeu pour un autre).'));
   let pid = S.drawer.mvPk && pids.includes(S.drawer.mvPk) ? S.drawer.mvPk : pids[0];
   if (pids.length > 1) {
@@ -1264,10 +1282,10 @@ async function paneMoves(pane, sid) {
     if (m === 4) rows.sort((a, b) => (data.machines[a[0]] || 'ZZ').localeCompare(data.machines[b[0]] || 'ZZ', 'fr', { numeric: true }));
     const t = h('table', { class: 't' }, h('tr', null, h('th', null, m === 1 ? 'Niv.' : m === 4 ? 'CT' : ''), h('th', null, 'Attaque'), h('th', null, 'Type'), h('th', null, 'Cat.'), h('th', null, 'Puis.'), h('th', null, 'Préc.'), h('th', null, 'PP')));
     for (const [mid, lvl] of rows) {
-      const mv = S.moves.moves[mid];
+      const mv = vals[mid];
       if (!mv) continue;
       t.append(h('tr', null, h('td', null, m === 1 ? (lvl || 'Évo') : m === 4 ? (data.machines[mid] || '') : ''),
-        h('td', null, mv[0]), h('td', null, mv[1] ? typeBadge(mv[1]) : ''), h('td', null, CLASS_FR[mv[2]] || ''),
+        h('td', null, mv[0]), h('td', null, mv[1] ? typeBadge(mv[1]) : ''), h('td', null, CLASS_FR[cat(mv)] || ''),
         h('td', null, mv[3] ?? '—'), h('td', null, mv[4] ?? '—'), h('td', null, mv[5] ?? '')));
     }
     pane.append(h('div', { class: 'box' }, h('h4', null, S.moves.methods[m] || 'Autre'), t));
@@ -1352,7 +1370,7 @@ function paneBalls(pane, sid) {
     if (info.kind === 'evo' || info.kind === 'tradeEvo') rules.push('Par évolution : garde la Ball de ' + S.core.species[info.via.from].fr + '.');
     if (S.engine.sets.ub.has(sid)) rules.push('Ultra-Chimère : l\'Ultra Ball (Beast Ball) a un bonus ×5, les autres Balls ×0,1.');
     if (info.kind === 'unique' && es.some((e) => e.method === 'static')) rules.push('Pokémon fixe : une seule tentative par sauvegarde (sauf réapparition après la ligue).');
-  } else if (info && !info.avail) rules.push('Pas capturable dans ce jeu.');
+  } else if (info && !info.avail) { rules.push(info.kind === 'absent' ? 'Ce Pokémon n\'existe pas dans ce jeu.' : 'Pas capturable dans ce jeu.'); if (info.kind === 'absent') allowed = new Set(); }
   for (const r of rules) pane.append(h('div', { class: 'box' }, r));
   const wrap = h('div', { class: 'balls' });
   for (const b of B.balls) {
@@ -1562,7 +1580,7 @@ function renderMapInto(pane, sid, v, st, rerender) {
           img((form || S.defForm[x.sid] || {}).spr, false, false),
           h('div', { class: 'lr-main' },
             h('div', { class: 'lr-name' }, sp.fr + (form ? ' (' + (form.fname || '') + ')' : ''), caught ? h('span', { class: 'lr-check' }, '✓') : null),
-            h('div', { class: 'lr-where' }, methodShort(x) + (conds ? ' · ' + conds : '') + ' · Niv. ' + (x.min === x.max ? x.min : x.min + '-' + x.max) + (x.rate && !['gift', 'static', 'npc-trade', 'pokeflute', 'sv-fixed', 'sv-tera'].includes(x.method) ? ' · ' + rateTxt(x.method, x.rate) : ''))),
+            h('div', { class: 'lr-where' }, methodShort(x) + (conds ? ' · ' + conds : '') + (lvlTxt(x) ? ' · Niv. ' + lvlTxt(x) : '') + (x.rate && !['gift', 'static', 'npc-trade', 'pokeflute', 'sv-fixed', 'sv-tera'].includes(x.method) ? ' · ' + rateTxt(x.method, x.rate) : ''))),
           h('button', { class: 'tg menu', title: 'Ouvrir la fiche', onclick: (e) => { e.stopPropagation(); openDrawer(x.sid); } }, '⋯')));
       }
     }
@@ -1657,15 +1675,19 @@ function renderTools() {
   t('headbutt', "Arbres à Coup d'Boule (Or / Argent / Cristal)");
   t('honey', 'Arbres à Miel (Diamant / Perle / Platine)');
   const content = $('content');
-  content.innerHTML = '';
   clearInterval(S.honeyTimer);
-  const keepY = content.scrollTop;
+  const keepY = S.toolShown === T.tool ? content.scrollTop : 0; // à lire avant de vider la page
+  S.toolShown = T.tool;
+  const turn = (S.toolTurn = (S.toolTurn || 0) + 1);
+  const async = T.tool === 'team' || T.tool === 'calc';
+  if (!async || !content.querySelector('.tool-async')) content.innerHTML = '';
   if (T.tool === 'honey') renderHoney(content, T);
   else if (T.tool === 'team' || T.tool === 'calc') {
     // rendu asynchrone (chargement des attaques apprises) ; on garde la position de défilement
-    const box = h('div');
-    (T.tool === 'team' ? renderTeams : renderCalc)(box).then(() => { if ($('content') === content && toolSettings().tool === T.tool) { content.innerHTML = ''; content.append(box); content.scrollTop = keepY; } });
+    const box = h('div', { class: 'tool-async' });
+    (T.tool === 'team' ? renderTeams : renderCalc)(box).then(() => { if (turn === S.toolTurn && S.view.type === 'tools') { content.innerHTML = ''; content.append(box); content.scrollTop = keepY; } });
   } else renderHeadbutt(content, T);
+  if (!async) content.scrollTop = keepY;
 }
 
 function tidInput(T, key, label) {

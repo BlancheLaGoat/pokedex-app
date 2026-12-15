@@ -72,7 +72,8 @@ ipcMain.handle('save:load', async () => {
 let writing = Promise.resolve();
 ipcMain.handle('save:write', async (_e, obj) => {
   // écriture atomique, les sauvegardes s'enchaînent sans se chevaucher
-  writing = writing.then(async () => {
+  // une écriture ratée (disque plein, fichier bloqué…) ne doit pas empêcher les suivantes
+  writing = writing.catch(() => {}).then(async () => {
     const tmp = SAVE_FILE() + '.tmp';
     await fs.promises.writeFile(tmp, JSON.stringify(obj), 'utf-8');
     await fs.promises.rename(tmp, SAVE_FILE());

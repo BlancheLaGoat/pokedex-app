@@ -211,6 +211,17 @@
   },
   "41": "@40",
   "42": {
+   "901": {
+    "status": "unique",
+    "seg": 10,
+    "label": "Forme Lune Vermeille",
+    "note": "Ursaking Lune Vermeille, quête du photographe dans Le Masque Turquoise (un seul exemplaire). La forme normale ne vient que de Légendes Arceus, via HOME"
+   },
+   "902": {
+    "status": "wild",
+    "seg": null,
+    "note": "Raids Téracristal 5★ et 6★ de Septentria, ou évolution d'un Bargantua Motif Blanc attrapé à Septentria (perdre au moins 294 PV en dégâts de contrecoup sans K.O., puis monter de niveau)"
+   },
    "1014": {
     "status": "unique",
     "seg": 10,
@@ -236,13 +247,10 @@
     "note": "Ogerpon — fin de l'histoire du Masque Turquoise (un seul exemplaire)"
    }
   },
-  "52": "@42",
   "43": {
-   "1024": {
-    "status": "unique",
-    "seg": 11,
-    "label": "Légendaire",
-    "note": "Terapagos — fin de l'histoire du Disque Indigo, Abîme Zéro (un seul exemplaire)"
+   "1009": {
+    "status": "event",
+    "note": "Serpente-Eau : raids Téracristal événementiels uniquement"
    },
    "1020": {
     "status": "unique",
@@ -256,9 +264,11 @@
     "label": "Légendaire",
     "note": "Ire-Foudre — après 200 Pokémon au Pokédex Myrtille, Perrin indique son emplacement en Zone Zéro (exclusif Écarlate)"
    },
-   "1009": {
-    "status": "event",
-    "note": "Serpente-Eau : raids Téracristal événementiels uniquement"
+   "1024": {
+    "status": "unique",
+    "seg": 11,
+    "label": "Légendaire",
+    "note": "Terapagos — fin de l'histoire du Disque Indigo, Abîme Zéro (un seul exemplaire)"
    },
    "1025": {
     "status": "unique",
@@ -267,12 +277,11 @@
     "note": "Épilogue « Mochi Mayhem » (après avoir fini Le Disque Indigo) : un seul exemplaire"
    }
   },
+  "52": "@42",
   "53": {
-   "1024": {
-    "status": "unique",
-    "seg": 11,
-    "label": "Légendaire",
-    "note": "Terapagos — fin de l'histoire du Disque Indigo, Abîme Zéro (un seul exemplaire)"
+   "1010": {
+    "status": "event",
+    "note": "Vert-de-Fer : raids Téracristal événementiels uniquement"
    },
    "1022": {
     "status": "unique",
@@ -286,9 +295,11 @@
     "label": "Légendaire",
     "note": "Chef-de-Fer — après 200 Pokémon au Pokédex Myrtille, Perrin indique son emplacement en Zone Zéro (exclusif Violet)"
    },
-   "1010": {
-    "status": "event",
-    "note": "Vert-de-Fer : raids Téracristal événementiels uniquement"
+   "1024": {
+    "status": "unique",
+    "seg": 11,
+    "label": "Légendaire",
+    "note": "Terapagos — fin de l'histoire du Disque Indigo, Abîme Zéro (un seul exemplaire)"
    },
    "1025": {
     "status": "unique",
@@ -305,8 +316,8 @@
   ],
   "41": "@40",
   "42": "@40",
-  "52": "@40",
   "43": "@40",
+  "52": "@40",
   "53": "@40"
  }
 }

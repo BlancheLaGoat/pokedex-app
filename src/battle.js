@@ -94,21 +94,78 @@
     return st;
   }
 
-  // objets gérés par le calcul
   const TYPE_FR = { 1: 'Normal', 2: 'Combat', 3: 'Vol', 4: 'Poison', 5: 'Sol', 6: 'Roche', 7: 'Insecte', 8: 'Spectre', 9: 'Acier', 10: 'Feu', 11: 'Eau', 12: 'Plante', 13: 'Électrik', 14: 'Psy', 15: 'Glace', 16: 'Dragon', 17: 'Ténèbres', 18: 'Fée' };
-  const ITEMS = [
-    ['', 'Aucun objet'],
-    ['choice-band', 'Bandeau Choix (Attaque × 1,5)'],
-    ['choice-specs', 'Lunettes Choix (Atq. Spé. × 1,5)'],
-    ['choice-scarf', 'Mouchoir Choix (Vitesse × 1,5)'],
-    ['life-orb', 'Orbe Vie (dégâts × 1,3)'],
-    ['expert-belt', 'Ceinture Pro (super efficace × 1,2)'],
-    ['muscle-band', 'Bandeau Muscle (physique × 1,1)'],
-    ['wise-glasses', 'Lunettes Sages (spécial × 1,1)'],
-    ['assault-vest', 'Veste de Combat (Déf. Spé. × 1,5)'],
-    ['eviolite', 'Évoluroc (Déf. et Déf. Spé. × 1,5 si pas au dernier stade)'],
-    ...Object.entries(TYPE_FR).map(([t, n]) => ['type-' + t, 'Objet de type ' + n + ' (attaques ' + n + ' × 1,2)']),
-  ];
+  // objets gérés par le calcul (la liste complète par jeu est dans data/items.json, tools/import_items.js)
+  const ITEM_EFFECT = {
+    'choice-band': 'Attaque × 1,5', 'choice-specs': 'Atq. Spé. × 1,5', 'choice-scarf': 'Vitesse × 1,5', 'life-orb': 'dégâts × 1,3',
+    'expert-belt': 'super efficace × 1,2', 'muscle-band': 'physique × 1,1', 'wise-glasses': 'spécial × 1,1', 'assault-vest': 'Déf. Spé. × 1,5',
+    eviolite: 'Déf. et Déf. Spé. × 1,5 si pas au dernier stade',
+  };
+  // objets qui renforcent les attaques d'un type ; pour chaque type, l'objet habituel d'abord
+  const ITEM_TYPE = {
+    'silk-scarf': 1, 'pink-bow': 1, 'polkadot-bow': 1, 'black-belt': 2, 'sharp-beak': 3, 'poison-barb': 4, 'soft-sand': 5, 'hard-stone': 6, 'silver-powder': 7, 'spell-tag': 8,
+    'metal-coat': 9, charcoal: 10, 'mystic-water': 11, 'miracle-seed': 12, magnet: 13, 'twisted-spoon': 14, 'never-melt-ice': 15, 'dragon-fang': 16, 'black-glasses': 17, 'fairy-feather': 18,
+    'fist-plate': 2, 'sky-plate': 3, 'toxic-plate': 4, 'earth-plate': 5, 'stone-plate': 6, 'insect-plate': 7, 'spooky-plate': 8, 'iron-plate': 9, 'flame-plate': 10,
+    'splash-plate': 11, 'meadow-plate': 12, 'zap-plate': 13, 'mind-plate': 14, 'icicle-plate': 15, 'draco-plate': 16, 'dread-plate': 17, 'pixie-plate': 18,
+    'sea-incense': 11, 'wave-incense': 11, 'odd-incense': 14, 'rock-incense': 6, 'rose-incense': 12,
+  };
+  // objets réservés à certaines espèces : [espèces, effet affiché]
+  const ITEM_SPECIES = {
+    'light-ball': [[25], 'Pikachu : attaques × 2'], 'thick-club': [[104, 105], 'Osselait, Ossatueur : Attaque × 2'],
+    'deep-sea-tooth': [[366], 'Coquiperl : Atq. Spé. × 2'], 'deep-sea-scale': [[366], 'Coquiperl : Déf. Spé. × 2'],
+    'metal-powder': [[132], 'Métamorph : Défense renforcée'], 'quick-powder': [[132], 'Métamorph : Vitesse × 2'],
+    'soul-dew': [[380, 381], 'Latias, Latios'], 'adamant-orb': [[483], 'Dialga : Acier et Dragon × 1,2'], 'adamant-crystal': [[483], 'Dialga : Acier et Dragon × 1,2'],
+    'lustrous-orb': [[484], 'Palkia : Eau et Dragon × 1,2'], 'lustrous-globe': [[484], 'Palkia : Eau et Dragon × 1,2'],
+    'griseous-orb': [[487], 'Giratina : Spectre et Dragon × 1,2'], 'griseous-core': [[487], 'Giratina : Spectre et Dragon × 1,2'],
+    'wellspring-mask': [[1017], 'Ogerpon : attaques × 1,2'], 'hearthflame-mask': [[1017], 'Ogerpon : attaques × 1,2'], 'cornerstone-mask': [[1017], 'Ogerpon : attaques × 1,2'],
+  };
+  const ORB_TYPES = { 483: [9, 16], 484: [11, 16], 487: [8, 16], 380: [14, 16], 381: [14, 16] };
+  const HALF_SPEED = new Set(['iron-ball', 'macho-brace', 'power-weight', 'power-bracer', 'power-belt', 'power-lens', 'power-band', 'power-anklet']);
+  // l'objet est-il tenu par une espèce qu'il renforce ?
+  const holds = (b, item) => b.item === item && ITEM_SPECIES[item][0].includes(b.pk.sp);
+  const orbBoost = (b, type) => !!(ITEM_SPECIES[b.item] && ITEM_SPECIES[b.item][0].includes(b.pk.sp)) && (b.pk.sp === 1017 || ((b.item !== 'soul-dew' || b.gen >= 7) && (ORB_TYPES[b.pk.sp] || []).includes(type)));
+  // type renforcé par un objet (0 = aucun) ; « type-N » : anciennes fiches enregistrées
+  function itemType(item, gen) {
+    if (gen === 2 && item === 'dragon-fang') return 0; // 2e génération : c'est l'Écaille Draco qui renforce les attaques Dragon
+    if (gen === 2 && item === 'dragon-scale') return 16;
+    const old = /^type-(\d+)$/.exec(item || '');
+    return old ? +old[1] : ITEM_TYPE[item] || 0;
+  }
+  const itemTypeMult = (item, gen) => (gen > 3 ? 1.2 : item === 'sea-incense' ? 1.05 : 1.1); // × 1,1 avant la 4e génération
+  function itemEffect(item, gen) {
+    const t = itemType(item, gen);
+    if (HALF_SPEED.has(item)) return 'Vitesse ÷ 2';
+    if (ITEM_SPECIES[item]) return ITEM_SPECIES[item][1];
+    return t ? `attaques ${TYPE_FR[t]} × ${String(itemTypeMult(item, gen)).replace('.', ',')}` : ITEM_EFFECT[item] || '';
+  }
+  // objets d'un jeu rangés par groupe puis par nom : [[groupe, [[identifiant, libellé], …]], …]
+  // cur : objet déjà choisi, gardé à part s'il n'existe pas dans ce jeu
+  const ITEM_GROUPS = [['dmg', 'Changent les dégâts ou la Vitesse (calculés)'], ['o', 'Autres objets'], ['b', 'Baies'], ['m', 'Méga-Gemmes'], ['z', 'Cristaux Z'], ['p', 'Balls'], ['t', 'Disques Techniques']];
+  function itemGroups(data, mvg, gen, cur) {
+    const ids = data.games[mvg] || [];
+    const by = {};
+    for (const id of ids) {
+      const eff = itemEffect(id, gen);
+      const k = eff ? 'dmg' : data.items[id][1];
+      (by[k] = by[k] || []).push([id, data.items[id][0] + (eff ? ` (${eff})` : '')]);
+    }
+    const res = ITEM_GROUPS.filter(([k]) => by[k]).map(([k, label]) => [label, by[k].sort((a, b) => a[1].localeCompare(b[1], 'fr', { numeric: true }))]);
+    if (cur && !ids.includes(cur)) res.push(['Pas disponible dans ce jeu', [[cur, data.items[cur] ? data.items[cur][0] : cur]]]);
+    return res;
+  }
+  // identifiant de l'objet d'une fiche : fiches des lieux de combat et anciennes équipes (« type-N », ou seulement le nom)
+  function resolveItem(data, mon, mvg) {
+    if (data.items[mon.item]) return mon.item;
+    if (mon.itemName) {
+      if (!data._byName) Object.defineProperty(data, '_byName', { value: new Map(Object.entries(data.items).map(([id, v]) => [v[0], id])) });
+      const id = data._byName.get(mon.itemName);
+      if (id) return id;
+    }
+    const t = itemType(mon.item, 9);
+    if (!t) return mon.item || '';
+    const same = Object.keys(ITEM_TYPE).filter((id) => ITEM_TYPE[id] === t);
+    return same.find((id) => (data.games[mvg] || []).includes(id)) || same[0];
+  }
 
   // attaques à part
   const FIXED = { 69: 'level', 101: 'level', 82: 40, 49: 20 }; // Frappe Atlas, Ombre Nocturne, Draco-Rage, Sonic Boom
@@ -140,15 +197,19 @@
     const pk = core.pokemon[mon.pk] || core.pokemon[mon.sp];
     if (!pk) return null;
     const lvl = Math.max(1, Math.min(100, +mon.lvl || 50));
-    const iv = (mon.iv || []).length === 6 ? mon.iv : [31, 31, 31, 31, 31, 31];
+    // 1re et 2e génération : DV de 0 à 15, soit des IV pairs de 0 à 30, et pas de nature
+    const old = gen && gen <= 2;
+    const iv = ((mon.iv || []).length === 6 ? mon.iv : [31, 31, 31, 31, 31, 31]).map((v) => (old ? (+v || 0) & 30 : +v || 0));
+    const nature = old ? 'hardy' : mon.nature;
+    const av = core._movesVg === 19; // Let's Go : les bonbons (PC, 0 à 200) s'ajoutent à la stat, pas d'EV
     const ev = (mon.ev || []).length === 6 ? mon.ev : [0, 0, 0, 0, 0, 0];
     // stats données telles quelles (Tour de Combat de Diamant Étincelant / Perle Scintillante : Bulbapedia donne les stats au niveau 50)
     const base = statsInGen(core, pk, gen);
-    const stats = (mon.fixed || []).length === 6 && lvl === 50 ? mon.fixed.map(Number) : base.map((b, i) => calcStat(b, i, +iv[i] || 0, +ev[i] || 0, lvl, mon.nature));
+    const stats = (mon.fixed || []).length === 6 && lvl === 50 ? mon.fixed.map(Number) : base.map((b, i) => (av ? calcStat(b, i, iv[i], 0, lvl, nature) + (+ev[i] || 0) : calcStat(b, i, iv[i], +ev[i] || 0, lvl, nature)));
     const sp = core.species[pk.sp];
     if (!core._finalStage) { core._finalStage = new Set(); const hasChild = new Set(Object.values(core.species).map((s) => s.from).filter(Boolean)); for (const id of Object.keys(core.species)) if (!hasChild.has(+id)) core._finalStage.add(+id); }
     return {
-      mon, pk, sp, lvl, stats, base, ab: (!gen || gen >= 3) && mon.ab && core.abilities[mon.ab] ? core.abilities[mon.ab].en : '', item: mon.item || '', types: typesInGen(pk, gen), gen: gen || 9,
+      mon, pk, sp, lvl, stats, base, ab: (!gen || gen >= 3) && !core._noAb && mon.ab && core.abilities[mon.ab] ? core.abilities[mon.ab].en : '', item: mon.item || '', types: typesInGen(pk, gen), gen: gen || 9,
       tera: +mon.tera || 0, teraOn: !!mon.teraOn && +mon.tera > 0 && (!gen || gen >= 9), boosts: mon.boosts || [0, 0, 0, 0, 0, 0],
       hpPct: mon.hpPct == null || mon.hpPct === '' ? 100 : Math.max(0, Math.min(100, +mon.hpPct)), burned: !!mon.burned, notFinal: !core._finalStage.has(pk.sp),
       name: sp ? sp.fr : pk.ident,
@@ -159,6 +220,8 @@
   function speed(b, field) {
     let s = Math.floor(b.stats[5] * boostMult(b.boosts[5] || 0));
     if (b.item === 'choice-scarf') s = Math.floor(s * 1.5);
+    if (HALF_SPEED.has(b.item)) s = Math.floor(s / 2);
+    if (holds(b, 'quick-powder')) s *= 2;
     const w = field && field.weather;
     if ((w === 'rain' && b.ab === 'Swift Swim') || (w === 'sun' && b.ab === 'Chlorophyll') || (w === 'sand' && b.ab === 'Sand Rush') || (w === 'snow' && b.ab === 'Slush Rush')) s *= 2;
     return s;
@@ -182,7 +245,7 @@
     let type = type0;
     let pow = pow0;
     const reasons = out.reasons;
-    if (type === 1 && ATE[A.ab]) { type = ATE[A.ab]; pow = pow && Math.floor(pow * 1.2); reasons.push('talent : devient type ' + TYPE_FR[type]); }
+    if (type === 1 && ATE[A.ab]) { type = ATE[A.ab]; pow = pow && Math.floor(pow * (gen >= 7 ? 1.2 : 1.3)); reasons.push('talent : devient type ' + TYPE_FR[type]); }
     out.type = type;
     let eff = effectiveness(type, defTypes(D), gen);
     if (IMMUNE[D.ab] === type && A.ab !== 'Mold Breaker') { eff = 0; reasons.push('immunisé grâce à son talent'); }
@@ -209,10 +272,11 @@
     if (A.ab === 'Technician' && pow <= 60) { pow = Math.floor(pow * 1.5); reasons.push('Technicien'); }
     if (A.ab === 'Water Bubble' && type === 11) pow *= 2;
     if (A.ab === 'Steelworker' && type === 9) pow = Math.floor(pow * 1.5);
-    if (A.ab === 'Transistor' && type === 13) pow = Math.floor(pow * 1.3);
+    if (A.ab === 'Transistor' && type === 13) pow = Math.floor(pow * (gen >= 9 ? 1.3 : 1.5));
     if (A.ab === "Dragon's Maw" && type === 16) pow = Math.floor(pow * 1.5);
     if (PINCH[A.ab] === type && A.hpPct <= 33.4) { pow = Math.floor(pow * 1.5); reasons.push('talent de type activé (PV bas)'); }
-    if (A.item === 'type-' + type) { pow = Math.floor(pow * (gen <= 3 ? 1.1 : 1.2)); reasons.push('objet de type'); } // × 1,1 avant la 4e génération
+    if (itemType(A.item, gen) === type) { pow = Math.floor(pow * itemTypeMult(A.item, gen)); reasons.push('objet de type'); }
+    if (orbBoost(A, type)) { pow = Math.floor(pow * 1.2); reasons.push('objet propre au Pokémon'); }
     if (A.item === 'muscle-band' && cat === 2) pow = Math.floor(pow * 1.1);
     if (A.item === 'wise-glasses' && cat === 3) pow = Math.floor(pow * 1.1);
     out.power = pow;
@@ -234,6 +298,8 @@
     if (A.ab === 'Solar Power' && !physical && field.weather === 'sun') atk = Math.floor(atk * 1.5);
     if (A.item === 'choice-band' && physical) { atk = Math.floor(atk * 1.5); reasons.push('Bandeau Choix'); }
     if (A.item === 'choice-specs' && !physical) { atk = Math.floor(atk * 1.5); reasons.push('Lunettes Choix'); }
+    if ((holds(A, 'light-ball') && (gen >= 4 || !physical)) || (holds(A, 'thick-club') && physical) || (holds(A, 'deep-sea-tooth') && !physical)) { atk *= 2; reasons.push('objet propre au Pokémon (× 2)'); }
+    if (holds(A, 'soul-dew') && gen <= 6 && !physical) { atk = Math.floor(atk * 1.5); reasons.push('Rosée Âme'); }
     if (D.ab === 'Thick Fat' && (type === 10 || type === 15)) { atk = Math.floor(atk / 2); reasons.push('Isograisse : moitié des dégâts'); }
     if (D.ab === 'Heatproof' && type === 10) atk = Math.floor(atk / 2);
     if (D.ab === 'Water Bubble' && type === 10) atk = Math.floor(atk / 2);
@@ -241,6 +307,9 @@
     let def = Math.floor(D.stats[dIdx] * boostMult(db));
     if (dIdx === 4 && D.item === 'assault-vest') def = Math.floor(def * 1.5);
     if (D.item === 'eviolite' && D.notFinal) def = Math.floor(def * 1.5);
+    if (holds(D, 'deep-sea-scale') && dIdx === 4) def *= 2;
+    if (holds(D, 'soul-dew') && gen <= 6 && dIdx === 4) def = Math.floor(def * 1.5);
+    if (holds(D, 'metal-powder')) { if (gen === 2) def = Math.floor(def * 1.5); else if (dIdx === 2) def *= 2; }
     if (D.ab === 'Fur Coat' && dIdx === 2) def *= 2;
     if (field.weather === 'sand' && gen >= 4 && dIdx === 4 && D.types.includes(6)) def = Math.floor(def * 1.5);
     if (field.weather === 'snow' && gen >= 9 && dIdx === 2 && D.types.includes(15)) def = Math.floor(def * 1.5);
@@ -405,5 +474,5 @@
     return { res, ranking, verdict };
   }
 
-  window.Battle = { movesForGame, typesInGen, statsInGen, STAT_FR, STAT_SHORT, NATURES, ITEMS, TYPE_FR, natureMult, effectiveness, calcStat, statRange, build, speed, damage, hitsToKO, rankMoves, duel, advise };
+  window.Battle = { PHYS_TYPES, movesForGame, typesInGen, statsInGen, STAT_FR, STAT_SHORT, NATURES, TYPE_FR, itemType, itemEffect, itemGroups, resolveItem, natureMult, effectiveness, calcStat, statRange, build, speed, damage, hitsToKO, rankMoves, duel, advise };
 })();
