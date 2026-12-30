@@ -47,7 +47,7 @@ fs.writeFileSync(at('manifest.webmanifest'), JSON.stringify({
 
 const files = fs.readdirSync(out, { recursive: true, withFileTypes: true }).filter((d) => d.isFile())
   .map((d) => path.relative(out, path.join(d.parentPath, d.name)).replace(/\\/g, '/'))
-  .filter((f) => !['version.json', '.nojekyll'].includes(f)).sort();
+  .filter((f) => !['version.json', '.nojekyll', 'telephone.html', 'telephone.js'].includes(f) && !f.startsWith('android/')).sort();
 const hash = crypto.createHash('sha256');
 for (const f of files) hash.update(f).update(fs.readFileSync(at(f)));
 const sw = fs.readFileSync(path.join(root, 'web', 'sw.js'), 'utf8')
