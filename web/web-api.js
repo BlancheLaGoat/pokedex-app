@@ -66,7 +66,7 @@
       sessionStorage.setItem('lien-vu', '1');
       P.App.getLaunchUrl().then((r) => open(r && r.url));
     },
-    async installUpdate() { if (native) location.href = window.SYNC_URL + '/android/Pokedex.apk'; else if (waiting) waiting.postMessage('activer'); },
+    async installUpdate() { if (native) await openUpdate(); else if (waiting) waiting.postMessage('activer'); },
   };
 
   // APK : une nouvelle version est-elle en ligne ?
@@ -74,8 +74,15 @@
   async function checkApk() {
     try {
       const { version } = await (await fetch(window.SYNC_URL + '/android/version.json', { cache: 'no-store' })).json();
-      if (newer(version, window.WEB_VERSION)) notify({ state: 'ready', version, label: 'Télécharger' });
+      if (newer(version, window.WEB_VERSION)) notify({ state: 'ready', version, label: 'Mettre à jour' });
     } catch { /* hors connexion : on réessaiera au prochain lancement */ }
+  }
+  // par Obtainium s'il est installé, sinon l'APK directement
+  async function openUpdate() {
+    for (const url of ['dev.imranr.obtainium', 'dev.imranr.obtainium.fdroid']) {
+      try { if ((await P.AppLauncher.canOpenUrl({ url })).value && (await P.AppLauncher.openUrl({ url })).completed) return; } catch { /* pas installé */ }
+    }
+    location.href = window.SYNC_URL + '/android/Pokedex.apk';
   }
   async function ready() {
     let version = '';

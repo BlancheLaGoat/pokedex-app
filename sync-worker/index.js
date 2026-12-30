@@ -46,10 +46,13 @@ export default {
 
     // APK et numéro de version, lus par l'appli Android pour se mettre à jour
     if (url.pathname.startsWith('/android/') && req.method === 'GET') {
-      const r = await env.ASSETS.fetch(req);
+      // Obtainium lit le numéro de version dans le nom du fichier : Pokedex-1.2.3.apk est toujours le dernier APK
+      const apk = /^\/android\/Pokedex(-\d+\.\d+\.\d+)?\.apk$/.test(url.pathname);
+      const r = await env.ASSETS.fetch(apk ? new Request(new URL('/android/Pokedex.apk', url), req) : req);
       const head = new Headers(r.headers);
       head.set('Access-Control-Allow-Origin', '*');
-      if (r.ok && url.pathname.endsWith('.apk')) { head.set('Content-Type', 'application/vnd.android.package-archive'); head.set('Content-Disposition', 'attachment; filename="Pokedex.apk"'); }
+      if (!apk) head.set('Cache-Control', 'no-store');
+      if (r.ok && apk) { head.set('Content-Type', 'application/vnd.android.package-archive'); head.set('Content-Disposition', 'attachment; filename="Pokedex.apk"'); }
       return new Response(r.body, { status: r.status, headers: head });
     }
 

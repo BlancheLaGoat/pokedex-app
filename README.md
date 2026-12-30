@@ -58,11 +58,11 @@ Les sprites sont chargés depuis le dépôt PokeAPI sur GitHub (connexion néces
 
 ## Appli Android et synchronisation
 
-La même appli existe en APK pour Android (Capacitor, dossier `mobile/`). Pour l'installer : « Lier PC et téléphone » sur le PC, scanner le QR code, télécharger l'APK puis toucher « Ouvrir l'appli et lier ». Seul « avancer l'heure du PC » reste réservé au PC.
+La même appli existe en APK pour Android (Capacitor, dossier `mobile/`). Pour l'installer : « Lier PC et téléphone » sur le PC, scanner le QR code, toucher « Ajouter à Obtainium » (ou télécharger l'APK), puis « Ouvrir l'appli et lier ». Seul « avancer l'heure du PC » reste réservé au PC.
 
 - **Synchronisation** : captures, shiny, équipes et minuteurs passent d'un appareil à l'autre immédiatement (connexion permanente au relais). Hors connexion, tout est fusionné au retour d'Internet.
-- **Nouvelle version Android** : `npm run web:deploy` construit l'APK et met tout en ligne sur Cloudflare ; l'appli propose alors la mise à jour. `npm run apk` construit seulement l'APK.
-- **Clé de signature** : `~/.cles-android/pokedex.jks` et `pokedex.txt` (mot de passe), hors du dépôt. **À sauvegarder** : sans elle, Android refuse les mises à jour.
+- **Nouvelle version Android** : `npm run web:deploy` construit l'APK et met tout en ligne sur Cloudflare ; Obtainium (page `/android/obtainium.html`) et l'appli proposent alors la mise à jour. Penser à augmenter `version` dans `package.json`. `npm run apk` construit seulement l'APK.
+- **Clé de signature** : `.cles-android/pokedex.jks` et `pokedex.txt` (mot de passe), à côté du dossier du projet ou dans le dossier personnel, jamais dans le dépôt. **À sauvegarder** : sans elle, Android refuse les mises à jour.
 - **Relais** : `sync-worker/` (Cloudflare Workers). Il ne garde que des données chiffrées ; la clé de lecture reste sur les appareils. Son adresse est dans `src/sync-config.js` et `src/index.html`.
 
 ## Données

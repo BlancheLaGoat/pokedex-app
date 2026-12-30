@@ -19,6 +19,13 @@ edit(path.join(A, 'src', 'main', 'AndroidManifest.xml'), (x) => (x.includes('and
                 <data android:scheme="pokedex" />
             </intent-filter>
         </activity>`)), 'android:scheme="pokedex"');
+// Android 11+ : pour savoir si Obtainium est installé
+edit(path.join(A, 'src', 'main', 'AndroidManifest.xml'), (x) => (x.includes('dev.imranr.obtainium') ? x : x.replace('<application', `<queries>
+        <package android:name="dev.imranr.obtainium" />
+        <package android:name="dev.imranr.obtainium.fdroid" />
+    </queries>
+
+    <application`)), 'dev.imranr.obtainium');
 edit(path.join(A, 'build.gradle'), (x) => x.replace(/versionCode \d+/, `versionCode ${maj * 10000 + min * 100 + pat}`).replace(/versionName "[^"]*"/, `versionName "${version}"`), `versionName "${version}"`);
 // fond sombre derrière les barres d'Android et au démarrage
 edit(path.join(A, 'src', 'main', 'res', 'values', 'styles.xml'), (x) => (x.includes('android:windowBackground') ? x : x
