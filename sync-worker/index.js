@@ -7,6 +7,22 @@ const CORS = { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' }
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, 'Content-Type': 'application/json' } });
 
 export class Room extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); // sans réveiller le relais
+  }
+
+  // connexion permanente d'un appareil : il est prévenu à chaque écriture
+  async fetch() {
+    if (this.ctx.getWebSockets().length >= 20) return new Response('trop d\'appareils', { status: 429 });
+    const [client, server] = Object.values(new WebSocketPair());
+    this.ctx.acceptWebSocket(server);
+    return new Response(null, { status: 101, webSocket: client });
+  }
+
+  webSocketMessage() {} // les appareils n'envoient que des « ping »
+  webSocketClose(ws) { try { ws.close(); } catch { /* déjà fermée */ } }
+
   async read() { return (await this.ctx.storage.get('doc')) || null; }
 
   // n'écrit que si « rev » est bien la dernière version connue de l'appareil ; sinon renvoie la version actuelle
@@ -16,6 +32,7 @@ export class Room extends DurableObject {
     const doc = { rev: crypto.randomUUID(), data };
     await this.ctx.storage.put('doc', doc);
     await this.ctx.storage.setAlarm(Date.now() + KEEP_MS);
+    for (const ws of this.ctx.getWebSockets()) try { ws.send(JSON.stringify({ rev: doc.rev })); } catch { /* connexion en cours de fermeture */ }
     return { ok: true, doc: { rev: doc.rev } };
   }
 
@@ -27,6 +44,15 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === '/' && (req.method === 'GET' || req.method === 'HEAD')) return env.ASSETS.fetch(new Request(new URL('/index.html', url), req));
 
+    // APK et numéro de version, lus par l'appli Android pour se mettre à jour
+    if (url.pathname.startsWith('/android/') && req.method === 'GET') {
+      const r = await env.ASSETS.fetch(req);
+      const head = new Headers(r.headers);
+      head.set('Access-Control-Allow-Origin', '*');
+      if (r.ok && url.pathname.endsWith('.apk')) { head.set('Content-Type', 'application/vnd.android.package-archive'); head.set('Content-Disposition', 'attachment; filename="Pokedex.apk"'); }
+      return new Response(r.body, { status: r.status, headers: head });
+    }
+
     // cartes « Headbutt Grid » : le site d'origine n'a pas de https, un navigateur refuserait de les afficher
     const map = /^\/hb\/([A-Za-z0-9_]{1,60}\.png)$/.exec(url.pathname);
     if (map && req.method === 'GET') {
@@ -35,9 +61,11 @@ export default {
       return new Response(r.body, { headers: { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800' } });
     }
 
-    const m = /^\/v1\/([0-9a-f]{64})$/.exec(url.pathname);
+    const m = /^\/v1\/([0-9a-f]{64})(\/live)?$/.exec(url.pathname);
     if (!m) return json({ error: 'introuvable' }, 404);
     const room = env.ROOMS.get(env.ROOMS.idFromName(m[1]));
+
+    if (m[2]) return req.headers.get('Upgrade') === 'websocket' ? room.fetch(req) : json({ error: 'connexion attendue' }, 426);
 
     if (req.method === 'GET') {
       const doc = await room.read();

@@ -1,4 +1,4 @@
-// Version web (téléphone) : remplace ce que main.js / preload.js font sur PC. Ajouté par tools/build_web.js.
+// Téléphone (APK Android et version web) : remplace ce que main.js / preload.js font sur PC. Ajouté par tools/build_web.js.
 'use strict';
 (() => {
   const KEY = 'pokedex-suivi';
@@ -12,6 +12,9 @@
       i.click();
     });
   }
+  const Cap = window.Capacitor;
+  const native = !!(Cap && Cap.isNativePlatform && Cap.isNativePlatform()); // vrai dans l'APK
+  const P = native ? Cap.Plugins : {};
   let waiting = null;
   let notify = () => {};
   let fullWarned = false;
@@ -32,6 +35,10 @@
       }
     },
     async exportSave(o) {
+      if (native) { // enregistre puis ouvre le partage d'Android (Drive, Fichiers, message…)
+        const f = await P.Filesystem.writeFile({ path: 'pokedex-suivi.json', data: JSON.stringify(o, null, 1), directory: 'CACHE', encoding: 'utf8' });
+        try { await P.Share.share({ title: 'Suivi Pokédex', files: [f.uri] }); return true; } catch { return false; } // partage annulé
+      }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' }));
       a.download = 'pokedex-suivi.json';
@@ -49,17 +56,37 @@
     async openJournal() { location.href = 'journal/journal.html'; },
     async appVersion() { return window.WEB_VERSION; },
     async clockStatus() { return { supported: false, advanced: false }; }, // un site ne peut pas changer l'heure
-    onUpdate(cb) { notify = cb; if (waiting) ready(); },
-    async installUpdate() { if (waiting) waiting.postMessage('activer'); },
+    onUpdate(cb) { notify = cb; if (native) checkApk(); else if (waiting) ready(); },
+    // lien « pokedex://lier/CODE » ouvert depuis la page du QR code
+    onLink(cb) {
+      if (!native) return;
+      const open = (url) => { const m = /^pokedex:\/\/lier\/(.+)$/.exec(url || ''); if (m) cb(m[1]); };
+      P.App.addListener('appUrlOpen', (e) => open(e.url));
+      if (sessionStorage.getItem('lien-vu')) return; // déjà traité (retour depuis le journal)
+      sessionStorage.setItem('lien-vu', '1');
+      P.App.getLaunchUrl().then((r) => open(r && r.url));
+    },
+    async installUpdate() { if (native) location.href = window.SYNC_URL + '/android/Pokedex.apk'; else if (waiting) waiting.postMessage('activer'); },
   };
 
+  // APK : une nouvelle version est-elle en ligne ?
+  const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+  async function checkApk() {
+    try {
+      const { version } = await (await fetch(window.SYNC_URL + '/android/version.json', { cache: 'no-store' })).json();
+      if (newer(version, window.WEB_VERSION)) notify({ state: 'ready', version, label: 'Télécharger' });
+    } catch { /* hors connexion : on réessaiera au prochain lancement */ }
+  }
   async function ready() {
     let version = '';
     try { version = (await (await fetch('version.json', { cache: 'no-store' })).json()).version; } catch { /* hors connexion */ }
     notify({ state: 'ready', version });
   }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
-  if ('serviceWorker' in navigator) {
+  if (native) {
+    // bouton Retour : ferme ce qui est ouvert, sinon met l'appli en arrière-plan
+    P.App.addListener('backButton', ({ canGoBack }) => (canGoBack ? history.back() : P.App.minimizeApp()));
+  } else if ('serviceWorker' in navigator) {
     const had = !!navigator.serviceWorker.controller;
     let reloaded = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded) { reloaded = true; location.reload(); } });

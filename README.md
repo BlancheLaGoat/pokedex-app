@@ -56,13 +56,14 @@ Les sprites sont chargés depuis le dépôt PokeAPI sur GitHub (connexion néces
 
 - **Défi du Prof. Chen** (onglet dans chaque jeu) : les Pokémon à attraper avant chaque badge, d'après les listes de Mewlax (r/ProfessorOak), avec avancement par partie. Import : `tools/import_oak.py`.
 
-## Téléphone (Android) et synchronisation
+## Appli Android et synchronisation
 
-La même appli existe en version web installable : https://pokedex-sync.ixaglax.workers.dev/ (Chrome > « Ajouter à l'écran d'accueil »). Elle marche hors ligne et se met à jour toute seule. Seul « avancer l'heure du PC » reste réservé au PC.
+La même appli existe en APK pour Android (Capacitor, dossier `mobile/`). Pour l'installer : « Lier PC et téléphone » sur le PC, scanner le QR code, télécharger l'APK puis toucher « Ouvrir l'appli et lier ». Seul « avancer l'heure du PC » reste réservé au PC.
 
-- **Lier les appareils** : bouton « Lier PC et téléphone », puis scanner le QR code. Captures, shiny, équipes et minuteurs restent identiques.
-- **Fichiers** : `web/` (partie propre au téléphone), `tools/build_web.js` (construction : `npm run web`). **À chaque nouvelle version, lancer `npm run web:deploy`** pour mettre à jour le téléphone. `.github/workflows/web.yml` publie aussi une copie de secours sur GitHub Pages.
-- **Relais** : `sync-worker/` (Cloudflare Workers, déployé avec `npm run web:deploy`). Il ne garde que des données chiffrées ; la clé reste sur les appareils. Son adresse est dans `src/sync-config.js` et dans `src/index.html`.
+- **Synchronisation** : captures, shiny, équipes et minuteurs passent d'un appareil à l'autre immédiatement (connexion permanente au relais). Hors connexion, tout est fusionné au retour d'Internet.
+- **Nouvelle version Android** : `npm run web:deploy` construit l'APK et met tout en ligne sur Cloudflare ; l'appli propose alors la mise à jour. `npm run apk` construit seulement l'APK.
+- **Clé de signature** : `~/.cles-android/pokedex.jks` et `pokedex.txt` (mot de passe), hors du dépôt. **À sauvegarder** : sans elle, Android refuse les mises à jour.
+- **Relais** : `sync-worker/` (Cloudflare Workers). Il ne garde que des données chiffrées ; la clé de lecture reste sur les appareils. Son adresse est dans `src/sync-config.js` et `src/index.html`.
 
 ## Données
 

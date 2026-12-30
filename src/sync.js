@@ -6,6 +6,13 @@ const Sync = (() => {
   let running = null, again = false, timer = null, state = 'off', detail = '';
   const link = () => S.save.sync; // { code, rev, base }
   const listeners = [];
+  const live = window.createLive({ Socket: window.WebSocket, onChange: (rev) => { if (link() && (!rev || rev !== link().rev)) run(); } });
+  async function listen() { // reste branché sur le relais tant que l'appareil est lié
+    const L = link();
+    if (!L) return live.close();
+    const url = window.SYNC_URL.replace(/^http/, 'ws') + '/v1/' + await C.roomOf(L.code) + '/live';
+    if (link() === L) live.open(url);
+  }
   function setState(s, d = '') {
     state = s; detail = d;
     const b = $('btn-sync');
@@ -62,7 +69,8 @@ const Sync = (() => {
     running = once().then(() => setState(link() ? 'ok' : 'off'), (e) => {
       const offline = !navigator.onLine || e.name === 'TypeError' || e.name === 'TimeoutError';
       setState(offline ? 'wait' : 'error', offline ? '' : e.message || e.name);
-    }).finally(() => { running = null; if (again) { again = false; schedule(500); } });
+      schedule(10000);
+    }).finally(() => { running = null; if (again) { again = false; run(); } });
     return running;
   }
   function schedule(ms) { clearTimeout(timer); timer = setTimeout(run, ms); }
@@ -71,14 +79,16 @@ const Sync = (() => {
     S.save.sync = { code: C.newCode(), rev: null, base: null };
     await run();
     if (state !== 'ok') { const why = detail; delete S.save.sync; setState('off'); throw new Error(why || 'pas de connexion'); }
+    listen();
   }
   async function join(code) {
     if ((await call(code)).status === 404) throw new Error('code inconnu');
     S.save.sync = { code, rev: null, base: null }; // base vide : les deux suivis s'additionnent
     window.api.writeSave(S.save);
     await run();
+    listen();
   }
-  function unlink() { delete S.save.sync; window.api.writeSave(S.save); setState('off'); }
+  function unlink() { delete S.save.sync; live.close(); window.api.writeSave(S.save); setState('off'); }
 
   // ---------------------------------------------------------------- fenêtre
   function qr(text) {
@@ -100,8 +110,8 @@ const Sync = (() => {
       const code = link().code;
       const info = () => { msg.textContent = { ok: 'Tout est synchronisé.', busy: 'Synchronisation…', wait: 'Hors connexion : ce sera envoyé dès le retour d\'Internet.', error: 'Problème : ' + detail + '. Nouvel essai automatique.' }[state] || ''; };
       openModal(h('h3', null, 'PC et téléphone liés'),
-        h('p', null, 'Scanne ce QR code avec l\'appareil photo du téléphone. L\'appli s\'ouvre avec ton suivi ; dans Chrome, choisis ensuite « Ajouter à l\'écran d\'accueil ».'),
-        qr(window.WEB_APP_URL + '#lier=' + code),
+        h('p', null, 'Scanne ce QR code avec l\'appareil photo du téléphone. La page qui s\'ouvre te donne l\'APK à installer, puis le bouton pour relier l\'appli.'),
+        qr(window.WEB_APP_URL + 'telephone.html#lier=' + code),
         h('p', null, 'Ou tape ce code sur l\'autre appareil :'), h('div', { class: 'sync-code' }, C.showCode(code)),
         h('p', { class: 'muted' }, 'Garde ce code pour toi : il donne accès à ton suivi.'), msg,
         h('div', { class: 'modal-actions' }, h('button', { class: 'ghost', onclick: () => { unlink(); dialog(); } }, 'Délier cet appareil'), close));
@@ -122,7 +132,10 @@ const Sync = (() => {
     const m = /^#lier=(.+)$/.exec(location.hash);
     if (!m) return;
     history.replaceState(null, '', location.pathname + location.search);
-    const code = C.parseCode(m[1]);
+    ask(m[1]);
+  }
+  function ask(txt) {
+    const code = C.parseCode(txt);
     if (!code || (link() && link().code === code)) return;
     const msg = h('p', { class: 'muted' });
     const go = h('button', { class: 'primary', onclick: async () => {
@@ -138,11 +151,13 @@ const Sync = (() => {
     if (!window.SYNC_URL) { b.classList.add('hidden'); return; }
     b.onclick = dialog;
     setState('off');
-    run();
-    setInterval(() => { if (!document.hidden) run(); }, 30000);
-    for (const ev of ['focus', 'online', 'hashchange']) window.addEventListener(ev, () => { fromHash(); run(); });
-    document.addEventListener('visibilitychange', run); // à l'ouverture : recevoir ; en quittant : envoyer
+    run(); listen();
+    // secours si la connexion permanente est bloquée ou coupée
+    setInterval(() => { if (!document.hidden && !live.connected()) { live.wake(); run(); } }, 30000);
+    for (const ev of ['focus', 'online', 'hashchange']) window.addEventListener(ev, () => { fromHash(); live.wake(); run(); });
+    document.addEventListener('visibilitychange', () => { live.wake(); run(); }); // à l'ouverture : recevoir ; en quittant : envoyer
     fromHash();
+    if (window.api.onLink) window.api.onLink(ask);
   }
-  return { start, changed: () => { if (link()) schedule(1500); }, run, create, join, unlink, dialog, state: () => state };
+  return { start, live, changed: () => { if (link()) schedule(200); }, run, create, join, unlink, dialog, state: () => state };
 })();

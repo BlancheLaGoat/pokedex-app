@@ -149,7 +149,7 @@ async function init() {
     if (u.state === 'ready') {
       const b = $('update-bar');
       b.innerHTML = '';
-      b.append(h('span', null, 'Version ' + u.version + ' prête.'), h('button', { onclick: () => window.api.installUpdate() }, 'Redémarrer et installer'));
+      b.append(h('span', null, 'Version ' + u.version + ' prête.'), h('button', { onclick: () => window.api.installUpdate() }, u.label || 'Redémarrer et installer'));
       b.classList.remove('hidden');
     }
   });

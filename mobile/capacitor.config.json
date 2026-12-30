@@ -1,0 +1,8 @@
+{
+  "appId": "com.blanchelagoat.pokedex",
+  "appName": "Pokédex",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#14161c" },
+  "plugins": { "SystemBars": { "style": "DARK" } }
+}

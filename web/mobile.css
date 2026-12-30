@@ -1,13 +1,15 @@
 /* Version web : adaptation au téléphone (l'appli PC n'est pas concernée) */
 .m-menu, .m-filters, .m-shade { display: none; }
 @media (max-width: 760px) {
+  /* pas d'animation : dans l'appli Android, elles bloquent l'affichage (menu ouvert mais invisible) */
+  *, *::before, *::after { transition: none !important; animation: none !important; }
   html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
-  #app { display: block; height: 100dvh; padding-top: env(safe-area-inset-top); }
+  #app { display: block; height: 100dvh; padding-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); }
   #main { height: 100%; }
-  #content { padding: 10px 10px calc(24px + env(safe-area-inset-bottom)) !important; overflow-x: hidden; }
+  #content { padding: 10px 10px calc(24px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))) !important; overflow-x: hidden; }
 
   /* menu */
-  #sidebar { position: fixed; inset: 0 auto 0 0; width: min(310px, 86vw); z-index: 40; transform: translateX(-102%); visibility: hidden; transition: transform .18s, visibility .18s; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
+  #sidebar { position: fixed; inset: 0 auto 0 0; width: min(310px, 86vw); z-index: 40; transform: translateX(-102%); visibility: hidden; padding: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) 0 var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
   .menu-open #sidebar { transform: none; visibility: visible; }
   .menu-open .m-shade { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, .55); z-index: 35; }
   .nav-item { padding: 11px 10px; }
@@ -38,7 +40,7 @@
   .chip { padding: 8px 12px; }
 
   /* fiche en plein écran */
-  #drawer, #drawer.wide { position: fixed; inset: 0; width: 100%; border: 0; z-index: 30; padding-bottom: env(safe-area-inset-bottom); }
+  #drawer, #drawer.wide { position: fixed; inset: 0; width: 100%; border: 0; z-index: 30; padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)); }
   #drawer.closed, #drawer.closed.wide { display: none; }
   #drawer select { min-width: 0; max-width: 100%; flex: 1 1 0; }
   #drawer .close { width: 48px; height: 48px; top: 2px; right: 2px; font-size: 30px; }

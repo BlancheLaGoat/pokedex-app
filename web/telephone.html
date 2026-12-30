@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14161c">
+  <meta name="referrer" content="no-referrer">
+  <title>Pokédex sur Android</title>
+  <link rel="icon" href="icon-192.png">
+  <style>
+    body { margin: 0; background: #14161c; color: #e8eaf0; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 440px; margin: 0 auto; padding: 32px 20px; text-align: center; }
+    img { width: 88px; } h1 { font-size: 24px; margin: 10px 0 22px; }
+    section { background: #1b1e26; border: 1px solid #2e3341; border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    p { margin: 0 0 14px; } .muted { color: #8d93a5; font-size: 13px; margin: 12px 0 0; }
+    a.btn { display: block; padding: 15px; border-radius: 10px; background: #E5484D; color: #fff; font-weight: 600; text-decoration: none; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="icon-192.png" alt="">
+    <h1>Pokédex sur Android</h1>
+    <section>
+      <p><b>1.</b> Installe l'appli</p>
+      <a class="btn" href="android/Pokedex.apk">Télécharger l'APK</a>
+      <p class="muted">Ouvre ensuite le fichier téléchargé. Android demande la première fois d'autoriser l'installation depuis le navigateur.</p>
+    </section>
+    <section id="link" hidden>
+      <p><b>2.</b> Une fois installée, relie-la à ton PC</p>
+      <a class="btn" id="open">Ouvrir l'appli et lier</a>
+    </section>
+  </main>
+  <script src="telephone.js"></script>
+</body>
+</html>

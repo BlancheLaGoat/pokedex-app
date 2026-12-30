@@ -6,3 +6,6 @@ Thumbs.db
 
 dist-web/
 .wrangler/
+mobile/www/
+mobile/android/
+*.jks
