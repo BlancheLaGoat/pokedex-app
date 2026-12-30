@@ -56,6 +56,14 @@ Les sprites sont chargés depuis le dépôt PokeAPI sur GitHub (connexion néces
 
 - **Défi du Prof. Chen** (onglet dans chaque jeu) : les Pokémon à attraper avant chaque badge, d'après les listes de Mewlax (r/ProfessorOak), avec avancement par partie. Import : `tools/import_oak.py`.
 
+## Téléphone (Android) et synchronisation
+
+La même appli existe en version web installable : https://blanchelagoat.github.io/pokedex-app/ (Chrome > « Ajouter à l'écran d'accueil »). Elle marche hors ligne et se met à jour toute seule. Seul « avancer l'heure du PC » reste réservé au PC.
+
+- **Lier les appareils** : bouton « Lier PC et téléphone », puis scanner le QR code. Captures, shiny, équipes et minuteurs restent identiques.
+- **Fichiers** : `web/` (partie propre au téléphone), `tools/build_web.js` (construction : `npm run web`), `.github/workflows/web.yml` (publication à chaque envoi sur `main`).
+- **Relais** : `sync-worker/` (Cloudflare Workers, `npm run sync:deploy`). Il ne garde que des données chiffrées ; la clé reste sur les appareils. Son adresse est dans `src/sync-config.js` et dans `src/index.html`.
+
 ## Données
 
 - `data/core.json`, `data/enc/`, `data/moves/` : générés depuis [PokeAPI](https://github.com/PokeAPI/pokeapi) (qui agrège Bulbapedia / Serebii / Veekun) par `tools/build_data.py`.

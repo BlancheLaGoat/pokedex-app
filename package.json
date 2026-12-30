@@ -1,7 +1,7 @@
 {
   "name": "pokedex-blanche",
   "productName": "Pokédex",
-  "version": "1.21.0",
+  "version": "1.22.0",
   "description": "Pokédex de suivi par jeu : obtention, exclusivités, évolutions, talents, attaques, formes, shiny, routes.",
   "main": "main.js",
   "author": "BlancheLaGoat",
@@ -10,6 +10,8 @@
     "start": "electron .",
     "test": "node --test test/",
     "dist": "electron-builder --win nsis",
+    "web": "node tools/build_web.js",
+    "sync:deploy": "npx wrangler@4 deploy --config sync-worker/wrangler.jsonc",
     "data": "python tools/build_data.py ../pokeapi/data/v2/csv ../sprites_tree.txt data"
   },
   "devDependencies": {

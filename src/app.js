@@ -132,13 +132,14 @@ async function init() {
   setupToolbar();
   renderNav();
   render();
-  $('btn-export').onclick = async () => { if (await window.api.exportSave(S.save)) toast('Suivi exporté'); };
+  $('btn-export').onclick = async () => { if (await window.api.exportSave({ ...S.save, sync: undefined })) toast('Suivi exporté'); };
   $('btn-import').onclick = async () => {
     let d;
     try { d = await window.api.importSave(); } catch { toast('Fichier illisible : choisis un suivi exporté par l\'appli (.json)'); return; }
     if (d && !d.tracking) toast('Ce fichier n\'est pas un suivi exporté par l\'appli');
     if (d && d.tracking) { S.save.tracking = d.tracking; persist(); renderNav(); render(); toast('Suivi importé'); }
   };
+  Sync.start();
   $('btn-journal').onclick = () => window.api.openJournal();
   $('btn-gamesave').onclick = importGameSave;
   $('modal').onclick = (e) => { if (e.target.id === 'modal') closeModal(); };
@@ -158,12 +159,16 @@ async function init() {
 
 // ------------------------------------------------------------------ sauvegarde du suivi
 let saveTimer = null;
+function flushSave() { clearTimeout(saveTimer); saveTimer = null; window.api.writeSave(S.save); }
+// téléphone : l'appli peut être coupée dès qu'elle passe en arrière-plan
+document.addEventListener('visibilitychange', () => { if (document.hidden && saveTimer) flushSave(); });
 function persist() {
   S.save.settings.opts = S.opts;
   S.save.settings.view = S.view;
   S.save.settings.easy = S.easy;
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => window.api.writeSave(S.save), 300);
+  saveTimer = setTimeout(flushSave, 300);
+  Sync.changed();
 }
 function rec(v, key) { return (S.save.tracking[v] || {})[key]; }
 function setRec(v, key, patch) {
@@ -1726,7 +1731,7 @@ function renderHeadbutt(content, T) {
   content.append(tables);
   const z = T.hbZoom || 2;
   const wrap = h('div', { class: 'hb-map' });
-  const im = h('img', { src: `http://tshadowknight.com/headbuttgrid/img/maps/${file}.png`, alt: name });
+  const im = h('img', { src: `${window.HB_ROOT || 'http://tshadowknight.com/headbuttgrid/img/maps/'}${file}.png`, alt: name });
   const grid = h('div', { class: 'hb-grid' });
   im.onload = () => {
     const w = im.naturalWidth, hgt = im.naturalHeight;
