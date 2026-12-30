@@ -316,6 +316,8 @@ table.t.easy-table th { position: static; }
 /* les en-têtes collants ne servent que dans la fiche : dans la page principale ils passaient par-dessus les lignes */
 #content table.t th { position: static; }
 table.t.honey-table td { vertical-align: middle; }
+.clock-time { font-size: 20px; font-weight: 700; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+.clock-btns { display: flex; gap: 8px; margin-bottom: 8px; }
 
 /* Défi du Prof. Chen */
 .oak-head { display: flex; flex-direction: column; gap: 8px; }

@@ -5,11 +5,13 @@ let autoUpdater = null;
 try { ({ autoUpdater } = require('electron-updater')); } catch { console.warn('electron-updater absent : lance « npm install » pour activer les mises à jour'); }
 const path = require('path');
 const fs = require('fs');
+const { createClock } = require('./clock');
 
 const DATA_DIR = path.join(__dirname, 'data');
 const SAVE_FILE = () => path.join(app.getPath('userData'), 'pokedex-suivi.json');
 
 let mainWin = null;
+let clock = null; // créé quand l'appli est prête
 
 // Mises à jour automatiques : l'appli installée vérifie les releases GitHub au démarrage (et toutes les 2 h),
 // télécharge la nouvelle version en arrière-plan et l'installe à la fermeture (ou tout de suite si on clique « Redémarrer »).
@@ -45,6 +47,7 @@ function createWindow() {
     },
   });
   mainWin = win;
+  win.on('close', (e) => askRestoreClock(win, e));
   win.loadFile(path.join(__dirname, 'src', 'index.html'));
   // Les liens externes s'ouvrent dans le navigateur
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -52,6 +55,29 @@ function createWindow() {
     return { action: 'deny' };
   });
 }
+
+// Heure du PC avancée pour les arbres à Miel : on propose de la remettre avant de fermer
+let restoring = false;
+function askRestoreClock(win, e) {
+  if (restoring) { e.preventDefault(); return; }
+  if (!clock.advanced()) return;
+  const choice = dialog.showMessageBoxSync(win, {
+    type: 'question', title: 'Pokédex', message: 'L\'heure du PC est encore avancée.', detail: 'Remettre l\'heure réelle avant de fermer ?',
+    buttons: ['Oui', 'Non', 'Annuler'], defaultId: 0, cancelId: 2, noLink: true,
+  });
+  if (choice === 1) return;
+  e.preventDefault();
+  if (choice !== 0) return;
+  restoring = true;
+  clock.restore().then((r) => {
+    restoring = false;
+    if (r.ok) win.close();
+    else dialog.showErrorBox('Heure du PC', 'Échec : ' + r.error + '.');
+  });
+}
+ipcMain.handle('clock:status', () => clock.status());
+ipcMain.handle('clock:advance', () => clock.advance());
+ipcMain.handle('clock:restore', () => clock.restore());
 
 // Lecture d'un fichier de données (chemin relatif à data/, sans sortir du dossier)
 ipcMain.handle('data:read', async (_e, rel) => {
@@ -124,5 +150,5 @@ ipcMain.handle('journal:open', async () => {
   win.loadFile(path.join(__dirname, 'journal', 'journal.html'));
 });
 
-app.whenReady().then(() => { createWindow(); setupUpdates(); });
+app.whenReady().then(() => { clock = createClock(path.join(app.getPath('userData'), 'heure-avancee')); createWindow(); setupUpdates(); });
 app.on('window-all-closed', () => app.quit());

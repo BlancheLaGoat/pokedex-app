@@ -1762,6 +1762,39 @@ function munchlaxTrees(tid, sid) {
   return [A, B, C, D];
 }
 
+// Chromium met jusqu'à une minute à voir un changement d'heure du PC : en attendant, on compte depuis l'heure renvoyée par Windows
+function pcNow() {
+  const f = S.clockFix;
+  return f && performance.now() - f.at < 65000 ? f.now + performance.now() - f.at : Date.now();
+}
+
+function clockBox() {
+  const C = S.clock || (S.clock = { supported: false, advanced: false, busy: false, msg: '' });
+  const show = () => new Date(pcNow()).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'medium' });
+  const time = h('div', { class: 'clock-time' }, show());
+  const msg = h('div', { class: 'muted' });
+  const change = async (api, wait, done) => {
+    C.busy = true; C.msg = wait; sync();
+    const r = await window.api[api]().catch((e) => ({ ok: false, error: e.message, advanced: C.advanced }));
+    if (r.now) S.clockFix = { now: r.now, at: performance.now() };
+    Object.assign(C, { busy: false, advanced: r.advanced, msg: r.ok ? done : 'Échec : ' + r.error + '.' });
+    if (S.view.type === 'tools' && toolSettings().tool === 'honey') renderTools(); // le minuteur suit la nouvelle heure
+  };
+  const adv = h('button', { class: 'ghost', onclick: () => change('clockAdvance', 'Changement de l\'heure…', 'Avancé de 6h10. Relance l\'émulateur.') }, 'Avancer de 6h10');
+  const real = h('button', { class: 'ghost', onclick: () => change('clockRestore', 'Récupération de l\'heure…', 'Heure réelle remise.') }, 'Remettre l\'heure réelle');
+  const box = h('div', { class: 'box hidden' }, h('h4', null, 'Avancer l\'heure du PC (émulateur)'), time, h('div', { class: 'clock-btns' }, adv, real), msg);
+  const sync = () => {
+    box.classList.toggle('hidden', !C.supported);
+    adv.disabled = real.disabled = C.busy;
+    msg.textContent = C.msg || (C.advanced ? 'L\'heure du PC est encore avancée.' : 'Mets le Miel, sauvegarde, avance l\'heure puis relance l\'émulateur. Windows demande une autorisation la première fois, puis plus rien jusqu\'à la fermeture de l\'appli.');
+  };
+  sync();
+  if (!C.busy) window.api.clockStatus().then((s) => { if (!C.busy) { Object.assign(C, s); sync(); } });
+  clearInterval(S.clockTick);
+  S.clockTick = setInterval(() => { if (time.isConnected) time.textContent = show(); else clearInterval(S.clockTick); }, 500);
+  return box;
+}
+
 function renderHoney(content, T) {
   const vSel = h('select', { onchange: (e) => { T.honeyVersion = e.target.value; persist(); renderTools(); } },
     h('option', { value: 'dp', selected: T.honeyVersion === 'dp' }, 'Diamant / Perle'), h('option', { value: 'pt', selected: T.honeyVersion === 'pt' }, 'Platine'));
@@ -1776,10 +1809,10 @@ function renderHoney(content, T) {
     h('table', { class: 't' }, h('tr', null, h('th', null, 'Pokémon'), h('th', null, 'Arbre normal'), h('th', null, 'Arbre à Goinfrex')),
       ...rates.map(([x, a, b]) => h('tr', null, h('td', null, sp(x)), h('td', null, a + ' %'), h('td', null, b + ' %'))))));
   // minuteur : prêt 6 h après le Miel, disparu après 24 h
-  const now = Date.now();
+  const now = pcNow();
   const H = 3600e3;
   const fmt = (ms) => { const m = Math.max(0, Math.round(ms / 60000)); return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`; };
-  const hhmm = (ts) => new Date(ts).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + (new Date(ts).toDateString() !== new Date().toDateString() ? ' (' + new Date(ts).toLocaleDateString('fr-FR', { weekday: 'short' }) + ')' : '');
+  const hhmm = (ts) => new Date(ts).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + (new Date(ts).toDateString() !== new Date(now).toDateString() ? ' (' + new Date(ts).toLocaleDateString('fr-FR', { weekday: 'short' }) + ')' : '');
   const tbl = h('table', { class: 't honey-table' }, h('tr', null, h('th', null, '#'), h('th', null, 'Arbre'), h('th', null, 'Miel'), h('th', null, '')));
   HONEY_TREES.forEach((name, i) => {
     const ts = T.honey[i];
@@ -1792,11 +1825,12 @@ function renderHoney(content, T) {
     }
     tbl.append(h('tr', { class: special.includes(i) ? 'honey-munch' : '' },
       h('td', null, i), h('td', null, name, special.includes(i) ? h('span', { class: 'pill sheet', style: 'margin-left:6px' }, 'Goinfrex possible') : null), h('td', null, st),
-      h('td', null, h('button', { class: 'ghost', onclick: () => { T.honey[i] = Date.now(); persist(); renderTools(); } }, 'Miel mis maintenant'),
+      h('td', null, h('button', { class: 'ghost', onclick: () => { T.honey[i] = pcNow(); persist(); renderTools(); } }, 'Miel mis maintenant'),
         ts ? h('button', { class: 'ghost', style: 'margin-left:4px', onclick: () => { delete T.honey[i]; persist(); renderTools(); } }, '×') : null)));
   });
+  content.append(clockBox());
   content.append(h('div', { class: 'box' }, h('h4', null, 'Minuteur'), h('div', { class: 'muted', style: 'margin-bottom:6px' },
-    'Un Pokémon peut apparaître 6 h réelles après avoir mis le Miel ; après 24 h, le Miel et le Pokémon disparaissent. Changer l\'heure de la console ne change rien.'), tbl));
+    'Un Pokémon peut apparaître 6 h réelles après avoir mis le Miel ; après 24 h, le Miel et le Pokémon disparaissent. Le minuteur suit l\'heure du PC. Sur console, changer l\'heure ne change rien.'), tbl));
   content.append(h('div', { class: 'muted tool-src' }, 'Sources : The Cave of Dragonflies (dragonflycave.com) et Bulbapedia, page « Honey Tree ».'));
   S.honeyTimer = setInterval(() => { if (S.view.type === 'tools' && T.tool === 'honey') { const y = $('content').scrollTop; renderTools(); $('content').scrollTop = y; } }, 60000);
 }

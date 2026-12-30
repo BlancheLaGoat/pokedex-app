@@ -52,7 +52,7 @@ Les sprites sont chargés depuis le dépôt PokeAPI sur GitHub (connexion néces
 
 - **Import d'une sauvegarde de jeu** (bouton en bas à gauche) : coche les Pokémon de l'équipe et des boîtes PC (shiny compris). Gen 1 à 7, Let's Go, Diamant Étincelant / Perle Scintillante. Pour la 3DS, exporter le fichier « main » avec Checkpoint ou JKSM ; pour la Switch, la sauvegarde exportée (JKSV…). La ROM ne sert à rien : il faut le fichier de sauvegarde.
 
-- **Outils** : Équipes et Combat (voir plus haut), arbres à Coup d'Boule d'Or / Argent / Cristal (carte avec les arbres rares selon l'ID dresseur) et arbres à Miel de Diamant / Perle / Platine (arbres à Goinfrex, chances, minuteur).
+- **Outils** : Équipes et Combat (voir plus haut), arbres à Coup d'Boule d'Or / Argent / Cristal (carte avec les arbres rares selon l'ID dresseur) et arbres à Miel de Diamant / Perle / Platine (arbres à Goinfrex, chances, minuteur, et sur émulateur : avancer l'heure du PC de 6h10 puis la remettre).
 
 - **Défi du Prof. Chen** (onglet dans chaque jeu) : les Pokémon à attraper avant chaque badge, d'après les listes de Mewlax (r/ProfessorOak), avec avancement par partie. Import : `tools/import_oak.py`.
 
