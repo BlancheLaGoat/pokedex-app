@@ -1,9 +1,11 @@
 {
-  // Relais de synchronisation du Pokédex (PC <-> téléphone). Déployer : npm run sync:deploy
+  // Appli téléphone (dist-web/) et relais de synchronisation. Déployer les deux : npm run web:deploy
   "name": "pokedex-sync",
   "main": "index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // html_handling none : pas de redirection, sinon le mode hors ligne refuse les pages
+  "assets": { "directory": "../dist-web", "binding": "ASSETS", "html_handling": "none", "run_worker_first": ["/v1/*", "/hb/*"] },
   "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
 }

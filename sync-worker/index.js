@@ -25,6 +25,7 @@ export class Room extends DurableObject {
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname === '/' && (req.method === 'GET' || req.method === 'HEAD')) return env.ASSETS.fetch(new Request(new URL('/index.html', url), req));
 
     // cartes « Headbutt Grid » : le site d'origine n'a pas de https, un navigateur refuserait de les afficher
     const map = /^\/hb\/([A-Za-z0-9_]{1,60}\.png)$/.exec(url.pathname);

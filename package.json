@@ -11,7 +11,7 @@
     "test": "node --test test/",
     "dist": "electron-builder --win nsis",
     "web": "node tools/build_web.js",
-    "sync:deploy": "npx wrangler@4 deploy --config sync-worker/wrangler.jsonc",
+    "web:deploy": "npm run web && npx wrangler@4 deploy --config sync-worker/wrangler.jsonc",
     "data": "python tools/build_data.py ../pokeapi/data/v2/csv ../sprites_tree.txt data"
   },
   "devDependencies": {

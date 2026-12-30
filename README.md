@@ -58,11 +58,11 @@ Les sprites sont chargés depuis le dépôt PokeAPI sur GitHub (connexion néces
 
 ## Téléphone (Android) et synchronisation
 
-La même appli existe en version web installable : https://blanchelagoat.github.io/pokedex-app/ (Chrome > « Ajouter à l'écran d'accueil »). Elle marche hors ligne et se met à jour toute seule. Seul « avancer l'heure du PC » reste réservé au PC.
+La même appli existe en version web installable : https://pokedex-sync.ixaglax.workers.dev/ (Chrome > « Ajouter à l'écran d'accueil »). Elle marche hors ligne et se met à jour toute seule. Seul « avancer l'heure du PC » reste réservé au PC.
 
 - **Lier les appareils** : bouton « Lier PC et téléphone », puis scanner le QR code. Captures, shiny, équipes et minuteurs restent identiques.
-- **Fichiers** : `web/` (partie propre au téléphone), `tools/build_web.js` (construction : `npm run web`), `.github/workflows/web.yml` (publication à chaque envoi sur `main`).
-- **Relais** : `sync-worker/` (Cloudflare Workers, `npm run sync:deploy`). Il ne garde que des données chiffrées ; la clé reste sur les appareils. Son adresse est dans `src/sync-config.js` et dans `src/index.html`.
+- **Fichiers** : `web/` (partie propre au téléphone), `tools/build_web.js` (construction : `npm run web`). **À chaque nouvelle version, lancer `npm run web:deploy`** pour mettre à jour le téléphone. `.github/workflows/web.yml` publie aussi une copie de secours sur GitHub Pages.
+- **Relais** : `sync-worker/` (Cloudflare Workers, déployé avec `npm run web:deploy`). Il ne garde que des données chiffrées ; la clé reste sur les appareils. Son adresse est dans `src/sync-config.js` et dans `src/index.html`.
 
 ## Données
 
