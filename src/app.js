@@ -396,6 +396,8 @@ function renderNav() {
     h('span', { class: 'pct' }, `${got}/${totalGlobal}`)));
   nav.append(h('button', { class: 'nav-item' + (S.view.type === 'tools' ? ' active' : ''), onclick: () => go({ type: 'tools' }) },
     h('span', { class: 'caret' }, '⚒'), h('span', { class: 'lbl' }, 'Outils')));
+  nav.append(h('button', { class: 'nav-item' + (S.view.type === 'hunt' ? ' active' : ''), onclick: () => go({ type: 'hunt' }) },
+    h('span', { class: 'caret' }, '✦'), h('span', { class: 'lbl' }, 'Chasse shiny')));
   let lastGen = 0;
   const openFams = S.save.settings.open || (S.save.settings.open = {});
   for (const fam of S.core.families) {
@@ -434,6 +436,7 @@ function renderNav() {
 // ------------------------------------------------------------------ rendu principal
 function render() {
   if (S.view.type === 'tools') return renderTools();
+  if (S.view.type === 'hunt') return Hunt.render();
   renderHead();
   renderChips();
   renderLegend();

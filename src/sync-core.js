@@ -42,6 +42,16 @@
     return out;
   }
 
+  // chasses shiny : les +1 des deux appareils s'additionnent. Elles sont rangées dans tracking (et pas à part) :
+  // une version de l'appli qui ne les connaît pas les conserve quand même.
+  const HUNTS = 'chasses';
+  function mergeHunt(base, l, r) {
+    const m = merge3(base, l, r);
+    if (!l || !r) return m;
+    const a = l.n || 0, b = r.n || 0;
+    return { ...m, n: base ? Math.max(0, a + b - (base.n || 0)) : Math.max(a, b) };
+  }
+
   const TOOL_KEYS = ['tidGSC', 'tidDP', 'sidDP', 'honey'];
   const isBlankTeam = (t) => t.name === 'Mon équipe' && !(t.mons || []).some(Boolean); // créée d'office par l'appli
 
@@ -60,7 +70,7 @@
     const b = base || { tracking: {}, teams: {}, order: [], tools: {} };
     const out = { tracking: {}, teams: mergeKeys(b.teams, l.teams, r.teams), order: [], tools: mergeKeys(b.tools, l.tools, r.tools) };
     for (const v of new Set([...Object.keys(l.tracking), ...Object.keys(r.tracking)])) {
-      const t = mergeKeys(b.tracking[v] || {}, l.tracking[v] || {}, r.tracking[v] || {}, mergeRec);
+      const t = mergeKeys(b.tracking[v] || {}, l.tracking[v] || {}, r.tracking[v] || {}, v === HUNTS ? mergeHunt : mergeRec);
       if (Object.keys(t).length) out.tracking[v] = t;
     }
     if (l.tools.honey || r.tools.honey) {
