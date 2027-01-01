@@ -8,10 +8,7 @@
     const s = String(txt).replace(/\s/g, '');
     return /^\d+$/.test(s) ? clamp(+s) : null;
   }
-  // empreintes de cris à charger pour une génération : les suivantes ne servent que si un Pokémon manque dans les premières
-  const SETS = { 1: ['rb'], 2: ['oa'], 3: ['rs'], 4: ['dp'], 5: ['dp', 'nb'], 6: ['xy', 'home'], 7: ['xy', 'home'], 8: ['home'], 9: ['home'] };
-  const crySets = (gen) => SETS[gen] || ['home'];
 
-  const HuntCore = { bump, cleanCount, crySets };
+  const HuntCore = { bump, cleanCount };
   if (typeof module !== 'undefined') module.exports = HuntCore; else window.HuntCore = HuntCore;
 })();

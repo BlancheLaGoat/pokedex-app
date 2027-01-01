@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld('api', {
   clockAdvance: () => ipcRenderer.invoke('clock:advance'),
   clockRestore: () => ipcRenderer.invoke('clock:restore'),
   keepAwake: (on) => ipcRenderer.invoke('hunt:awake', on),
+  readRam: (addr, size) => ipcRenderer.invoke('hunt:ram', addr, size),
   appVersion: () => ipcRenderer.invoke('app:version'),
   installUpdate: () => ipcRenderer.invoke('update:install'),
   onUpdate: (cb) => ipcRenderer.on('update:status', (_e, d) => cb(d)),

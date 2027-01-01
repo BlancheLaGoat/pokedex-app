@@ -1,11 +1,12 @@
 // Processus principal Electron : fenêtre, lecture des données, sauvegarde du suivi.
-const { app, BrowserWindow, ipcMain, shell, dialog, session, desktopCapturer } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, dialog } = require('electron');
 // electron-updater est optionnel en développement : si le module manque (npm install pas relancé), l'appli démarre quand même
 let autoUpdater = null;
 try { ({ autoUpdater } = require('electron-updater')); } catch { console.warn('electron-updater absent : lance « npm install » pour activer les mises à jour'); }
 const path = require('path');
 const fs = require('fs');
 const { createClock } = require('./clock');
+const { readRam } = require('./retroarch');
 
 const DATA_DIR = path.join(__dirname, 'data');
 const SAVE_FILE = () => path.join(app.getPath('userData'), 'pokedex-suivi.json');
@@ -145,20 +146,14 @@ ipcMain.handle('gamesave:open', async () => {
   return { name: path.basename(filePaths[0]), data: await fs.promises.readFile(filePaths[0]) };
 });
 
-// Chasse shiny : l'écoute continue quand la fenêtre est derrière l'émulateur
+// Chasse shiny : le suivi continue quand la fenêtre est derrière l'émulateur
 ipcMain.handle('hunt:awake', (e, on) => e.sender.setBackgroundThrottling(!on));
-// « son du PC » demandé par la page : l'image d'écran est obligatoire dans la réponse, la page la coupe aussitôt
-function setupSound() {
-  session.defaultSession.setDisplayMediaRequestHandler((_req, done) => {
-    desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: 0, height: 0 } })
-      .then((s) => done(s[0] ? { video: s[0], audio: 'loopback' } : {}), () => done({}));
-  });
-}
+ipcMain.handle('hunt:ram', (_e, addr, size) => readRam(addr, size));
 
 ipcMain.handle('journal:open', async () => {
   const win = new BrowserWindow({ width: 1100, height: 800, autoHideMenuBar: true, backgroundColor: '#14161c', title: 'Journal des modifications' });
   win.loadFile(path.join(__dirname, 'journal', 'journal.html'));
 });
 
-app.whenReady().then(() => { clock = createClock(path.join(app.getPath('userData'), 'heure-avancee')); setupSound(); createWindow(); setupUpdates(); });
+app.whenReady().then(() => { clock = createClock(path.join(app.getPath('userData'), 'heure-avancee')); createWindow(); setupUpdates(); });
 app.on('window-all-closed', () => app.quit());

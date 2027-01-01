@@ -32,9 +32,3 @@ test('compteur : jamais négatif, saisie nettoyée', () => {
   assert.equal(H.cleanCount('abc'), null);
   assert.equal(H.cleanCount('-5'), null);
 });
-test('cris à utiliser selon le jeu, avec repli si le Pokémon manque', () => {
-  assert.deepEqual(H.crySets(2), ['oa']);
-  assert.deepEqual(H.crySets(4), ['dp']);
-  assert.deepEqual(H.crySets(5), ['dp', 'nb']);
-  assert.ok(H.crySets(9).includes('home'));
-});

@@ -1,26 +1,25 @@
-// Page « Chasse shiny » : compteur de rencontres, et +1 automatique par le son du jeu (PC, micro) ou par la caméra (téléphone).
-// Comptage dans hunt-core.js, reconnaissance dans cry-core.js (son) et eye-core.js (image), utilitaires de app.js (h, img, toast, persist, S…).
+// Page « Chasse shiny » : compteur de rencontres, et +1 automatique sur émulateur (PC, mémoire du jeu) ou par la caméra (téléphone).
+// Comptage dans hunt-core.js, reconnaissance dans ram-core.js (émulateur) et eye-core.js (image), utilitaires de app.js (h, img, toast, persist, S…).
 'use strict';
 
 const Hunt = (() => {
-  const H = window.HuntCore, K = window.CryCore, E = window.EyeCore;
+  const H = window.HuntCore, E = window.EyeCore, R = window.RamCore;
   const mobile = !!window.api.mobile;
-  const SENS = { strict: ['Stricte', 1.1], normal: ['Normale', 1], wide: ['Large', 0.85] };
-  const SOUND_SENS = { strict: 0.88, normal: 0.82, wide: 0.72 }; // pour un son enregistré
-  const EYE_SENS = { strict: 0.92, normal: 0.85, wide: 0.75 }; // pour un écran appris
-  const REC_MAX = 10; // secondes gardées pendant un enregistrement
-  let ear = null; // écoute en cours : { id, stop, note }
+  const SENS = { strict: ['Stricte', 0.92], normal: ['Normale', 0.85], wide: ['Large', 0.75] }; // écran appris par la caméra
+  const CAM_PAUSE = 8; // secondes sans recompter après un écran reconnu
+  let link = null; // suivi de l'émulateur en cours : { id }
   let cam = null; // caméra ouverte : { id, close }
   let last = '';
-  const awake = () => window.api.keepAwake(!!(ear || cam));
+  const awake = () => window.api.keepAwake(!!(link || cam));
 
   const all = () => S.save.tracking.chasses || {};
-  const local = () => S.save.settings.hunt || (S.save.settings.hunt = { cur: null, source: 'pc', sens: 'normal' }); // propre à l'appareil
+  const local = () => S.save.settings.hunt || (S.save.settings.hunt = { cur: null, sens: 'normal' }); // propre à l'appareil
   const list = () => Object.entries(all()).sort((a, b) => (a[1].done || 0) - (b[1].done || 0) || (a[0] < b[0] ? 1 : -1));
   const current = () => { const id = local().cur; return all()[id] ? id : (list()[0] || [null])[0]; };
   const name = (x) => S.core.species[x.sp].fr;
   const shown = () => S.view.type === 'hunt';
   const fmt = (n) => (n || 0).toLocaleString('fr-FR');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   function add(id, d) {
     const x = all()[id];
@@ -30,144 +29,47 @@ const Hunt = (() => {
     for (const e of document.querySelectorAll(`[data-hunt="${id}"]`)) e.textContent = fmt(x.n);
   }
 
-  // ---------------------------------------------------------------- écoute du son
-  async function loadCries(gen) {
-    const set = new Map();
-    for (const key of H.crySets(gen)) {
-      const txt = await window.api.readData('cries/' + key + '.b64');
-      if (!txt) continue;
-      for (const [id, f] of K.unpack(fromB64(txt))) if (!set.has(id)) set.set(id, f);
-    }
-    return set;
-  }
-  async function openSound(source) {
-    if (source === 'mic') return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-    if (source !== 'pc') return navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: source }, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-    const s = await navigator.mediaDevices.getDisplayMedia({ audio: true, video: true }); // main.js donne le son du PC, sans rien demander
-    s.getVideoTracks().forEach((t) => { t.stop(); s.removeTrack(t); });
-    return s;
-  }
-  function note(txt) { last = txt; for (const k of ['hunt-note', 'cam-note']) { const e = $(k); if (e) e.textContent = txt; } }
-
-  // ouvre le son et envoie chaque bloc à onPcm ; rend la fonction qui ferme tout. alive() faux : arrêté pendant le chargement
-  async function capture(source, alive, onPcm, onEnd) {
-    let stream = null, ctx = null;
-    const close = () => { if (stream) stream.getTracks().forEach((t) => t.stop()); if (ctx) ctx.close(); stream = ctx = null; awake(); };
-    try {
-      stream = await openSound(source);
-      if (!stream.getAudioTracks().length) throw new Error('aucun son reçu');
-      if (!alive()) { close(); return close; }
-      ctx = new AudioContext({ sampleRate: K.SR });
-      await ctx.audioWorklet.addModule('hunt-worklet.js');
-      if (!alive()) { close(); return close; }
-      const node = new AudioWorkletNode(ctx, 'ecoute', { numberOfInputs: 1, numberOfOutputs: 0, channelCount: 1, channelCountMode: 'explicit' });
-      let level = 0;
-      node.port.onmessage = (e) => {
-        if (!alive()) return;
-        let top = 0;
-        for (const v of e.data) top = Math.max(top, Math.abs(v));
-        level = Math.max(top, level * 0.7);
-        const bar = $('hunt-level');
-        if (bar) bar.style.width = Math.min(100, Math.round(Math.sqrt(level) * 100)) + '%';
-        onPcm(e.data);
-      };
-      ctx.createMediaStreamSource(stream).connect(node);
-      stream.getAudioTracks()[0].onended = onEnd;
-      window.api.keepAwake(true);
-      return close;
-    } catch (e) { close(); throw e; }
-  }
-  const why = (e) => (e.name === 'NotAllowedError' ? 'accès au son refusé' : e.message);
-  const fromB64 = (t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer;
-
-  async function start(id) {
-    stop();
-    const x = all()[id], mine = { id, stop() {} }, sound = x.mode === 'sound';
-    if (x.mode === 'image') { if (mobile) openCamera(id); return; }
-    if (sound && !x.snd) { recordDialog(id); return; }
-    ear = mine;
-    note('Démarrage…');
+  // ---------------------------------------------------------------- émulateur (PC) : RetroArch donne la mémoire du jeu
+  function note(txt) { if (txt === last) return; last = txt; for (const k of ['hunt-note', 'cam-note']) { const e = $(k); if (e) e.textContent = txt; } }
+  const WHY = {
+    off: 'RetroArch ne répond pas : lance le jeu, et active les commandes réseau (voir plus bas).',
+    none: 'RetroArch répond, mais ne donne pas la mémoire de ce jeu. Change de cœur, par exemple mGBA ou Gambatte.',
+  };
+  async function follow(id) {
+    unfollow();
+    const mine = link = { id };
+    let game = null, watcher = null, seen = 0;
+    note('Je cherche RetroArch…');
+    awake();
     if (shown()) render();
-    try {
-      const set = sound ? K.unpack(fromB64(x.snd)) : await loadCries(S.core.games[x.v].gen);
-      if (x.mode === 'one' && !set.has(x.sp)) throw new Error('le cri de ' + name(x) + ' n\'est pas disponible');
-      const sens = local().sens;
-      const det = K.createDetector({ set, mode: x.mode, target: x.sp, pause: x.pause, threshold: sound ? SOUND_SENS[sens] : SENS[sens][1] });
-      const close = await capture(local().source, () => ear === mine, (pcm) => {
-        for (const r of det.push(pcm)) {
-          if (!all()[id]) return stop();
-          add(id, 1);
-          note((sound ? 'Ton son' : 'Cri entendu : ' + S.core.species[r.id].fr) + ' (' + Math.round(r.like * 100) + ' %) → +1');
-        }
-      }, () => { if (ear === mine) { stop(); note('Le son a été coupé.'); } });
-      if (ear !== mine) return close();
-      mine.stop = close;
-      note('J\'écoute… lance une rencontre.');
-      if (cam) cam.refresh();
-    } catch (e) {
-      if (ear === mine) ear = null;
-      note('Écoute impossible : ' + why(e) + '.');
-    }
-    if (shown()) render();
-  }
-
-  // enregistre un son du jeu, puis laisse choisir le passage à reconnaître
-  function recordDialog(id) {
-    stop();
-    let on = true, close = () => {}, parts = [], size = 0;
-    const box = h('div', null), msg = h('p', { class: 'muted' }, 'Ouverture du son…');
-    const quit = () => { on = false; close(); closeModal(); };
-    const done = h('button', { class: 'primary', disabled: true, onclick: () => { on = false; close(); choose(); } }, 'Je viens de l\'entendre');
-    box.append(h('p', null, 'Lance une rencontre (ou un reset) dans le jeu. Dès que la musique de combat a commencé, clique sur le bouton.'),
-      h('div', { class: 'bar hunt-bar' }, h('span', { id: 'hunt-level' })), msg,
-      h('div', { class: 'modal-actions modal-row' }, h('button', { class: 'ghost', onclick: quit }, 'Annuler'), done));
-    openModal(h('h3', null, 'Enregistrer un son du jeu'), box);
-    const live = () => { if (on && !box.isConnected) { on = false; close(); } return on; }; // fenêtre fermée autrement
-    capture(local().source, live, (pcm) => {
-      parts.push(pcm); size += pcm.length;
-      while (size - parts[0].length >= REC_MAX * K.SR) size -= parts.shift().length;
-      if (size > 3 * K.SR && done.disabled) { done.disabled = false; msg.textContent = 'J\'enregistre : les ' + REC_MAX + ' dernières secondes sont gardées.'; }
-    }, () => { if (on) msg.textContent = 'Le son a été coupé.'; }).then((c) => { close = c; if (!on) c(); }, (e) => { msg.textContent = 'Enregistrement impossible : ' + why(e) + '.'; });
-
-    function choose() {
-      const pcm = new Float32Array(size);
-      let o = 0;
-      for (const p of parts) { pcm.set(p, o); o += p.length; }
-      const total = size / K.SR;
-      let play = null;
-      const hush = () => { if (play) { play.close(); play = null; } };
-      const len = select([[1, '1 s'], [1.5, '1,5 s'], [2, '2 s'], [3, '3 s']], 2, () => place());
-      const from = h('input', { type: 'range', min: 0, step: 0.1, 'aria-label': 'Début du passage', oninput: () => label() });
-      const at = h('span', { class: 'muted' });
-      const label = () => { at.textContent = (+from.value).toFixed(1).replace('.', ',') + ' s'; };
-      const place = () => { from.max = Math.max(0, total - len.value).toFixed(1); from.value = K.suggestStart(pcm, +len.value); label(); };
-      const piece = () => { const a = Math.round(from.value * K.SR); return pcm.slice(a, a + Math.round(len.value * K.SR)); };
-      const listen = () => {
-        hush();
-        const cut = piece(), ctx = play = new AudioContext(), buf = ctx.createBuffer(1, cut.length, K.SR), src = ctx.createBufferSource();
-        buf.copyToChannel(cut, 0); src.buffer = buf; src.connect(ctx.destination); src.onended = () => { if (play === ctx) hush(); }; src.start();
-      };
-      const save = () => {
-        let p;
-        try { p = K.soundprint(piece()); } catch { toast('Ce passage est silencieux, choisis-en un autre'); return; }
-        hush();
-        const x = all()[id];
-        if (x) { x.snd = btoa(String.fromCharCode(...new Uint8Array(K.pack(new Map([[0, p]]))))); x.mode = 'sound'; persist(); }
-        closeModal(); render(); toast('Son enregistré');
-      };
-      box.replaceChildren(h('p', null, 'Écoute le passage proposé. Il doit contenir le début du combat, et rien que tu entendes ailleurs dans le jeu.'),
-        h('div', { class: 'tool-ctrl' }, field('Début', from), at, field('Durée', len), h('button', { onclick: listen }, 'Écouter')),
-        h('div', { class: 'modal-actions modal-row' }, h('button', { class: 'ghost', onclick: () => { hush(); recordDialog(id); } }, 'Recommencer'), h('button', { class: 'primary', onclick: save }, 'Utiliser ce son')));
-      place();
+    while (link === mine) {
+      const x = all()[id];
+      if (!x) { unfollow(); return; }
+      if (!game || performance.now() - seen > 5000) { // le jeu a pu changer
+        const r = await window.api.readRam(R.HEADER.addr, R.HEADER.size);
+        const g = r.bytes ? R.identify(r.bytes) : null;
+        if (link !== mine) return;
+        if (!g) { game = null; note(r.bytes ? 'Ce jeu n\'est pas encore reconnu : il faut Or, Argent ou Cristal en anglais.' : WHY[r.error]); await wait(1000); continue; }
+        if (g !== game) { game = g; watcher = R.createWatcher({ game, mode: x.mode, target: x.sp }); note('Pokémon ' + g.name + ' trouvé, je compte les rencontres.'); }
+        seen = performance.now();
+      }
+      const r = await window.api.readRam(game.addr, game.size);
+      if (link !== mine) return;
+      if (!r.bytes) { game = null; continue; }
+      const hit = watcher.push(r.bytes);
+      if (hit && all()[id]) {
+        add(id, 1);
+        note(S.core.species[hit.id].fr + (hit.shiny ? ' SHINY !' : '') + ' → +1');
+        if (hit.shiny) toast('✨ ' + S.core.species[hit.id].fr + ' shiny !');
+      }
+      await wait(100);
     }
   }
-  function stop() {
-    if (!ear) return;
-    const e = ear;
-    ear = null;
-    e.stop();
+  function unfollow() {
+    if (!link) return;
+    link = null;
     note('');
-    if (cam) cam.refresh();
+    awake();
     if (shown()) render();
   }
 
@@ -175,6 +77,7 @@ const Hunt = (() => {
   async function openCamera(id) {
     if (cam) cam.close();
     const x = all()[id];
+    const HELP = 'Compte à la main, ou place le jeu dans le cadre et apprends un écran : +1 à chaque fois qu\'il revient.';
     let stream = null, timer = 0, eye = null;
     const video = h('video', { autoplay: true, playsinline: true }), guide = h('div', { class: 'cam-guide' }), act = h('div', { class: 'cam-act' });
     video.muted = true;
@@ -192,13 +95,12 @@ const Hunt = (() => {
       g.drawImage(video, (c.left - v.left - ox) / k, (c.top - v.top - oy) / k, c.width / k, c.height / k, 0, 0, E.W, E.H);
       return g.getImageData(0, 0, E.W, E.H).data;
     }
-    const arm = () => { eye = x.mode === 'image' && x.img ? E.createWatcher({ ref: E.fromText(x.img), pause: x.pause, threshold: EYE_SENS[local().sens] }) : null; };
+    const arm = () => { eye = x.img ? E.createWatcher({ ref: E.fromText(x.img), pause: CAM_PAUSE, threshold: (SENS[local().sens] || SENS.normal)[1] }) : null; };
     const mine = {
       id,
       refresh() {
-        const on = !!ear && ear.id === id, image = x.mode === 'image';
-        guide.classList.toggle('hidden', !image);
-        act.replaceChildren(image ? h('button', { onclick: learn }, x.img ? 'Apprendre un autre écran' : 'Apprendre cet écran') : h('button', { onclick: () => (on ? stop() : start(id)) }, on ? 'Arrêter l\'écoute' : 'Écouter le jeu'));
+        act.replaceChildren(...[h('button', { onclick: learn }, x.img ? 'Apprendre un autre écran' : 'Apprendre cet écran'),
+          x.img ? h('button', { onclick: forget }, 'Oublier l\'écran') : null].filter(Boolean));
       },
       close() {
         if (cam !== mine) return;
@@ -218,6 +120,7 @@ const Hunt = (() => {
       persist(); arm(); mine.refresh();
       note('Écran appris : +1 à chaque fois qu\'il reviendra. Ne bouge plus le téléphone.');
     }
+    function forget() { delete x.img; persist(); arm(); mine.refresh(); note(HELP); }
     cam = mine;
     document.body.append(box);
     document.body.classList.add('cam-open'); // bouton Retour : voir web/mobile.js
@@ -227,7 +130,7 @@ const Hunt = (() => {
       video.srcObject = stream;
       document.addEventListener('visibilitychange', back);
       awake(); arm(); mine.refresh();
-      if (x.mode === 'image') note(x.img ? 'Je cherche l\'écran appris…' : 'Place l\'écran du jeu dans le cadre, attends l\'écran voulu, puis appuie sur « Apprendre ».');
+      note(x.img ? 'Je cherche l\'écran appris…' : HELP);
       timer = setInterval(() => {
         if (!all()[id]) return mine.close();
         const px = eye && look();
@@ -264,7 +167,7 @@ const Hunt = (() => {
     const ok = () => {
       if (!mons.value) { toast('Choisis un Pokémon'); return; }
       const id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      (S.save.tracking.chasses || (S.save.tracking.chasses = {}))[id] = { sp: +mons.value, v: +game.value, n: 0, mode: 'any', pause: 8 };
+      (S.save.tracking.chasses || (S.save.tracking.chasses = {}))[id] = { sp: +mons.value, v: +game.value, n: 0, mode: 'any' };
       local().cur = id;
       persist(); closeModal(); render();
     };
@@ -277,7 +180,7 @@ const Hunt = (() => {
   function removeDialog(id) {
     openModal(h('h3', null, 'Supprimer cette chasse ?'), h('p', null, name(all()[id]) + ' : ' + fmt(all()[id].n) + ' rencontres. Le compteur sera perdu, sur tous tes appareils liés.'),
       h('div', { class: 'modal-actions modal-row' }, h('button', { class: 'ghost', onclick: closeModal }, 'Annuler'), h('button', { class: 'primary', onclick: () => {
-        if (ear && ear.id === id) stop();
+        if (link && link.id === id) unfollow();
         if (cam && cam.id === id) cam.close();
         delete all()[id];
         if (!Object.keys(all()).length) delete S.save.tracking.chasses;
@@ -293,33 +196,25 @@ const Hunt = (() => {
   }
   function found(id) {
     const x = all()[id];
-    if (ear && ear.id === id) stop();
+    if (link && link.id === id) unfollow();
     x.done = x.done ? 0 : 1;
     if (x.done) { setRec(x.v, x.sp, { c: 1, s: 1 }); toast('Bravo ! ' + name(x) + ' shiny en ' + fmt(x.n) + ' rencontres'); }
     persist(); renderNav(); render();
   }
 
   function autoBox(id, x) {
-    const on = !!ear && ear.id === id, set = (k, v) => { x[k] = v; persist(); render(); };
-    const first = mobile ? 'mic' : 'pc', image = x.mode === 'image';
-    if (mobile && local().source === 'pc') local().source = first;
-    const src = select([mobile ? ['mic', 'Micro du téléphone'] : ['pc', 'Son du PC (émulateur)']], first, (v) => { local().source = v; persist(); }, on);
-    navigator.mediaDevices.enumerateDevices().then((l) => {
-      l.filter((d) => d.kind === 'audioinput' && d.deviceId && !(mobile && !d.label) && d.deviceId !== 'default' && d.deviceId !== 'communications').forEach((d) => src.append(h('option', { value: d.deviceId, selected: d.deviceId === local().source }, d.label || 'Micro')));
-      if (src.value !== local().source) local().source = src.value; // appareil débranché
-    });
-    return h('div', { class: 'box' }, h('h4', null, 'Comptage automatique'),
-      h('div', { class: 'tool-ctrl' },
-        field('+1 quand', select([['any', 'un Pokémon crie'], ['one', name(x) + ' crie'], ['sound', 'j\'entends mon son enregistré'], ...(mobile || image ? [['image', 'je vois l\'écran appris (caméra)']] : [])], x.mode, (v) => set('mode', v), on)),
-        field('Pause après un +1', select([3, 5, 8, 12, 20].map((s) => [s, s + ' s']), x.pause, (v) => set('pause', +v), on)),
-        field('Sensibilité', select(Object.entries(SENS).map(([k, v]) => [k, v[0]]), local().sens, (v) => { local().sens = v; persist(); }, on)),
-        image ? null : field('Écouter', src)),
-      image && !mobile ? h('p', null, 'Cette chasse se compte avec la caméra du téléphone. Le compteur reste synchronisé ici.') :
-      h('div', { class: 'modal-row' }, h('button', { class: 'primary', onclick: () => (on ? stop() : start(id)) }, image ? 'Ouvrir la caméra' : on ? 'Arrêter l\'écoute' : x.mode === 'sound' && !x.snd ? 'Enregistrer un son' : 'Écouter le jeu'),
-        x.mode === 'sound' && x.snd && !on ? h('button', { class: 'ghost', onclick: () => recordDialog(id) }, 'Changer le son') : null,
-        mobile && !image ? h('button', { onclick: () => openCamera(id) }, 'Afficher la caméra') : null,
-        on ? h('div', { class: 'bar hunt-bar' }, h('span', { id: 'hunt-level' })) : null, h('span', { id: 'hunt-note', class: 'muted' }, last)),
-      h('p', { class: 'muted' }, image ? 'Pose le téléphone face à l\'écran, sans qu\'il bouge. Choisis un écran fixe qui ne passe qu\'une fois par rencontre ou par reset, comme l\'écran titre. Pour des rencontres dans un jeu en 3D, le son est plus sûr.' : x.mode === 'sound' ? 'Enregistre un son qui revient à chaque rencontre, comme le début de la musique de combat : +1 à chaque fois qu\'il est entendu. Pour des resets, choisis un son qui ne passe qu\'une fois par reset. Coupe les autres sons autour.' : 'La pause évite de compter aussi le cri de ton propre Pokémon. Laisse le jeu à vitesse normale et coupe les autres sons. ' + (mobile ? 'Au micro, les cris sont souvent mal reconnus : « mon son enregistré » est plus sûr. ' : '') + 'Si un Pokémon n\'est pas reconnu, passe la sensibilité sur « Large ».'));
+    if (mobile) {
+      return h('div', { class: 'box' }, h('h4', null, 'Comptage avec la caméra'),
+        h('div', { class: 'modal-row' }, h('button', { class: 'primary', onclick: () => openCamera(id) }, 'Ouvrir la caméra'),
+          field('Sensibilité', select(Object.entries(SENS).map(([k, v]) => [k, v[0]]), local().sens, (v) => { local().sens = v; persist(); }))),
+        h('p', { class: 'muted' }, 'Le Pokémon et le compteur s\'affichent par-dessus l\'image. Pour un +1 automatique, pose le téléphone face au jeu sans qu\'il bouge, et apprends-lui un écran fixe qui ne passe qu\'une fois par reset ou par rencontre, comme l\'écran titre.'));
+    }
+    if (S.core.games[x.v].gen !== 2) return h('div', { class: 'box muted' }, 'Le +1 automatique sur émulateur marche pour l\'instant avec Or, Argent et Cristal. Pour ce jeu, compte à la main ou avec la caméra du téléphone.');
+    const on = !!link && link.id === id;
+    return h('div', { class: 'box' }, h('h4', null, 'Comptage automatique avec RetroArch'),
+      h('div', { class: 'tool-ctrl' }, field('+1 quand je rencontre', select([['any', 'n\'importe quel Pokémon'], ['one', name(x) + ' seulement']], x.mode, (v) => { x.mode = v; persist(); }, on))),
+      h('div', { class: 'modal-row' }, h('button', { class: 'primary', onclick: () => (on ? unfollow() : follow(id)) }, on ? 'Arrêter' : 'Suivre le jeu'), h('span', { id: 'hunt-note', class: 'muted' }, last)),
+      h('p', { class: 'muted' }, 'À faire une fois dans RetroArch : Réglages → Réseau → active « Commandes réseau » (port 55355), puis relance le jeu. Seuls les Pokémon sauvages comptent, pas les combats de dresseurs. Jeux reconnus : Or, Argent et Cristal en anglais.'));
   }
 
   function render() {
@@ -333,6 +228,7 @@ const Hunt = (() => {
     const content = $('content'), id = current(), x = all()[id];
     local().cur = id; // la chasse affichée reste la même quand l'ordre de la liste change
     content.innerHTML = '';
+    if (x && x.mode !== 'one') x.mode = 'any'; // anciens modes de comptage
     content.append(h('div', { class: 'hunt-list' }, list().map(([k, y]) => h('button', { class: 'hunt-item' + (k === id ? ' active' : ''), onclick: () => { local().cur = k; persist(); render(); } },
       img(S.defForm[y.sp].spr, true, false, ''), h('span', null, name(y) + (y.done ? ' ✓' : ''), h('small', null, S.core.games[y.v].name)), h('b', { 'data-hunt': k }, fmt(y.n)))),
       h('button', { class: 'hunt-item', onclick: createDialog }, '+ Nouvelle chasse')));
