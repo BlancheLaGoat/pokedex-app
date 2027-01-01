@@ -23,7 +23,6 @@
   // bouton Retour : ferme ce qui est ouvert au lieu de quitter l'appli
   const layers = [
     [() => !$('modal').classList.contains('hidden'), () => closeModal()],
-    [() => body.classList.contains('cam-open'), () => Hunt.closeCamera()],
     [() => body.classList.contains('menu-open'), () => menu(false)],
     [() => !$('drawer').classList.contains('closed'), () => $('drawer-close').click()],
   ];

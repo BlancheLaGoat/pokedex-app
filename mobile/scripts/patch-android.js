@@ -26,10 +26,6 @@ edit(path.join(A, 'src', 'main', 'AndroidManifest.xml'), (x) => (x.includes('dev
     </queries>
 
     <application`)), 'dev.imranr.obtainium');
-// chasse shiny : caméra, demandée seulement quand on s'en sert
-edit(path.join(A, 'src', 'main', 'AndroidManifest.xml'), (x) => (x.includes('permission.CAMERA') ? x : x.replace('</manifest>', `    <uses-permission android:name="android.permission.CAMERA" />
-    <uses-feature android:name="android.hardware.camera" android:required="false" />
-</manifest>`)), 'permission.CAMERA');
 edit(path.join(A, 'build.gradle'), (x) => x.replace(/versionCode \d+/, `versionCode ${maj * 10000 + min * 100 + pat}`).replace(/versionName "[^"]*"/, `versionName "${version}"`), `versionName "${version}"`);
 // fond sombre derrière les barres d'Android et au démarrage
 edit(path.join(A, 'src', 'main', 'res', 'values', 'styles.xml'), (x) => (x.includes('android:windowBackground') ? x : x

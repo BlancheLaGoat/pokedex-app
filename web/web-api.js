@@ -18,17 +18,8 @@
   let waiting = null;
   let notify = () => {};
   let fullWarned = false;
-  // écran allumé pendant une chasse automatique ; Android le relâche quand l'appli passe en arrière-plan, on le redemande au retour
-  let wantAwake = false, lock = null;
-  async function wake() {
-    if (!wantAwake || document.hidden || !navigator.wakeLock || (lock && !lock.released)) return;
-    try { lock = await navigator.wakeLock.request('screen'); if (!wantAwake) lock.release(); } catch { /* économie d'énergie */ }
-  }
-  document.addEventListener('visibilitychange', wake);
 
   window.api = {
-    mobile: true,
-    async keepAwake(on) { wantAwake = on; if (on) await wake(); else if (lock) { lock.release(); lock = null; } },
     async readData(rel) {
       const r = await fetch('data/' + rel);
       if (r.status === 404) return null;
