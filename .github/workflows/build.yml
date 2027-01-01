@@ -70,6 +70,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Pokedex-Setup-${{ steps.ver.outputs.version }}
+          retention-days: 1 # l'installeur reste dans la release ; cette copie compte dans le quota Actions
           path: |
             dist/*.exe
             dist/latest.yml
