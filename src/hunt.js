@@ -4,7 +4,9 @@
 
 const Hunt = (() => {
   const H = window.HuntCore, K = window.CryCore;
-  const SENS = { strict: ['Stricte', 0.7], normal: ['Normale', 0.63], wide: ['Large', 0.55] };
+  const SENS = { strict: ['Stricte', 1.1], normal: ['Normale', 1], wide: ['Large', 0.85] };
+  const SOUND_SENS = { strict: 0.88, normal: 0.82, wide: 0.72 }; // pour un son enregistré
+  const REC_MAX = 10; // secondes gardées pendant un enregistrement
   let ear = null; // écoute en cours : { id, stop, note }
   let last = '';
 
@@ -30,7 +32,7 @@ const Hunt = (() => {
     for (const key of H.crySets(gen)) {
       const txt = await window.api.readData('cries/' + key + '.b64');
       if (!txt) continue;
-      for (const [id, f] of K.unpack(Uint8Array.from(atob(txt.trim()), (c) => c.charCodeAt(0)).buffer)) if (!set.has(id)) set.set(id, f);
+      for (const [id, f] of K.unpack(fromB64(txt))) if (!set.has(id)) set.set(id, f);
     }
     return set;
   }
@@ -42,51 +44,115 @@ const Hunt = (() => {
   }
   function note(txt) { last = txt; const e = $('hunt-note'); if (e) e.textContent = txt; }
 
-  async function start(id) {
-    stop();
-    const x = all()[id], mine = { id, stop() {} };
-    ear = mine;
-    note('Démarrage…');
-    if (shown()) render();
+  // ouvre le son et envoie chaque bloc à onPcm ; rend la fonction qui ferme tout. alive() faux : arrêté pendant le chargement
+  async function capture(source, alive, onPcm, onEnd) {
     let stream = null, ctx = null;
-    const close = () => { if (stream) stream.getTracks().forEach((t) => t.stop()); if (ctx) ctx.close(); window.api.keepAwake(false); };
+    const close = () => { if (stream) stream.getTracks().forEach((t) => t.stop()); if (ctx) ctx.close(); stream = ctx = null; window.api.keepAwake(false); };
     try {
-      const set = await loadCries(S.core.games[x.v].gen);
-      if (x.mode === 'one' && !set.has(x.sp)) throw new Error('le cri de ' + name(x) + ' n\'est pas disponible');
-      stream = await openSound(local().source);
+      stream = await openSound(source);
       if (!stream.getAudioTracks().length) throw new Error('aucun son reçu');
-      if (ear !== mine) return close(); // arrêté pendant le chargement
-      const det = K.createDetector({ set, mode: x.mode, target: x.sp, pause: x.pause, threshold: SENS[local().sens][1] });
+      if (!alive()) { close(); return close; }
       ctx = new AudioContext({ sampleRate: K.SR });
       await ctx.audioWorklet.addModule('hunt-worklet.js');
-      if (ear !== mine) return close();
+      if (!alive()) { close(); return close; }
       const node = new AudioWorkletNode(ctx, 'ecoute', { numberOfInputs: 1, numberOfOutputs: 0, channelCount: 1, channelCountMode: 'explicit' });
       let level = 0;
       node.port.onmessage = (e) => {
-        if (ear !== mine) return;
-        const pcm = e.data;
+        if (!alive()) return;
         let top = 0;
-        for (const s of pcm) top = Math.max(top, Math.abs(s));
+        for (const v of e.data) top = Math.max(top, Math.abs(v));
         level = Math.max(top, level * 0.7);
         const bar = $('hunt-level');
         if (bar) bar.style.width = Math.min(100, Math.round(Math.sqrt(level) * 100)) + '%';
+        onPcm(e.data);
+      };
+      ctx.createMediaStreamSource(stream).connect(node);
+      stream.getAudioTracks()[0].onended = onEnd;
+      window.api.keepAwake(true);
+      return close;
+    } catch (e) { close(); throw e; }
+  }
+  const why = (e) => (e.name === 'NotAllowedError' ? 'accès au son refusé' : e.message);
+  const fromB64 = (t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer;
+
+  async function start(id) {
+    stop();
+    const x = all()[id], mine = { id, stop() {} }, sound = x.mode === 'sound';
+    if (sound && !x.snd) { recordDialog(id); return; }
+    ear = mine;
+    note('Démarrage…');
+    if (shown()) render();
+    try {
+      const set = sound ? K.unpack(fromB64(x.snd)) : await loadCries(S.core.games[x.v].gen);
+      if (x.mode === 'one' && !set.has(x.sp)) throw new Error('le cri de ' + name(x) + ' n\'est pas disponible');
+      const sens = local().sens;
+      const det = K.createDetector({ set, mode: x.mode, target: x.sp, pause: x.pause, threshold: sound ? SOUND_SENS[sens] : SENS[sens][1] });
+      const close = await capture(local().source, () => ear === mine, (pcm) => {
         for (const r of det.push(pcm)) {
           if (!all()[id]) return stop();
           add(id, 1);
-          note('Cri entendu : ' + S.core.species[r.id].fr + ' (' + Math.round(r.score * 100) + ' %) → +1');
+          note((sound ? 'Ton son' : 'Cri entendu : ' + S.core.species[r.id].fr) + ' (' + Math.round(r.like * 100) + ' %) → +1');
         }
-      };
-      ctx.createMediaStreamSource(stream).connect(node);
+      }, () => { if (ear === mine) { stop(); note('Le son a été coupé.'); } });
+      if (ear !== mine) return close();
       mine.stop = close;
-      stream.getAudioTracks()[0].onended = () => { if (ear === mine) { stop(); note('Le son a été coupé.'); } };
-      window.api.keepAwake(true);
       note('J\'écoute… lance une rencontre.');
     } catch (e) {
-      close();
       if (ear === mine) ear = null;
-      note('Écoute impossible : ' + (e.name === 'NotAllowedError' ? 'accès au son refusé' : e.message) + '.');
+      note('Écoute impossible : ' + why(e) + '.');
     }
     if (shown()) render();
+  }
+
+  // enregistre un son du jeu, puis laisse choisir le passage à reconnaître
+  function recordDialog(id) {
+    stop();
+    let on = true, close = () => {}, parts = [], size = 0;
+    const box = h('div', null), msg = h('p', { class: 'muted' }, 'Ouverture du son…');
+    const quit = () => { on = false; close(); closeModal(); };
+    const done = h('button', { class: 'primary', disabled: true, onclick: () => { on = false; close(); choose(); } }, 'Je viens de l\'entendre');
+    box.append(h('p', null, 'Lance une rencontre (ou un reset) dans le jeu. Dès que la musique de combat a commencé, clique sur le bouton.'),
+      h('div', { class: 'bar hunt-bar' }, h('span', { id: 'hunt-level' })), msg,
+      h('div', { class: 'modal-actions modal-row' }, h('button', { class: 'ghost', onclick: quit }, 'Annuler'), done));
+    openModal(h('h3', null, 'Enregistrer un son du jeu'), box);
+    const live = () => { if (on && !box.isConnected) { on = false; close(); } return on; }; // fenêtre fermée autrement
+    capture(local().source, live, (pcm) => {
+      parts.push(pcm); size += pcm.length;
+      while (size - parts[0].length >= REC_MAX * K.SR) size -= parts.shift().length;
+      if (size > 3 * K.SR && done.disabled) { done.disabled = false; msg.textContent = 'J\'enregistre : les ' + REC_MAX + ' dernières secondes sont gardées.'; }
+    }, () => { if (on) msg.textContent = 'Le son a été coupé.'; }).then((c) => { close = c; if (!on) c(); }, (e) => { msg.textContent = 'Enregistrement impossible : ' + why(e) + '.'; });
+
+    function choose() {
+      const pcm = new Float32Array(size);
+      let o = 0;
+      for (const p of parts) { pcm.set(p, o); o += p.length; }
+      const total = size / K.SR;
+      let play = null;
+      const hush = () => { if (play) { play.close(); play = null; } };
+      const len = select([[1, '1 s'], [1.5, '1,5 s'], [2, '2 s'], [3, '3 s']], 2, () => place());
+      const from = h('input', { type: 'range', min: 0, step: 0.1, 'aria-label': 'Début du passage', oninput: () => label() });
+      const at = h('span', { class: 'muted' });
+      const label = () => { at.textContent = (+from.value).toFixed(1).replace('.', ',') + ' s'; };
+      const place = () => { from.max = Math.max(0, total - len.value).toFixed(1); from.value = K.suggestStart(pcm, +len.value); label(); };
+      const piece = () => { const a = Math.round(from.value * K.SR); return pcm.slice(a, a + Math.round(len.value * K.SR)); };
+      const listen = () => {
+        hush();
+        const cut = piece(), ctx = play = new AudioContext(), buf = ctx.createBuffer(1, cut.length, K.SR), src = ctx.createBufferSource();
+        buf.copyToChannel(cut, 0); src.buffer = buf; src.connect(ctx.destination); src.onended = () => { if (play === ctx) hush(); }; src.start();
+      };
+      const save = () => {
+        let p;
+        try { p = K.soundprint(piece()); } catch { toast('Ce passage est silencieux, choisis-en un autre'); return; }
+        hush();
+        const x = all()[id];
+        if (x) { x.snd = btoa(String.fromCharCode(...new Uint8Array(K.pack(new Map([[0, p]]))))); x.mode = 'sound'; persist(); }
+        closeModal(); render(); toast('Son enregistré');
+      };
+      box.replaceChildren(h('p', null, 'Écoute le passage proposé. Il doit contenir le début du combat, et rien que tu entendes ailleurs dans le jeu.'),
+        h('div', { class: 'tool-ctrl' }, field('Début', from), at, field('Durée', len), h('button', { onclick: listen }, 'Écouter')),
+        h('div', { class: 'modal-actions modal-row' }, h('button', { class: 'ghost', onclick: () => { hush(); recordDialog(id); } }, 'Recommencer'), h('button', { class: 'primary', onclick: save }, 'Utiliser ce son')));
+      place();
+    }
   }
   function stop() {
     if (!ear) return;
@@ -164,13 +230,14 @@ const Hunt = (() => {
     });
     return h('div', { class: 'box' }, h('h4', null, 'Comptage automatique par le son'),
       h('div', { class: 'tool-ctrl' },
-        field('+1 quand', select([['any', 'un Pokémon crie'], ['one', name(x) + ' crie']], x.mode, (v) => set('mode', v), on)),
+        field('+1 quand', select([['any', 'un Pokémon crie'], ['one', name(x) + ' crie'], ['sound', 'j\'entends mon son enregistré']], x.mode, (v) => set('mode', v), on)),
         field('Pause après un +1', select([3, 5, 8, 12, 20].map((s) => [s, s + ' s']), x.pause, (v) => set('pause', +v), on)),
         field('Sensibilité', select(Object.entries(SENS).map(([k, v]) => [k, v[0]]), local().sens, (v) => { local().sens = v; persist(); }, on)),
         field('Écouter', src)),
-      h('div', { class: 'modal-row' }, h('button', { class: 'primary', onclick: () => (on ? stop() : start(id)) }, on ? 'Arrêter l\'écoute' : 'Écouter le jeu'),
+      h('div', { class: 'modal-row' }, h('button', { class: 'primary', onclick: () => (on ? stop() : start(id)) }, on ? 'Arrêter l\'écoute' : x.mode === 'sound' && !x.snd ? 'Enregistrer un son' : 'Écouter le jeu'),
+        x.mode === 'sound' && x.snd && !on ? h('button', { class: 'ghost', onclick: () => recordDialog(id) }, 'Changer le son') : null,
         on ? h('div', { class: 'bar hunt-bar' }, h('span', { id: 'hunt-level' })) : null, h('span', { id: 'hunt-note', class: 'muted' }, last)),
-      h('p', { class: 'muted' }, 'La pause évite de compter aussi le cri de ton propre Pokémon. Laisse le jeu à vitesse normale et coupe les autres sons du PC. Si un Pokémon n\'est pas reconnu, passe la sensibilité sur « Large ».'));
+      h('p', { class: 'muted' }, x.mode === 'sound' ? 'Enregistre un son qui revient à chaque rencontre, comme le début de la musique de combat : +1 à chaque fois qu\'il est entendu. Pour des resets, choisis un son qui ne passe qu\'une fois par reset. Coupe les autres sons du PC.' : 'La pause évite de compter aussi le cri de ton propre Pokémon. Laisse le jeu à vitesse normale et coupe les autres sons du PC. Si un Pokémon n\'est pas reconnu, passe la sensibilité sur « Large ».'));
   }
 
   function render() {

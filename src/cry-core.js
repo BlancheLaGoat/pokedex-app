@@ -4,9 +4,15 @@
 (function () {
   const SR = 16000, N = 1024, HOP = 256, BANDS = 40;
   const LENS = [12, 18, 24, 32]; // durées comparées, en pas de 16 ms ; un cri long est reconnu sur son début
+  const MAX_LEN = 250; // 4 s, pour un son enregistré par le joueur
   const EPS = 0.1; // part de l'énergie moyenne en dessous de laquelle une bande compte comme vide : la musique remplit les silences du cri
   const SETTLE = 24; // pas attendus après le premier dépassement (0,4 s) : le début d'un cri ressemble souvent à un autre Pokémon
-  const THRESHOLD = 0.63; // réglé sur une heure de son de Pokémon Cristal
+  // Note d'un cri = ressemblance + avance sur le 6e Pokémon le plus ressemblant : une musique ressemble un peu à tout le monde,
+  // un cri à un seul Pokémon (et sa famille). Réglé sur une heure de Pokémon Cristal et des extraits de chaque génération.
+  const THRESHOLD = 1;
+  const RANK = 6;
+  const SOUND_THRESHOLD = 0.82; // son enregistré : sur Cristal, les rencontres font au moins 0,84 (micro simulé) et le reste au plus 0,80
+  const BEEPS = { 270: 0.3 }; // Nénupiot : son cri ressemble aux bips des menus, il lui faut une meilleure note
   const DEAF = 0.8; // secondes ignorées après le cri d'un autre Pokémon : sa fin peut ressembler à la cible
   const MAGIC = 0x31595243; // « CRY1 »
 
@@ -60,14 +66,38 @@
     if (b - a < HOP) throw new Error('cri vide');
     const frames = Math.round((b - a) / HOP);
     const len = LENS.filter((l) => l <= frames).pop() || LENS[0];
+    return print(pcm, a, len);
+  }
+  // empreinte de len pas à partir de l'échantillon a
+  function print(pcm, a, len) {
     const x = new Float32Array(N + len * HOP);
-    x.set(pcm.subarray(a, Math.min(b, a + len * HOP + N / 2)), N / 2);
+    x.set(pcm.subarray(a, Math.min(pcm.length, a + len * HOP + N / 2)), N / 2);
     const E = new Float64Array(len * BANDS), v = new Float64Array(len * BANDS);
     for (let f = 0; f < len; f++) bands(x, f * HOP, E, f * BANDS);
-    normalise(E, 0, E.length, v);
+    if (!normalise(E, 0, E.length, v)) throw new Error('silence');
     let m = 0;
     for (const s of v) m = Math.max(m, Math.abs(s));
     return { len, data: Int8Array.from(v, (s) => Math.round(s / m * 127)) };
+  }
+  // son enregistré par le joueur : on garde tout le passage (0,5 à 4 s)
+  function soundprint(pcm) {
+    const len = Math.min(MAX_LEN, Math.floor(pcm.length / HOP));
+    if (len < 31) throw new Error('son trop court');
+    return print(pcm, 0, len);
+  }
+  // où commence le son intéressant ? Là où le son change le plus entre la seconde d'avant et celle d'après. sec : durée à garder
+  function suggestStart(pcm, sec) {
+    const n = Math.floor((pcm.length - N) / HOP), W = Math.round(SR / HOP);
+    if (n < 2 * W) return 0;
+    const E = new Float64Array(n * BANDS);
+    for (let f = 0; f < n; f++) { bands(pcm, f * HOP, E, f * BANDS); for (let b = 0; b < BANDS; b++) E[f * BANDS + b] = Math.log(E[f * BANDS + b] + 1e-3); }
+    let at = 0, max = -1;
+    for (let f = W; f + W <= n && (f * HOP) / SR + sec <= pcm.length / SR + 0.01; f++) {
+      let d = 0;
+      for (let b = 0; b < BANDS; b++) { let u = 0, v = 0; for (let k = 0; k < W; k++) { u += E[(f - 1 - k) * BANDS + b]; v += E[(f + k) * BANDS + b]; } d += Math.abs(u - v); }
+      if (d > max) { max = d; at = f; }
+    }
+    return at * HOP / SR;
   }
 
   function pack(set) {
@@ -87,7 +117,7 @@
     for (let i = d.getUint16(4, true); i > 0; i--) {
       if (o + 3 > buf.byteLength) bad();
       const id = d.getUint16(o, true), len = d.getUint8(o + 2), n = len * BANDS;
-      if (!LENS.includes(len) || o + 3 + n > buf.byteLength) bad();
+      if (!len || len > MAX_LEN || o + 3 + n > buf.byteLength) bad();
       out.set(id, { len, data: new Int8Array(buf.slice(o + 3, o + 3 + n)) });
       o += 3 + n;
     }
@@ -95,17 +125,19 @@
     return out;
   }
 
-  // mode 'any' : n'importe quel cri ; 'one' : seulement celui de target. pause : secondes sans nouveau +1 après un +1.
-  // push(son) renvoie les cris reconnus : [{ id, score, t }], t en secondes depuis le début.
-  function createDetector({ set, mode = 'any', target = null, pause = 8, threshold = THRESHOLD, onScore = null }) {
-    const groups = LENS.map((len) => {
+  // mode 'any' : n'importe quel cri ; 'one' : seulement celui de target ;
+  // 'sound' : le son enregistré par le joueur (set ne contient que lui). pause : secondes sans nouveau +1 après un +1.
+  // push(son) renvoie les cris reconnus : [{ id, score, like, t }] : note, ressemblance (0 à 1), secondes depuis le début.
+  function createDetector({ set, mode = 'any', target = null, pause = 8, threshold = mode === 'sound' ? SOUND_THRESHOLD : THRESHOLD, onScore = null }) {
+    const lens = [...new Set([...set.values()].map((f) => f.len))];
+    const groups = lens.map((len) => {
       const list = [...set].filter(([, f]) => f.len === len), n = len * BANDS;
       const T = new Float32Array(list.length * n);
       list.forEach(([, f], i) => { let sq = 0; for (const s of f.data) sq += s * s; const k = 1 / Math.sqrt(sq); for (let j = 0; j < n; j++) T[i * n + j] = f.data[j] * k; });
       return { len, n, ids: list.map(([id]) => id), T, w: new Float64Array(n) };
-    }).filter((g) => g.ids.length);
+    });
     const one = mode === 'one';
-    const KEEP = LENS.at(-1), CAP = KEEP * 8;
+    const KEEP = Math.max(...lens), CAP = KEEP * 8;
     const E = new Float64Array(CAP * BANDS); // dernières bandes calculées, recopiées au début quand c'est plein
     const inp = new Float32Array(N);
     let fill = 0, rows = 0, hop = 0, best = null, bestHop = 0, wait = 0, until = -1;
@@ -114,17 +146,20 @@
       if (rows === CAP) { E.copyWithin(0, (CAP - KEEP) * BANDS); rows = KEEP; }
       bands(inp, 0, E, rows * BANDS);
       rows++; hop++;
-      let id = null, score = -1;
+      let id = null, like = -1;
+      const top = new Array(RANK).fill(0);
       for (const g of groups) {
         if (rows < g.len || !normalise(E, (rows - g.len) * BANDS, g.n, g.w)) continue;
         for (let i = 0, p = 0; i < g.ids.length; i++) {
           let s = 0;
           for (let j = 0; j < g.n; j++) s += g.T[p++] * g.w[j];
-          if (s > score) { score = s; id = g.ids[i]; }
+          if (s > like) { like = s; id = g.ids[i]; }
+          if (s > top[RANK - 1]) { let k = RANK - 1; for (; k > 0 && top[k - 1] < s; k--) top[k] = top[k - 1]; top[k] = s; }
         }
       }
+      const score = mode === 'sound' ? like : 2 * like - top[RANK - 1] - (BEEPS[id] || 0);
       if (onScore) onScore(hop * HOP / SR, id, score);
-      return score >= threshold ? { id, score } : null;
+      return score >= threshold ? { id, score, like } : null;
     }
     function step() {
       const r = frame();
@@ -151,6 +186,6 @@
     };
   }
 
-  const CryCore = { SR, fingerprint, pack, unpack, createDetector };
+  const CryCore = { SR, fingerprint, soundprint, suggestStart, pack, unpack, createDetector };
   if (typeof module !== 'undefined') module.exports = CryCore; else window.CryCore = CryCore;
 })();

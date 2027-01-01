@@ -54,7 +54,7 @@ Les sprites sont chargés depuis le dépôt PokeAPI sur GitHub (connexion néces
 
 - **Outils** : Équipes et Combat (voir plus haut), arbres à Coup d'Boule d'Or / Argent / Cristal (carte avec les arbres rares selon l'ID dresseur) et arbres à Miel de Diamant / Perle / Platine (arbres à Goinfrex, chances, minuteur, et sur émulateur : avancer l'heure du PC de 6h10 puis la remettre).
 
-- **Chasse shiny** : un compteur de rencontres par chasse, synchronisé entre PC et téléphone (les +1 des deux appareils s'additionnent). Sur PC, +1 automatique quand un cri est reconnu dans le son du jeu : émulateur (son du PC), ou console par une entrée audio. Au choix : tous les cris, ou un Pokémon précis. Reconnaissance dans `src/cry-core.js`, réglée sur une heure de son de Pokémon Cristal ; empreintes dans `data/cries/`, calculées depuis les cris de Poképédia (`tools/build_cries.js`).
+- **Chasse shiny** : un compteur de rencontres par chasse, synchronisé entre PC et téléphone (les +1 des deux appareils s'additionnent). Sur PC, +1 automatique quand un cri est reconnu dans le son du jeu : émulateur (son du PC), ou console par une entrée audio. Au choix : tous les cris, un Pokémon précis, ou un son enregistré par le joueur (ex. le début de la musique de combat), reconnu à chaque fois qu'il revient. Reconnaissance dans `src/cry-core.js`, réglée sur une heure de son de Pokémon Cristal ; empreintes dans `data/cries/`, calculées depuis les cris de Poképédia (`tools/build_cries.js`).
 
 - **Défi du Prof. Chen** (onglet dans chaque jeu) : les Pokémon à attraper avant chaque badge, d'après les listes de Mewlax (r/ProfessorOak), avec avancement par partie. Import : `tools/import_oak.py`.
 
