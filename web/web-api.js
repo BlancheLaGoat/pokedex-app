@@ -69,11 +69,16 @@
     async installUpdate() { if (native) await openUpdate(); else if (waiting) waiting.postMessage('activer'); },
   };
 
-  // APK : une nouvelle version est-elle en ligne ?
+  // APK : une nouvelle version est-elle publiée sur GitHub ?
+  const REPO = 'BlancheLaGoat/pokedex-app', APK = 'Pokedex-Android.apk';
   const newer = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
   async function checkApk() {
     try {
-      const { version } = await (await fetch(window.SYNC_URL + '/android/version.json', { cache: 'no-store' })).json();
+      const r = await fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { cache: 'no-store' });
+      if (!r.ok) return;
+      const { tag_name, assets } = await r.json();
+      const version = tag_name.replace(/^v/, '');
+      if (!assets.some((a) => a.name === APK)) return;
       if (newer(version, window.WEB_VERSION)) notify({ state: 'ready', version, label: 'Mettre à jour' });
     } catch { /* hors connexion : on réessaiera au prochain lancement */ }
   }
@@ -82,7 +87,7 @@
     for (const url of ['dev.imranr.obtainium', 'dev.imranr.obtainium.fdroid']) {
       try { if ((await P.AppLauncher.canOpenUrl({ url })).value && (await P.AppLauncher.openUrl({ url })).completed) return; } catch { /* pas installé */ }
     }
-    location.href = window.SYNC_URL + '/android/Pokedex.apk';
+    location.href = `https://github.com/${REPO}/releases/latest/download/${APK}`;
   }
   async function ready() {
     let version = '';

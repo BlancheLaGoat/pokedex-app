@@ -26,6 +26,7 @@ new Function('window', fs.readFileSync(at('sync-config.js'), 'utf8'))(cfg);
 patch('index.html', [
   ['</head>', `  ${VIEWPORT}\n  <meta name="theme-color" content="#14161c">\n${android ? '' : '  <link rel="manifest" href="manifest.webmanifest">\n'}  <link rel="stylesheet" href="mobile.css">\n</head>`],
   [' http://tshadowknight.com', cfg.SYNC_URL ? ' ' + cfg.SYNC_URL : ''],
+  ...(android ? [["connect-src 'self'", "connect-src 'self' https://api.github.com"]] : []), // recherche de mise à jour de l'APK
   ['  <script src="sync-core.js"></script>', '  <script src="version.js"></script>\n  <script src="web-api.js"></script>\n  <script src="sync-core.js"></script>'],
   ['  <script src="app.js"></script>', '  <script src="app.js"></script>\n  <script src="mobile.js"></script>'],
 ]);

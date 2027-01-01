@@ -61,8 +61,8 @@ Les sprites sont chargés depuis le dépôt PokeAPI sur GitHub (connexion néces
 La même appli existe en APK pour Android (Capacitor, dossier `mobile/`). Pour l'installer : « Lier PC et téléphone » sur le PC, scanner le QR code, toucher « Ajouter à Obtainium » (ou télécharger l'APK), puis « Ouvrir l'appli et lier ». Seul « avancer l'heure du PC » reste réservé au PC.
 
 - **Synchronisation** : captures, shiny, équipes et minuteurs passent d'un appareil à l'autre immédiatement (connexion permanente au relais). Hors connexion, tout est fusionné au retour d'Internet.
-- **Nouvelle version Android** : `npm run web:deploy` construit l'APK et met tout en ligne sur Cloudflare ; l'appli propose alors la mise à jour. Pour Obtainium (lien `https://github.com/BlancheLaGoat/pokedex-app`), joindre aussi l'APK à la release GitHub sous le nom `Pokedex-Android.apk`. Penser à augmenter `version` dans `package.json`. `npm run apk` construit seulement l'APK.
-- **Clé de signature** : `.cles-android/pokedex.jks` et `pokedex.txt` (mot de passe), à côté du dossier du projet ou dans le dossier personnel, jamais dans le dépôt. **À sauvegarder** : sans elle, Android refuse les mises à jour.
+- **Nouvelle version Android** : augmenter `version` dans `package.json` et pousser sur `main`. GitHub construit l'APK et le publie avec l'installeur Windows ; Obtainium (lien `https://github.com/BlancheLaGoat/pokedex-app`) et l'appli voient la nouvelle version. `npm run apk` construit l'APK sur le PC ; `npm run web:deploy` met à jour la version web et le relais sur Cloudflare.
+- **Clé de signature** : `.cles-android/pokedex.jks` et `pokedex.txt` (mot de passe), à côté du dossier du projet ou dans le dossier personnel, jamais dans le dépôt (GitHub en a une copie chiffrée dans les secrets Actions). **À sauvegarder** : sans elle, Android refuse les mises à jour.
 - **Relais** : `sync-worker/` (Cloudflare Workers). Il ne garde que des données chiffrées ; la clé de lecture reste sur les appareils. Son adresse est dans `src/sync-config.js` et `src/index.html`.
 
 ## Données

@@ -1,8 +1,9 @@
 # Publication automatique.
 # À chaque envoi sur la branche main (Push origin dans GitHub Desktop) :
-#  - si le numéro de "version" de package.json n'a pas encore de release, l'installeur est construit
-#    et publié comme nouvelle release GitHub (vX.Y.Z) -> les applis installées se mettent à jour toutes seules ;
-#  - sinon, l'installeur est seulement construit et disponible dans l'onglet Actions (test).
+#  - si le numéro de "version" de package.json n'a pas encore de release, l'installeur Windows et l'APK Android sont
+#    construits et publiés ensemble (vX.Y.Z) -> le PC se met à jour tout seul, Obtainium et l'appli Android voient la version ;
+#  - sinon, ils sont seulement construits et disponibles dans l'onglet Actions (test).
+# Secrets du dépôt : ANDROID_KEYSTORE_BASE64 (pokedex.jks en base64) et ANDROID_KEYSTORE_PASSWORD.
 name: Build et publication
 
 on:
@@ -35,6 +36,7 @@ jobs:
           if ! gh release view "v$V" > /dev/null 2>&1; then
             echo "mode=create" >> "$GITHUB_OUTPUT"; echo "Nouvelle version v$V : publication."
           elif gh release view "v$V" --json assets -q '.assets[].name' | grep -qx "latest.yml" \
+            && gh release view "v$V" --json assets -q '.assets[].name' | grep -qx "Pokedex-Android.apk" \
             && gh release view "v$V" --json assets -q '.assets[].name' | grep -qx "Pokedex-Setup-$V.exe"; then
             echo "mode=none" >> "$GITHUB_OUTPUT"; echo "La release v$V est complète : simple build."
           else
@@ -44,6 +46,24 @@ jobs:
       # Construit l'installeur + latest.yml (fichier lu par la mise à jour automatique), sans rien publier
       - name: Construire l'installeur
         run: npx electron-builder --win nsis --publish never
+
+      - name: Préparer l'appli Android
+        run: npm ci --prefix mobile
+
+      # Même clé à chaque version, sinon Android refuse la mise à jour. Elle n'existe que pendant cette étape.
+      - name: Construire l'APK
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          POKEDEX_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          export JAVA_21="$JAVA_HOME_21_X64"
+          export POKEDEX_KEYSTORE="$RUNNER_TEMP/pokedex.jks"
+          trap 'rm -f "$POKEDEX_KEYSTORE"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$POKEDEX_KEYSTORE"
+          unset KEYSTORE_BASE64
+          npm run apk
+          cp dist-web/android/Pokedex.apk dist/Pokedex-Android.apk
 
       # Crée le tag vX.Y.Z sur ce commit et la release, avec l'installeur, sa blockmap et latest.yml
       - name: Publier la release
@@ -55,8 +75,8 @@ jobs:
           gh release create "v$V" \
             --target "$GITHUB_SHA" \
             --title "Pokédex v$V" \
-            --notes "Mise à jour automatique : l'appli installée la téléchargera toute seule. Première installation : lancer Pokedex-Setup-$V.exe." \
-            dist/Pokedex-Setup-$V.exe dist/Pokedex-Setup-$V.exe.blockmap dist/latest.yml
+            --notes "Mise à jour automatique : l'appli installée la téléchargera toute seule. Première installation : lancer Pokedex-Setup-$V.exe sur PC, ou ouvrir Pokedex-Android.apk sur Android." \
+            dist/Pokedex-Setup-$V.exe dist/Pokedex-Setup-$V.exe.blockmap dist/latest.yml dist/Pokedex-Android.apk
 
       # Release déjà créée mais incomplète (ex. build interrompu) : on (re)dépose les fichiers
       - name: Compléter la release
@@ -64,7 +84,7 @@ jobs:
         shell: bash
         run: |
           V=${{ steps.ver.outputs.version }}
-          gh release upload "v$V" --clobber dist/Pokedex-Setup-$V.exe dist/Pokedex-Setup-$V.exe.blockmap dist/latest.yml
+          gh release upload "v$V" --clobber dist/Pokedex-Setup-$V.exe dist/Pokedex-Setup-$V.exe.blockmap dist/latest.yml dist/Pokedex-Android.apk
           gh release edit "v$V" --draft=false --latest
 
       - uses: actions/upload-artifact@v4
@@ -73,4 +93,5 @@ jobs:
           retention-days: 1 # l'installeur reste dans la release ; cette copie compte dans le quota Actions
           path: |
             dist/*.exe
+            dist/*.apk
             dist/latest.yml
