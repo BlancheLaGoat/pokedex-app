@@ -21,6 +21,13 @@
   const same = (s) => s.replace(/r/g, 'a').replace(/[i1]/g, 'l').replace(/0/g, 'o').replace(/5/g, 's').replace(/8/g, 'b');
   const allowed = (n) => (n >= 7 ? 2 : n >= 5 ? 1 : 0); // lettres mal lues acceptées selon la longueur du nom
 
+  // « appeared » ou « apparaît » avec une ou deux lettres mal lues (« apreared »)
+  const near = (x, w, max) => Math.abs(x.length - w.length) <= max && distance(same(x), same(w)) <= max;
+  const THE_WILD = /\bthe w[il1|!]{1,2}d\b/; // « The wild X used… » : suite du combat, jamais une rencontre
+  const isMeeting = (t) => !THE_WILD.test(t) && (MEET.test(t) || t.split(/[ |!]+/).some((x) => near(x, 'appeared', 2) || near(x, 'apparait', 2)));
+
+  const isWild = (t) => WILD.test(t) || t.split(/[ |!]+/).some((x) => near(x, 'wild', 1) || near(x, 'sauvage', 1)); // « Mild »
+
   // names : id → noms (français, anglais…)
   function createReader({ names, mode, target }) {
     const list = [...names].flatMap(([id, l]) => [...new Set(l.map((n) => clean(n).replace(/[^a-z0-9]/g, '')))].filter(Boolean).map((n) => [id, n]));
@@ -43,14 +50,14 @@
       // puis { id, more: true } si le nom est lu ensuite (ne pas recompter)
       push(text, t) {
         const s = clean(text);
-        if (!MEET.test(s)) return null;
+        if (!isMeeting(s)) return null;
         let id = find(s);
         // un légendaire peut être annoncé sans « sauvage » : accepté seulement si c'est la cible
-        if (!WILD.test(s) && !(mode === 'one' && id === target)) return null;
+        if (!isWild(s) && !(mode === 'one' && id === target)) return null;
         if (t - seen > GAP) { counted = named = false; before = ''; }
         seen = t;
         // « You encountered a wild Star… » s'écrit lettre par lettre : nom sûr s'il est suivi de « ! » ou lu deux fois de suite
-        const sure = !/encounter/.test(s) || /\bw\S{1,2}d\b.*!/.test(s) || s === before;
+        const sure = !/encounter/.test(s) || /!\W*$/.test(s) || s === before;
         before = s;
         if (!sure) id = null;
         if (counted) { if (named || id == null) return null; named = true; return { id, more: true }; }
@@ -75,47 +82,52 @@
     return b && top < b.y0 ? { ...b, y0: top } : b;
   }
 
-  // seuil qui sépare le mieux les pixels clairs des sombres (méthode d'Otsu)
-  function threshold(gray) {
-    const n = new Array(256).fill(0);
-    let sum = 0, best = -1, at = 127, count = 0, low = 0;
-    for (const v of gray) { n[v]++; sum += v; }
-    for (let t = 0; t < 255; t++) {
-      count += n[t]; low += t * n[t];
-      if (!count || count === gray.length) continue;
-      const gap = low / count - (sum - low) / (gray.length - count), score = count * (gray.length - count) * gap * gap;
-      if (score > best) { best = score; at = t; }
-    }
-    return at;
-  }
-  const MAX_SHAPES = 200; // une boîte de texte en a moins de 150 ; au-delà c'est du décor, long à lire pour rien
   // Ne garde que les lettres, en noir (0) sur blanc (255) : les grandes formes (cadre de la boîte, décor) empêchent de lire le texte.
   // null si l'image est un décor chargé, sans texte à lire.
-  function ink(gray, w, h) {
-    const t = threshold(gray);
-    let dark = 0;
-    for (const v of gray) if (v <= t) dark++;
-    const flip = dark > gray.length / 2; // fond sombre, texte clair
-    const out = new Uint8ClampedArray(w * h).fill(255), todo = new Uint8Array(w * h), stack = new Int32Array(w * h);
-    for (let i = 0; i < gray.length; i++) todo[i] = (gray[i] <= t) !== flip ? 1 : 0;
-    let shapes = 0;
-    for (let start = 0; start < todo.length; start++) {
-      if (!todo[start]) continue;
+  const MAX_SHAPES = 200; // une boîte de texte en a moins de 150 ; au-delà c'est du décor, long à lire pour rien
+  function letters(mask, w, h) {
+    const out = new Uint8ClampedArray(w * h).fill(255), stack = new Int32Array(w * h);
+    let shapes = 0, area = 0;
+    for (let start = 0; start < mask.length; start++) {
+      if (!mask[start]) continue;
       let n = 1, x0 = w, x1 = 0, y0 = h, y1 = 0;
-      stack[0] = start; todo[start] = 0;
+      stack[0] = start; mask[start] = 0;
       for (let k = 0; k < n; k++) { // pixels reliés entre eux
         const i = stack[k], x = i % w, y = (i - x) / w;
-        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
-        if (x > 0 && todo[i - 1]) { todo[i - 1] = 0; stack[n++] = i - 1; }
-        if (x < w - 1 && todo[i + 1]) { todo[i + 1] = 0; stack[n++] = i + 1; }
-        if (y > 0 && todo[i - w]) { todo[i - w] = 0; stack[n++] = i - w; }
-        if (y < h - 1 && todo[i + w]) { todo[i + w] = 0; stack[n++] = i + w; }
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+        if (x > 0 && mask[i - 1]) { mask[i - 1] = 0; stack[n++] = i - 1; }
+        if (x < w - 1 && mask[i + 1]) { mask[i + 1] = 0; stack[n++] = i + 1; }
+        if (y > 0 && mask[i - w]) { mask[i - w] = 0; stack[n++] = i - w; }
+        if (y < h - 1 && mask[i + w]) { mask[i + w] = 0; stack[n++] = i + w; }
       }
-      if (x1 - x0 + 1 > w * 0.3 || y1 - y0 + 1 > h * 0.5) continue;
+      const bw = x1 - x0 + 1, bh = y1 - y0 + 1;
+      // cadre ou trait plein ; une ligne de lettres collées (petite fenêtre) est gardée
+      if (bh > h * 0.5 || (bw > w * 0.3 && (bh > h * 0.3 || n > bw * bh * 0.8))) continue;
       if (++shapes > MAX_SHAPES) return null;
+      area += n;
       for (let k = 0; k < n; k++) out[stack[k]] = 0;
     }
-    return out;
+    return { out, area };
+  }
+  function ink(gray, w, h) {
+    const count = new Array(256).fill(0);
+    for (const v of gray) count[v]++;
+    // couleur du fond de la boîte : la plus présente (par groupes de 9 nuances)
+    let back = 0, most = -1;
+    for (let v = 0; v < 256; v++) { let n = 0; for (let k = Math.max(0, v - 4); k <= Math.min(255, v + 4); k++) n += count[k]; if (n > most) { most = n; back = v; } }
+    let best = null, score = -1;
+    // lettres foncées ou claires : on garde les plus contrastées, l'ombre des lettres l'est moins
+    for (const contrast of [-back, 255 - back]) {
+      if (Math.abs(contrast) < 60) continue;
+      const mask = new Uint8Array(w * h), limit = back + contrast * 0.4; // réglé sur HeartGold, Émeraude, Platine et Diamant Étincelant
+      for (let i = 0; i < gray.length; i++) mask[i] = contrast < 0 ? gray[i] < limit : gray[i] > limit;
+      const r = letters(mask, w, h);
+      if (r && r.area * Math.abs(contrast) > score) { score = r.area * Math.abs(contrast); best = r.out; }
+    }
+    return best;
   }
 
   const TextCore = { createReader, grow, ink };

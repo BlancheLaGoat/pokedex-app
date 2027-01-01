@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const T = require('../src/text-core.js');
-const names = new Map([[19, ['Rattata', 'Rattata']], [13, ['Aspicot', 'Weedle']], [10, ['Chenipan', 'Caterpie']], [396, ['Étourmi', 'Starly']], [122, ['M. Mime', 'Mr. Mime']], [120, ['Stari', 'Staryu']], [151, ['Mew', 'Mew']], [150, ['Mewtwo', 'Mewtwo']]]);
+const names = new Map([[19, ['Rattata', 'Rattata']], [167, ['Mimigal', 'Spinarak']], [13, ['Aspicot', 'Weedle']], [10, ['Chenipan', 'Caterpie']], [396, ['Étourmi', 'Starly']], [122, ['M. Mime', 'Mr. Mime']], [120, ['Stari', 'Staryu']], [151, ['Mew', 'Mew']], [150, ['Mewtwo', 'Mewtwo']]]);
 // textes lus toutes les 0,5 s
 const play = (texts, o) => { const r = T.createReader({ names, mode: 'any', ...o }); return texts.map((x, i) => r.push(x, i / 2)).filter((h) => h && !h.more).map((h) => h.id); };
 const gap = Array(12).fill('');
@@ -85,4 +85,29 @@ test('texte : tous les Pokémon sont reconnus par leur nom, en français et en a
     const hit = T.createReader({ names: all, mode: 'one', target: s.id }).push(txt, 0);
     assert.equal(hit && hit.id, s.id, txt);
   }
+});
+test('texte : « appeared » mal lu, vu sur HeartGold', () => {
+  for (const txt of ['A wld SPINRRRK apreared!', 'A wild SPINRRRK appeaned!', 'Un MIMIGAL sauvage apraralt!']) assert.deepEqual(play([txt, txt], { mode: 'one', target: 167 }), [167], txt);
+  for (const txt of ['The wild SPINARAK used Appeal!', 'The wild SPINARAK appealed to all', 'MIMIGAL sauvage prépare son attaque !']) assert.deepEqual(play([txt, txt]), [], txt);
+});
+test('image : petite fenêtre, lettres collées entre elles gardées, traits fins effacés', () => {
+  const w = 100, h = 40, g = new Uint8ClampedArray(w * h).fill(240), at = (x, y, l) => g.fill(20, y * w + x, y * w + x + l);
+  at(5, 5, 90); // trait du cadre
+  for (let y = 15; y < 17; y++) for (let x = 10; x < 70; x += 2) g[y * w + x] = 20; // phrase fine aux lettres collées
+  at(10, 17, 60);
+  const out = T.ink(g, w, h);
+  assert.equal(out[5 * w + 50], 255);
+  assert.equal(out[17 * w + 50], 0);
+});
+test('image : lettres blanches avec une ombre, on lit les lettres et pas l\'ombre (Émeraude)', () => {
+  const rows = ['....................', '....................', '....................', '...##..#............', '...#...#............', '....................', '....................', '....................'];
+  const g = draw(rows, 250, 110);
+  for (let i = 0; i < g.length; i++) if (g[i] === 110 && g[i - 21] === 250) g[i] = 55; // ombre en bas à droite
+  g.fill(245, 0, 20); // un peu de décor clair au-dessus de la boîte
+  assert.deepEqual(show(T.ink(g, 20, 8), 20), rows);
+});
+test('texte : autres lectures réelles de HeartGold et Émeraude', () => {
+  assert.deepEqual(play(['A wild SPINRRRK apeearaed!'], { mode: 'one', target: 167 }), [167]);
+  assert.deepEqual(play(['Mild CATERFIE appeared!'], { mode: 'one', target: 10 }), [10]);
+  for (const txt of ['What will Starly do?', 'Starly appeared in the POKEDEX', 'Lass Madeline is about to send out Starly. Will you switch your Pokemon?']) assert.deepEqual(play([txt, txt]), [], txt);
 });

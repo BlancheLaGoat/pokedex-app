@@ -41,7 +41,7 @@ const Hunt = (() => {
       },
       async band([top, height]) {
         const bw = (box.x1 - box.x0) * video.videoWidth, bh = (box.y1 - box.y0) * video.videoHeight;
-        const w = canvas.width = 1100, hh = canvas.height = Math.max(40, Math.round(bh * height * 1100 / bw));
+        const w = canvas.width = 1400, hh = canvas.height = Math.max(40, Math.round(bh * height * 1400 / bw));
         c.imageSmoothingQuality = 'high';
         c.drawImage(video, box.x0 * video.videoWidth, box.y0 * video.videoHeight + bh * top, bw, bh * height, 0, 0, w, hh);
         const px = c.getImageData(0, 0, w, hh), gray = new Uint8ClampedArray(w * hh);
