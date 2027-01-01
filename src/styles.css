@@ -458,3 +458,17 @@ table.t.honey-table td { vertical-align: middle; }
 .hunt-bar { width: 120px; }
 .hunt-pick { width: 100%; background: var(--bg3); border: 1px solid var(--line); border-radius: 8px; }
 .modal-row input[type="search"] { flex: 1; min-width: 0; background: var(--bg3); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+.cam-guide { position: absolute; left: 4%; top: 50%; width: 92%; aspect-ratio: 8 / 5; transform: translateY(-50%); border: 2px dashed var(--shiny); border-radius: 8px; }
+#hunt-cam { position: fixed; inset: 0; z-index: 45; background: #000; overflow: hidden; }
+#hunt-cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cam-top, .cam-low { position: absolute; left: 0; right: 0; background: rgba(10, 12, 16, .6); }
+.cam-top { top: 0; display: flex; align-items: center; gap: 10px; padding: calc(8px + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))) 10px 8px; font-size: 17px; }
+.cam-top img { width: 64px; height: 64px; object-fit: contain; }
+.cam-top span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cam-top b { font-size: 44px; line-height: 1; color: var(--shiny); font-variant-numeric: tabular-nums; }
+.cam-top button { width: 48px; height: 48px; background: none; border: 0; font-size: 30px; cursor: pointer; }
+.cam-low { bottom: 0; padding: 8px 10px calc(8px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); text-align: center; }
+.cam-low .hunt-btns { margin: 8px 0 0; }
+.cam-act button { padding: 10px 16px; margin-top: 6px; background: var(--bg3); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+#cam-note { min-height: 20px; }
+@media (orientation: landscape) { .cam-guide { left: 50%; width: auto; height: 92%; transform: translate(-50%, -50%); } .cam-top img { width: 40px; height: 40px; } .cam-top b { font-size: 30px; } }

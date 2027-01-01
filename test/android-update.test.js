@@ -17,7 +17,7 @@ async function start(reply, obtainium = false) {
     } },
   };
   const location = { href: '' };
-  vm.runInNewContext(code, { window, location, navigator: {}, document: {}, console, fetch: async (u) => { asked.push(u); return reply(); } });
+  vm.runInNewContext(code, { window, location, navigator: {}, document: { addEventListener() {} }, console, fetch: async (u) => { asked.push(u); return reply(); } });
   window.api.onUpdate((d) => seen.push(d.version));
   await new Promise((r) => setImmediate(r));
   return { seen, opened, asked, location, api: window.api };

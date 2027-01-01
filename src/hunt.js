@@ -1,14 +1,18 @@
-// Page « Chasse shiny » : compteur de rencontres, et +1 automatique quand un cri est reconnu dans le son du jeu (PC).
-// Comptage dans hunt-core.js, reconnaissance dans cry-core.js, utilitaires de app.js (h, img, toast, persist, S…).
+// Page « Chasse shiny » : compteur de rencontres, et +1 automatique par le son du jeu (PC, micro) ou par la caméra (téléphone).
+// Comptage dans hunt-core.js, reconnaissance dans cry-core.js (son) et eye-core.js (image), utilitaires de app.js (h, img, toast, persist, S…).
 'use strict';
 
 const Hunt = (() => {
-  const H = window.HuntCore, K = window.CryCore;
+  const H = window.HuntCore, K = window.CryCore, E = window.EyeCore;
+  const mobile = !!window.api.mobile;
   const SENS = { strict: ['Stricte', 1.1], normal: ['Normale', 1], wide: ['Large', 0.85] };
   const SOUND_SENS = { strict: 0.88, normal: 0.82, wide: 0.72 }; // pour un son enregistré
+  const EYE_SENS = { strict: 0.92, normal: 0.85, wide: 0.75 }; // pour un écran appris
   const REC_MAX = 10; // secondes gardées pendant un enregistrement
   let ear = null; // écoute en cours : { id, stop, note }
+  let cam = null; // caméra ouverte : { id, close }
   let last = '';
+  const awake = () => window.api.keepAwake(!!(ear || cam));
 
   const all = () => S.save.tracking.chasses || {};
   const local = () => S.save.settings.hunt || (S.save.settings.hunt = { cur: null, source: 'pc', sens: 'normal' }); // propre à l'appareil
@@ -37,17 +41,18 @@ const Hunt = (() => {
     return set;
   }
   async function openSound(source) {
+    if (source === 'mic') return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     if (source !== 'pc') return navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: source }, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     const s = await navigator.mediaDevices.getDisplayMedia({ audio: true, video: true }); // main.js donne le son du PC, sans rien demander
     s.getVideoTracks().forEach((t) => { t.stop(); s.removeTrack(t); });
     return s;
   }
-  function note(txt) { last = txt; const e = $('hunt-note'); if (e) e.textContent = txt; }
+  function note(txt) { last = txt; for (const k of ['hunt-note', 'cam-note']) { const e = $(k); if (e) e.textContent = txt; } }
 
   // ouvre le son et envoie chaque bloc à onPcm ; rend la fonction qui ferme tout. alive() faux : arrêté pendant le chargement
   async function capture(source, alive, onPcm, onEnd) {
     let stream = null, ctx = null;
-    const close = () => { if (stream) stream.getTracks().forEach((t) => t.stop()); if (ctx) ctx.close(); stream = ctx = null; window.api.keepAwake(false); };
+    const close = () => { if (stream) stream.getTracks().forEach((t) => t.stop()); if (ctx) ctx.close(); stream = ctx = null; awake(); };
     try {
       stream = await openSound(source);
       if (!stream.getAudioTracks().length) throw new Error('aucun son reçu');
@@ -78,6 +83,7 @@ const Hunt = (() => {
   async function start(id) {
     stop();
     const x = all()[id], mine = { id, stop() {} }, sound = x.mode === 'sound';
+    if (x.mode === 'image') { if (mobile) openCamera(id); return; }
     if (sound && !x.snd) { recordDialog(id); return; }
     ear = mine;
     note('Démarrage…');
@@ -97,6 +103,7 @@ const Hunt = (() => {
       if (ear !== mine) return close();
       mine.stop = close;
       note('J\'écoute… lance une rencontre.');
+      if (cam) cam.refresh();
     } catch (e) {
       if (ear === mine) ear = null;
       note('Écoute impossible : ' + why(e) + '.');
@@ -160,7 +167,78 @@ const Hunt = (() => {
     ear = null;
     e.stop();
     note('');
+    if (cam) cam.refresh();
     if (shown()) render();
+  }
+
+  // ---------------------------------------------------------------- caméra (téléphone) : l'image, et par-dessus le Pokémon et le compteur
+  async function openCamera(id) {
+    if (cam) cam.close();
+    const x = all()[id];
+    let stream = null, timer = 0, eye = null;
+    const video = h('video', { autoplay: true, playsinline: true }), guide = h('div', { class: 'cam-guide' }), act = h('div', { class: 'cam-act' });
+    video.muted = true;
+    const box = h('div', { id: 'hunt-cam' }, video, guide,
+      h('div', { class: 'cam-top' }, img(S.defForm[x.sp].spr, true, false, ''), h('span', null, name(x)), h('b', { 'data-hunt': id }, fmt(x.n)), h('button', { 'aria-label': 'Fermer la caméra', onclick: () => mine.close() }, '×')),
+      h('div', { class: 'cam-low' }, h('div', { id: 'cam-note' }), act,
+        h('div', { class: 'hunt-btns' }, h('button', { onclick: () => add(id, -1) }, '−1'), h('button', { class: 'plus', onclick: () => add(id, 1) }, '+1'))));
+    const canvas = h('canvas', { width: E.W, height: E.H }), g = canvas.getContext('2d', { willReadFrequently: true });
+    // ce qui est dans le cadre, réduit à la taille de l'empreinte
+    function look() {
+      if (!video.videoWidth) return null;
+      const v = video.getBoundingClientRect(), c = guide.getBoundingClientRect(), k = Math.max(v.width / video.videoWidth, v.height / video.videoHeight); // object-fit: cover
+      const ox = (v.width - video.videoWidth * k) / 2, oy = (v.height - video.videoHeight * k) / 2;
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(video, (c.left - v.left - ox) / k, (c.top - v.top - oy) / k, c.width / k, c.height / k, 0, 0, E.W, E.H);
+      return g.getImageData(0, 0, E.W, E.H).data;
+    }
+    const arm = () => { eye = x.mode === 'image' && x.img ? E.createWatcher({ ref: E.fromText(x.img), pause: x.pause, threshold: EYE_SENS[local().sens] }) : null; };
+    const mine = {
+      id,
+      refresh() {
+        const on = !!ear && ear.id === id, image = x.mode === 'image';
+        guide.classList.toggle('hidden', !image);
+        act.replaceChildren(image ? h('button', { onclick: learn }, x.img ? 'Apprendre un autre écran' : 'Apprendre cet écran') : h('button', { onclick: () => (on ? stop() : start(id)) }, on ? 'Arrêter l\'écoute' : 'Écouter le jeu'));
+      },
+      close() {
+        if (cam !== mine) return;
+        cam = null;
+        clearInterval(timer);
+        if (stream) stream.getTracks().forEach((t) => t.stop());
+        document.removeEventListener('visibilitychange', back);
+        box.remove(); document.body.classList.remove('cam-open'); awake();
+        if (shown()) render();
+      },
+    };
+    const back = () => { if (!document.hidden && stream && stream.getVideoTracks()[0].readyState === 'ended') { mine.close(); toast('La caméra a été coupée'); } };
+    function learn() {
+      const px = look();
+      if (!px) return;
+      try { x.img = E.toText(E.eyeprint(px)); } catch { toast('Cet écran est presque uni, choisis-en un autre'); return; }
+      persist(); arm(); mine.refresh();
+      note('Écran appris : +1 à chaque fois qu\'il reviendra. Ne bouge plus le téléphone.');
+    }
+    cam = mine;
+    document.body.append(box);
+    document.body.classList.add('cam-open'); // bouton Retour : voir web/mobile.js
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+      if (cam !== mine) { stream.getTracks().forEach((t) => t.stop()); return; }
+      video.srcObject = stream;
+      document.addEventListener('visibilitychange', back);
+      awake(); arm(); mine.refresh();
+      if (x.mode === 'image') note(x.img ? 'Je cherche l\'écran appris…' : 'Place l\'écran du jeu dans le cadre, attends l\'écran voulu, puis appuie sur « Apprendre ».');
+      timer = setInterval(() => {
+        if (!all()[id]) return mine.close();
+        const px = eye && look();
+        if (!px) return;
+        const r = eye.push(px, performance.now() / 1000);
+        if (r.hit) { add(id, 1); note('Écran reconnu (' + Math.round(r.score * 100) + ' %) → +1'); }
+      }, 200);
+    } catch (e) {
+      mine.close();
+      toast(e.name === 'NotAllowedError' ? 'Accès à la caméra refusé' : 'Caméra indisponible : ' + e.message);
+    }
   }
 
   // ---------------------------------------------------------------- page
@@ -200,6 +278,7 @@ const Hunt = (() => {
     openModal(h('h3', null, 'Supprimer cette chasse ?'), h('p', null, name(all()[id]) + ' : ' + fmt(all()[id].n) + ' rencontres. Le compteur sera perdu, sur tous tes appareils liés.'),
       h('div', { class: 'modal-actions modal-row' }, h('button', { class: 'ghost', onclick: closeModal }, 'Annuler'), h('button', { class: 'primary', onclick: () => {
         if (ear && ear.id === id) stop();
+        if (cam && cam.id === id) cam.close();
         delete all()[id];
         if (!Object.keys(all()).length) delete S.save.tracking.chasses;
         persist(); closeModal(); render();
@@ -221,29 +300,32 @@ const Hunt = (() => {
   }
 
   function autoBox(id, x) {
-    if (!window.api.keepAwake) return h('div', { class: 'box muted' }, 'Le comptage automatique se fait pour l\'instant sur le PC. Le compteur reste synchronisé ici.');
     const on = !!ear && ear.id === id, set = (k, v) => { x[k] = v; persist(); render(); };
-    const src = select([['pc', 'Son du PC (émulateur)']], 'pc', (v) => { local().source = v; persist(); }, on);
+    const first = mobile ? 'mic' : 'pc', image = x.mode === 'image';
+    if (mobile && local().source === 'pc') local().source = first;
+    const src = select([mobile ? ['mic', 'Micro du téléphone'] : ['pc', 'Son du PC (émulateur)']], first, (v) => { local().source = v; persist(); }, on);
     navigator.mediaDevices.enumerateDevices().then((l) => {
-      l.filter((d) => d.kind === 'audioinput' && d.deviceId !== 'default' && d.deviceId !== 'communications').forEach((d) => src.append(h('option', { value: d.deviceId, selected: d.deviceId === local().source }, d.label || 'Micro')));
+      l.filter((d) => d.kind === 'audioinput' && d.deviceId && !(mobile && !d.label) && d.deviceId !== 'default' && d.deviceId !== 'communications').forEach((d) => src.append(h('option', { value: d.deviceId, selected: d.deviceId === local().source }, d.label || 'Micro')));
       if (src.value !== local().source) local().source = src.value; // appareil débranché
     });
-    return h('div', { class: 'box' }, h('h4', null, 'Comptage automatique par le son'),
+    return h('div', { class: 'box' }, h('h4', null, 'Comptage automatique'),
       h('div', { class: 'tool-ctrl' },
-        field('+1 quand', select([['any', 'un Pokémon crie'], ['one', name(x) + ' crie'], ['sound', 'j\'entends mon son enregistré']], x.mode, (v) => set('mode', v), on)),
+        field('+1 quand', select([['any', 'un Pokémon crie'], ['one', name(x) + ' crie'], ['sound', 'j\'entends mon son enregistré'], ...(mobile || image ? [['image', 'je vois l\'écran appris (caméra)']] : [])], x.mode, (v) => set('mode', v), on)),
         field('Pause après un +1', select([3, 5, 8, 12, 20].map((s) => [s, s + ' s']), x.pause, (v) => set('pause', +v), on)),
         field('Sensibilité', select(Object.entries(SENS).map(([k, v]) => [k, v[0]]), local().sens, (v) => { local().sens = v; persist(); }, on)),
-        field('Écouter', src)),
-      h('div', { class: 'modal-row' }, h('button', { class: 'primary', onclick: () => (on ? stop() : start(id)) }, on ? 'Arrêter l\'écoute' : x.mode === 'sound' && !x.snd ? 'Enregistrer un son' : 'Écouter le jeu'),
+        image ? null : field('Écouter', src)),
+      image && !mobile ? h('p', null, 'Cette chasse se compte avec la caméra du téléphone. Le compteur reste synchronisé ici.') :
+      h('div', { class: 'modal-row' }, h('button', { class: 'primary', onclick: () => (on ? stop() : start(id)) }, image ? 'Ouvrir la caméra' : on ? 'Arrêter l\'écoute' : x.mode === 'sound' && !x.snd ? 'Enregistrer un son' : 'Écouter le jeu'),
         x.mode === 'sound' && x.snd && !on ? h('button', { class: 'ghost', onclick: () => recordDialog(id) }, 'Changer le son') : null,
+        mobile && !image ? h('button', { onclick: () => openCamera(id) }, 'Afficher la caméra') : null,
         on ? h('div', { class: 'bar hunt-bar' }, h('span', { id: 'hunt-level' })) : null, h('span', { id: 'hunt-note', class: 'muted' }, last)),
-      h('p', { class: 'muted' }, x.mode === 'sound' ? 'Enregistre un son qui revient à chaque rencontre, comme le début de la musique de combat : +1 à chaque fois qu\'il est entendu. Pour des resets, choisis un son qui ne passe qu\'une fois par reset. Coupe les autres sons du PC.' : 'La pause évite de compter aussi le cri de ton propre Pokémon. Laisse le jeu à vitesse normale et coupe les autres sons du PC. Si un Pokémon n\'est pas reconnu, passe la sensibilité sur « Large ».'));
+      h('p', { class: 'muted' }, image ? 'Pose le téléphone face à l\'écran, sans qu\'il bouge. Choisis un écran fixe qui ne passe qu\'une fois par rencontre ou par reset, comme l\'écran titre. Pour des rencontres dans un jeu en 3D, le son est plus sûr.' : x.mode === 'sound' ? 'Enregistre un son qui revient à chaque rencontre, comme le début de la musique de combat : +1 à chaque fois qu\'il est entendu. Pour des resets, choisis un son qui ne passe qu\'une fois par reset. Coupe les autres sons autour.' : 'La pause évite de compter aussi le cri de ton propre Pokémon. Laisse le jeu à vitesse normale et coupe les autres sons. ' + (mobile ? 'Au micro, les cris sont souvent mal reconnus : « mon son enregistré » est plus sûr. ' : '') + 'Si un Pokémon n\'est pas reconnu, passe la sensibilité sur « Large ».'));
   }
 
   function render() {
     $('banner').classList.add('hidden');
     $('title').textContent = 'Chasse shiny';
-    $('subtitle').textContent = 'Compte tes rencontres et tes resets, à la main ou avec le son du jeu.';
+    $('subtitle').textContent = 'Compte tes rencontres et tes resets, à la main ou automatiquement.';
     $('progress').innerHTML = ''; $('tabs').innerHTML = '';
     for (const id of ['toolbar', 'chips', 'legend']) $(id).classList.add('hidden');
     clearInterval(S.honeyTimer);
@@ -262,5 +344,5 @@ const Hunt = (() => {
       h('div', { class: 'hunt-foot' }, h('button', { class: 'ghost', onclick: () => found(id) }, x.done ? 'Reprendre la chasse' : 'Shiny trouvé !'), h('button', { class: 'ghost', onclick: () => removeDialog(id) }, 'Supprimer'))));
     if (!x.done) content.append(autoBox(id, x));
   }
-  return { render };
+  return { render, closeCamera: () => { if (!cam) return false; cam.close(); return true; } };
 })();

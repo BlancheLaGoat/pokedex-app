@@ -26,6 +26,13 @@ edit(path.join(A, 'src', 'main', 'AndroidManifest.xml'), (x) => (x.includes('dev
     </queries>
 
     <application`)), 'dev.imranr.obtainium');
+// chasse shiny : micro et caméra, demandés seulement quand on s'en sert
+edit(path.join(A, 'src', 'main', 'AndroidManifest.xml'), (x) => (x.includes('permission.RECORD_AUDIO') ? x : x.replace('</manifest>', `    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+</manifest>`)), 'permission.RECORD_AUDIO');
 edit(path.join(A, 'build.gradle'), (x) => x.replace(/versionCode \d+/, `versionCode ${maj * 10000 + min * 100 + pat}`).replace(/versionName "[^"]*"/, `versionName "${version}"`), `versionName "${version}"`);
 // fond sombre derrière les barres d'Android et au démarrage
 edit(path.join(A, 'src', 'main', 'res', 'values', 'styles.xml'), (x) => (x.includes('android:windowBackground') ? x : x
