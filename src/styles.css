@@ -458,6 +458,10 @@ table.t.honey-table td { vertical-align: middle; }
 .hunt-pick { width: 100%; background: var(--bg3); border: 1px solid var(--line); border-radius: 8px; }
 .modal-row input[type="search"] { flex: 1; min-width: 0; background: var(--bg3); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
 .hunt-auto { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.hunt-auto select { background: var(--bg3); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+.hunt-auto button { flex: 0 1 auto; padding: 8px 14px; }
+.hunt-auto option { background: var(--bg3); color: var(--text); }
+.hunt-auto .primary { background: #E5484D; border: 0; color: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; }
 .hunt-auto > .muted { flex-basis: 100%; text-align: center; }
 .hunt-wins { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 50vh; overflow: auto; }
 .hunt-wins button { padding: 6px; background: var(--bg3); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
