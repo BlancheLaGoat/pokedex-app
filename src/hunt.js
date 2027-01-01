@@ -1,16 +1,14 @@
-// Page « Chasse shiny » : compteur de rencontres, et +1 automatique sur émulateur (PC, mémoire du jeu) ou par la caméra (téléphone).
-// Comptage dans hunt-core.js, reconnaissance dans ram-core.js (émulateur) et eye-core.js (image), utilitaires de app.js (h, img, toast, persist, S…).
+// Page « Chasse shiny » : compteur de rencontres par Pokémon cherché. Sur téléphone, vue caméra avec le compteur par-dessus.
+// Comptage dans hunt-core.js, reconnaissance d'un écran dans eye-core.js, utilitaires de app.js (h, img, toast, persist, S…).
 'use strict';
 
 const Hunt = (() => {
-  const H = window.HuntCore, E = window.EyeCore, R = window.RamCore;
+  const H = window.HuntCore, E = window.EyeCore;
   const mobile = !!window.api.mobile;
   const SENS = { strict: ['Stricte', 0.92], normal: ['Normale', 0.85], wide: ['Large', 0.75] }; // écran appris par la caméra
   const CAM_PAUSE = 8; // secondes sans recompter après un écran reconnu
-  let link = null; // suivi de l'émulateur en cours : { id }
   let cam = null; // caméra ouverte : { id, close }
-  let last = '';
-  const awake = () => window.api.keepAwake(!!(link || cam));
+  const note = (txt) => { const e = $('cam-note'); if (e) e.textContent = txt; };
 
   const all = () => S.save.tracking.chasses || {};
   const local = () => S.save.settings.hunt || (S.save.settings.hunt = { cur: null, sens: 'normal' }); // propre à l'appareil
@@ -19,7 +17,6 @@ const Hunt = (() => {
   const name = (x) => S.core.species[x.sp].fr;
   const shown = () => S.view.type === 'hunt';
   const fmt = (n) => (n || 0).toLocaleString('fr-FR');
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
   function add(id, d) {
     const x = all()[id];
@@ -27,50 +24,6 @@ const Hunt = (() => {
     H.bump(x, d);
     persist();
     for (const e of document.querySelectorAll(`[data-hunt="${id}"]`)) e.textContent = fmt(x.n);
-  }
-
-  // ---------------------------------------------------------------- émulateur (PC) : RetroArch donne la mémoire du jeu
-  function note(txt) { if (txt === last) return; last = txt; for (const k of ['hunt-note', 'cam-note']) { const e = $(k); if (e) e.textContent = txt; } }
-  const WHY = {
-    off: 'RetroArch ne répond pas : lance le jeu, et active les commandes réseau (voir plus bas).',
-    none: 'RetroArch répond, mais ne donne pas la mémoire de ce jeu. Change de cœur, par exemple mGBA ou Gambatte.',
-  };
-  async function follow(id) {
-    unfollow();
-    const mine = link = { id };
-    let game = null, watcher = null, seen = 0;
-    note('Je cherche RetroArch…');
-    awake();
-    if (shown()) render();
-    while (link === mine) {
-      const x = all()[id];
-      if (!x) { unfollow(); return; }
-      if (!game || performance.now() - seen > 5000) { // le jeu a pu changer
-        const r = await window.api.readRam(R.HEADER.addr, R.HEADER.size);
-        const g = r.bytes ? R.identify(r.bytes) : null;
-        if (link !== mine) return;
-        if (!g) { game = null; note(r.bytes ? 'Ce jeu n\'est pas encore reconnu : il faut Or, Argent ou Cristal en anglais.' : WHY[r.error]); await wait(1000); continue; }
-        if (g !== game) { game = g; watcher = R.createWatcher({ game, mode: x.mode, target: x.sp }); note('Pokémon ' + g.name + ' trouvé, je compte les rencontres.'); }
-        seen = performance.now();
-      }
-      const r = await window.api.readRam(game.addr, game.size);
-      if (link !== mine) return;
-      if (!r.bytes) { game = null; continue; }
-      const hit = watcher.push(r.bytes);
-      if (hit && all()[id]) {
-        add(id, 1);
-        note(S.core.species[hit.id].fr + (hit.shiny ? ' SHINY !' : '') + ' → +1');
-        if (hit.shiny) toast('✨ ' + S.core.species[hit.id].fr + ' shiny !');
-      }
-      await wait(100);
-    }
-  }
-  function unfollow() {
-    if (!link) return;
-    link = null;
-    note('');
-    awake();
-    if (shown()) render();
   }
 
   // ---------------------------------------------------------------- caméra (téléphone) : l'image, et par-dessus le Pokémon et le compteur
@@ -108,7 +61,7 @@ const Hunt = (() => {
         clearInterval(timer);
         if (stream) stream.getTracks().forEach((t) => t.stop());
         document.removeEventListener('visibilitychange', back);
-        box.remove(); document.body.classList.remove('cam-open'); awake();
+        box.remove(); document.body.classList.remove('cam-open'); window.api.keepAwake(false);
         if (shown()) render();
       },
     };
@@ -129,7 +82,7 @@ const Hunt = (() => {
       if (cam !== mine) { stream.getTracks().forEach((t) => t.stop()); return; }
       video.srcObject = stream;
       document.addEventListener('visibilitychange', back);
-      awake(); arm(); mine.refresh();
+      window.api.keepAwake(true); arm(); mine.refresh();
       note(x.img ? 'Je cherche l\'écran appris…' : HELP);
       timer = setInterval(() => {
         if (!all()[id]) return mine.close();
@@ -167,7 +120,7 @@ const Hunt = (() => {
     const ok = () => {
       if (!mons.value) { toast('Choisis un Pokémon'); return; }
       const id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      (S.save.tracking.chasses || (S.save.tracking.chasses = {}))[id] = { sp: +mons.value, v: +game.value, n: 0, mode: 'any' };
+      (S.save.tracking.chasses || (S.save.tracking.chasses = {}))[id] = { sp: +mons.value, v: +game.value, n: 0 };
       local().cur = id;
       persist(); closeModal(); render();
     };
@@ -180,7 +133,6 @@ const Hunt = (() => {
   function removeDialog(id) {
     openModal(h('h3', null, 'Supprimer cette chasse ?'), h('p', null, name(all()[id]) + ' : ' + fmt(all()[id].n) + ' rencontres. Le compteur sera perdu, sur tous tes appareils liés.'),
       h('div', { class: 'modal-actions modal-row' }, h('button', { class: 'ghost', onclick: closeModal }, 'Annuler'), h('button', { class: 'primary', onclick: () => {
-        if (link && link.id === id) unfollow();
         if (cam && cam.id === id) cam.close();
         delete all()[id];
         if (!Object.keys(all()).length) delete S.save.tracking.chasses;
@@ -196,31 +148,22 @@ const Hunt = (() => {
   }
   function found(id) {
     const x = all()[id];
-    if (link && link.id === id) unfollow();
     x.done = x.done ? 0 : 1;
     if (x.done) { setRec(x.v, x.sp, { c: 1, s: 1 }); toast('Bravo ! ' + name(x) + ' shiny en ' + fmt(x.n) + ' rencontres'); }
     persist(); renderNav(); render();
   }
 
-  function autoBox(id, x) {
-    if (mobile) {
-      return h('div', { class: 'box' }, h('h4', null, 'Comptage avec la caméra'),
-        h('div', { class: 'modal-row' }, h('button', { class: 'primary', onclick: () => openCamera(id) }, 'Ouvrir la caméra'),
-          field('Sensibilité', select(Object.entries(SENS).map(([k, v]) => [k, v[0]]), local().sens, (v) => { local().sens = v; persist(); }))),
-        h('p', { class: 'muted' }, 'Le Pokémon et le compteur s\'affichent par-dessus l\'image. Pour un +1 automatique, pose le téléphone face au jeu sans qu\'il bouge, et apprends-lui un écran fixe qui ne passe qu\'une fois par reset ou par rencontre, comme l\'écran titre.'));
-    }
-    if (S.core.games[x.v].gen !== 2) return h('div', { class: 'box muted' }, 'Le +1 automatique sur émulateur marche pour l\'instant avec Or, Argent et Cristal. Pour ce jeu, compte à la main ou avec la caméra du téléphone.');
-    const on = !!link && link.id === id;
-    return h('div', { class: 'box' }, h('h4', null, 'Comptage automatique avec RetroArch'),
-      h('div', { class: 'tool-ctrl' }, field('+1 quand je rencontre', select([['any', 'n\'importe quel Pokémon'], ['one', name(x) + ' seulement']], x.mode, (v) => { x.mode = v; persist(); }, on))),
-      h('div', { class: 'modal-row' }, h('button', { class: 'primary', onclick: () => (on ? unfollow() : follow(id)) }, on ? 'Arrêter' : 'Suivre le jeu'), h('span', { id: 'hunt-note', class: 'muted' }, last)),
-      h('p', { class: 'muted' }, 'À faire une fois dans RetroArch : Réglages → Réseau → active « Commandes réseau » (port 55355), puis relance le jeu. Seuls les Pokémon sauvages comptent, pas les combats de dresseurs. Jeux reconnus : Or, Argent et Cristal en anglais.'));
+  function cameraBox(id) {
+    return h('div', { class: 'box' }, h('h4', null, 'Comptage avec la caméra'),
+      h('div', { class: 'modal-row' }, h('button', { class: 'primary', onclick: () => openCamera(id) }, 'Ouvrir la caméra'),
+        field('Sensibilité', select(Object.entries(SENS).map(([k, v]) => [k, v[0]]), local().sens, (v) => { local().sens = v; persist(); }))),
+      h('p', { class: 'muted' }, 'Le Pokémon et le compteur s\'affichent par-dessus l\'image. Pour un +1 automatique, pose le téléphone face au jeu sans qu\'il bouge, et apprends-lui un écran fixe qui ne passe qu\'une fois par reset ou par rencontre, comme l\'écran titre.'));
   }
 
   function render() {
     $('banner').classList.add('hidden');
     $('title').textContent = 'Chasse shiny';
-    $('subtitle').textContent = 'Compte tes rencontres et tes resets, à la main ou automatiquement.';
+    $('subtitle').textContent = 'Choisis ta cible, puis +1 à chaque rencontre ou reset.';
     $('progress').innerHTML = ''; $('tabs').innerHTML = '';
     for (const id of ['toolbar', 'chips', 'legend']) $(id).classList.add('hidden');
     clearInterval(S.honeyTimer);
@@ -228,7 +171,6 @@ const Hunt = (() => {
     const content = $('content'), id = current(), x = all()[id];
     local().cur = id; // la chasse affichée reste la même quand l'ordre de la liste change
     content.innerHTML = '';
-    if (x && x.mode !== 'one') x.mode = 'any'; // anciens modes de comptage
     content.append(h('div', { class: 'hunt-list' }, list().map(([k, y]) => h('button', { class: 'hunt-item' + (k === id ? ' active' : ''), onclick: () => { local().cur = k; persist(); render(); } },
       img(S.defForm[y.sp].spr, true, false, ''), h('span', null, name(y) + (y.done ? ' ✓' : ''), h('small', null, S.core.games[y.v].name)), h('b', { 'data-hunt': k }, fmt(y.n)))),
       h('button', { class: 'hunt-item', onclick: createDialog }, '+ Nouvelle chasse')));
@@ -238,7 +180,7 @@ const Hunt = (() => {
       h('button', { class: 'hunt-count', title: 'Corriger le compteur', 'data-hunt': id, onclick: () => countDialog(id) }, fmt(x.n)), h('div', { class: 'muted' }, 'rencontres'),
       h('div', { class: 'hunt-btns' }, h('button', { onclick: () => add(id, -1) }, '−1'), h('button', { class: 'plus', onclick: () => add(id, 1) }, '+1')),
       h('div', { class: 'hunt-foot' }, h('button', { class: 'ghost', onclick: () => found(id) }, x.done ? 'Reprendre la chasse' : 'Shiny trouvé !'), h('button', { class: 'ghost', onclick: () => removeDialog(id) }, 'Supprimer'))));
-    if (!x.done) content.append(autoBox(id, x));
+    if (mobile && !x.done) content.append(cameraBox(id));
   }
   return { render, closeCamera: () => { if (!cam) return false; cam.close(); return true; } };
 })();

@@ -6,7 +6,6 @@ try { ({ autoUpdater } = require('electron-updater')); } catch { console.warn('e
 const path = require('path');
 const fs = require('fs');
 const { createClock } = require('./clock');
-const { readRam } = require('./retroarch');
 
 const DATA_DIR = path.join(__dirname, 'data');
 const SAVE_FILE = () => path.join(app.getPath('userData'), 'pokedex-suivi.json');
@@ -145,10 +144,6 @@ ipcMain.handle('gamesave:open', async () => {
   if (st.size > 4 * 1024 * 1024) return { name: path.basename(filePaths[0]), tooBig: true };
   return { name: path.basename(filePaths[0]), data: await fs.promises.readFile(filePaths[0]) };
 });
-
-// Chasse shiny : le suivi continue quand la fenêtre est derrière l'émulateur
-ipcMain.handle('hunt:awake', (e, on) => e.sender.setBackgroundThrottling(!on));
-ipcMain.handle('hunt:ram', (_e, addr, size) => readRam(addr, size));
 
 ipcMain.handle('journal:open', async () => {
   const win = new BrowserWindow({ width: 1100, height: 800, autoHideMenuBar: true, backgroundColor: '#14161c', title: 'Journal des modifications' });
