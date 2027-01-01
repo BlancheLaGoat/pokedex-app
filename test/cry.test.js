@@ -33,6 +33,11 @@ function listen(pcm, opts, block = 4096) {
 test('tous les cris : un +1 par rencontre, avec le bon Pokémon', () => {
   assert.deepEqual(listen(track(12, [[1, 3], [5, 5], [9, 1]]), { mode: 'any' }).map((x) => x.id), [3, 5, 1]);
 });
+test('un cri qui commence comme un autre : on attend la suite avant de choisir', () => {
+  const long = cry(3, 0.6), start = long.slice(0, Math.round(0.2 * K.SR)).map((s) => s + (rnd() - 0.5) * 0.6); // 9 : ressemble au début du 3
+  const both = new Map([...set, [9, K.fingerprint(start)]]);
+  assert.deepEqual(listen(track(5, [[1, 3]]), { set: both, mode: 'any' }).map((x) => x.id), [3]);
+});
 test('pause : le cri de ton propre Pokémon juste après ne compte pas', () => {
   const pcm = track(12, [[1, 3], [3, 2], [7, 4], [9, 2]]);
   assert.deepEqual(listen(pcm, { mode: 'any' }).map((x) => x.id), [3, 4]);

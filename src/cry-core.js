@@ -5,7 +5,7 @@
   const SR = 16000, N = 1024, HOP = 256, BANDS = 40;
   const LENS = [12, 18, 24, 32]; // durées comparées, en pas de 16 ms ; un cri long est reconnu sur son début
   const EPS = 0.1; // part de l'énergie moyenne en dessous de laquelle une bande compte comme vide : la musique remplit les silences du cri
-  const SETTLE = 8; // pas attendus après le premier dépassement, pour garder le meilleur Pokémon et non le premier
+  const SETTLE = 24; // pas attendus après le premier dépassement (0,4 s) : le début d'un cri ressemble souvent à un autre Pokémon
   const THRESHOLD = 0.63; // réglé sur une heure de son de Pokémon Cristal
   const DEAF = 0.8; // secondes ignorées après le cri d'un autre Pokémon : sa fin peut ressembler à la cible
   const MAGIC = 0x31595243; // « CRY1 »
@@ -108,7 +108,7 @@
     const KEEP = LENS.at(-1), CAP = KEEP * 8;
     const E = new Float64Array(CAP * BANDS); // dernières bandes calculées, recopiées au début quand c'est plein
     const inp = new Float32Array(N);
-    let fill = 0, rows = 0, hop = 0, best = null, wait = 0, until = -1;
+    let fill = 0, rows = 0, hop = 0, best = null, bestHop = 0, wait = 0, until = -1;
 
     function frame() {
       if (rows === CAP) { E.copyWithin(0, (CAP - KEEP) * BANDS); rows = KEEP; }
@@ -129,10 +129,10 @@
     function step() {
       const r = frame();
       if (hop <= until) return null;
-      if (r && (!best || r.score > best.score)) best = { ...r, t: hop * HOP / SR };
+      if (r && (!best || r.score > best.score)) { best = { ...r, t: hop * HOP / SR }; bestHop = hop; }
       if (!best || ++wait <= SETTLE) return null;
       const hit = best, other = one && hit.id !== target;
-      best = null; wait = 0; until = hop + Math.round((other ? DEAF : pause) * SR / HOP);
+      best = null; wait = 0; until = bestHop + Math.round((other ? DEAF : pause) * SR / HOP);
       return other ? null : hit;
     }
     return {
