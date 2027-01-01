@@ -32,3 +32,33 @@ test('compteur : jamais négatif, saisie nettoyée', () => {
   assert.equal(H.cleanCount('abc'), null);
   assert.equal(H.cleanCount('-5'), null);
 });
+
+test('mes shiny : chasses terminées et shiny cochés dans le Pokédex, sans doublon, les plus récents d\'abord', () => {
+  const tracking = {
+    15: { 19: { c: 1, s: 1 }, 25: { c: 1 }, 130: { c: 1, s: 1 }, f10101: { s: 1 } },
+    6: { 245: { c: 1, s: 1 } },
+    chasses: { a: { sp: 19, v: 15, n: 812, done: 1, at: 2000 }, b: { sp: 245, v: 6, n: 40, done: 1, at: 3000 }, c: { sp: 1, v: 15, n: 9 }, d: { sp: 19, v: 15, n: 50, done: 1, at: 1000 } },
+  };
+  assert.deepEqual(H.shinies(tracking), [
+    { id: 'b', key: '245', v: 6, n: 40, at: 3000 },
+    { id: 'a', key: '19', v: 15, n: 812, at: 2000 },
+    { id: 'd', key: '19', v: 15, n: 50, at: 1000 },
+    { key: '130', v: 15 },
+    { key: 'f10101', v: 15 },
+  ]);
+  assert.deepEqual(H.shinies({}), []);
+});
+test('shiny trouvé puis chasse reprise : la coche du Pokédex suit, sauf si elle était déjà là', () => {
+  const x = { sp: 19, v: 15, n: 5 };
+  assert.deepEqual(H.finish(x, false, 1234), { c: 1, s: 1 });
+  assert.deepEqual(x, { sp: 19, v: 15, n: 5, done: 1, at: 1234, mark: 1 });
+  assert.deepEqual(H.resume(x), { s: 0 });
+  assert.deepEqual(x, { sp: 19, v: 15, n: 5, done: 0 });
+  H.finish(x, true, 1234);
+  assert.equal(H.resume(x), null);
+});
+test('mes shiny : la date et le nombre arrivent sur l\'autre appareil', () => {
+  const base = doc({ a: { sp: 19, v: 15, n: 100 } });
+  const m = C.merge(base, doc({ a: { sp: 19, v: 15, n: 101, done: 1, at: 5000, mark: 1 } }), base);
+  assert.deepEqual(m.tracking.chasses.a, { sp: 19, v: 15, n: 101, done: 1, at: 5000, mark: 1 });
+});

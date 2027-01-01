@@ -8,8 +8,8 @@ const Hunt = (() => {
 
   const all = () => S.save.tracking.chasses || {};
   const local = () => S.save.settings.hunt || (S.save.settings.hunt = { cur: null }); // propre à l'appareil
-  const list = () => Object.entries(all()).sort((a, b) => (a[1].done || 0) - (b[1].done || 0) || (a[0] < b[0] ? 1 : -1));
-  const current = () => { const id = local().cur; return all()[id] ? id : (list()[0] || [null])[0]; };
+  const list = () => Object.entries(all()).filter(([, x]) => !x.done).sort((a, b) => (a[0] < b[0] ? 1 : -1)); // en cours
+  const current = () => { const id = local().cur; return all()[id] && !all()[id].done ? id : (list()[0] || [null])[0]; };
   const name = (x) => S.core.species[x.sp].fr;
   const fmt = (n) => (n || 0).toLocaleString('fr-FR');
 
@@ -134,7 +134,7 @@ const Hunt = (() => {
       if (!mons.value) { toast('Choisis un Pokémon'); return; }
       const id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       (S.save.tracking.chasses || (S.save.tracking.chasses = {}))[id] = { sp: +mons.value, v: +game.value, n: 0 };
-      local().cur = id;
+      local().cur = id; local().tab = 'hunt';
       persist(); closeModal(); render();
     };
     mons.ondblclick = ok;
@@ -144,7 +144,7 @@ const Hunt = (() => {
     q.focus();
   }
   function removeDialog(id) {
-    openModal(h('h3', null, 'Supprimer cette chasse ?'), h('p', null, name(all()[id]) + ' : ' + fmt(all()[id].n) + ' rencontres. Le compteur sera perdu, sur tous tes appareils liés.'),
+    openModal(h('h3', null, 'Supprimer cette chasse ?'), h('p', null, name(all()[id]) + ' : ' + fmt(all()[id].n) + ' rencontres. Le compteur sera perdu, sur tous tes appareils liés.' + (all()[id].done ? ' Le shiny restera coché dans ton Pokédex.' : '')),
       h('div', { class: 'modal-actions modal-row' }, h('button', { class: 'ghost', onclick: closeModal }, 'Annuler'), h('button', { class: 'primary', onclick: () => {
         if (watch && watch.id === id) stopWatch();
         delete all()[id];
@@ -161,34 +161,69 @@ const Hunt = (() => {
   }
   function found(id) {
     const x = all()[id];
-    x.done = x.done ? 0 : 1;
     if (watch && watch.id === id) stopWatch();
-    if (x.done) { setRec(x.v, x.sp, { c: 1, s: 1 }); toast('Bravo ! ' + name(x) + ' shiny en ' + fmt(x.n) + ' rencontres'); }
+    setRec(x.v, x.sp, H.finish(x, isS(x.v, x.sp), Date.now()));
+    local().tab = 'mine';
+    toast('Bravo ! ' + name(x) + ' shiny en ' + fmt(x.n) + ' rencontres');
     persist(); renderNav(); render();
+  }
+  function resume(id) {
+    const x = all()[id], undo = H.resume(x);
+    if (undo) setRec(x.v, x.sp, undo);
+    local().cur = id; local().tab = 'hunt';
+    persist(); closeModal(); renderNav(); render();
+  }
+
+  // ---------------------------------------------------------------- mes shiny
+  // Pokémon d'une case du Pokédex : « 25 », « f10101 » (forme) ou « g25 » (femelle)
+  function monOf(key) {
+    if (key[0] === 'f') {
+      const f = S.core.forms[key.slice(1)];
+      const sid = f && Object.keys(S.core.species).find((id) => S.core.species[id].vars.some((p) => S.core.pokemon[p].forms.includes(f.id)));
+      return sid ? { spr: f.spr, name: S.core.species[sid].fr, form: f.fname || f.name } : null;
+    }
+    const female = key[0] === 'g', sid = female ? key.slice(1) : key;
+    return S.core.species[sid] && S.defForm[sid] ? { spr: S.defForm[sid].spr, name: S.core.species[sid].fr + (female ? ' ♀' : ''), female } : null;
+  }
+  function shinyDialog(x) {
+    openModal(h('h3', null, monOf(x.key).name + ' shiny'), h('p', null, vName(x.v) + ' : ' + fmt(x.n) + ' rencontres' + (x.at ? ', trouvé le ' + new Date(x.at).toLocaleDateString('fr-FR') : '') + '.'),
+      h('div', { class: 'modal-actions modal-row' }, h('button', { class: 'ghost', onclick: () => resume(x.id) }, 'Reprendre la chasse'), h('button', { class: 'ghost', onclick: () => countDialog(x.id) }, 'Corriger le nombre'),
+        h('button', { class: 'ghost', onclick: () => removeDialog(x.id) }, 'Supprimer'), h('button', { class: 'primary', onclick: closeModal }, 'Fermer')));
+  }
+  function renderMine(content, mine) {
+    if (!mine.length) { content.append(h('div', { class: 'box muted' }, 'Aucun shiny pour l\'instant. Ceux de tes chasses terminées et ceux cochés dans le Pokédex apparaîtront ici.')); return; }
+    content.append(h('div', { class: 'shiny-grid' }, mine.map((x) => {
+      const m = monOf(x.key);
+      return h(x.id ? 'button' : 'div', { class: 'shiny-card', onclick: x.id ? () => shinyDialog(x) : null }, img(m.spr, true, m.female, m.name + ' shiny'), h('b', null, m.name), m.form ? h('small', null, m.form) : null, h('small', null, vName(x.v)),
+        x.id ? h('span', null, h('span', { 'data-hunt': x.id }, fmt(x.n)), ' rencontres') : h('small', null, 'coché dans le Pokédex'), x.at ? h('small', null, new Date(x.at).toLocaleDateString('fr-FR')) : null);
+    })));
   }
 
   function render() {
     $('banner').classList.add('hidden');
     $('title').textContent = 'Chasse shiny';
-    $('subtitle').textContent = 'Choisis ta cible, puis +1 à chaque rencontre ou reset.';
+    const mine = H.shinies(S.save.tracking).filter((x) => S.core.games[x.v] && monOf(x.key)), onMine = local().tab === 'mine';
+    $('subtitle').textContent = onMine ? 'Tous les shiny que tu as eus.' : 'Choisis ta cible, puis +1 à chaque rencontre ou reset.';
     $('progress').innerHTML = ''; $('tabs').innerHTML = '';
+    for (const [key, label] of [['hunt', 'Chasses en cours'], ['mine', 'Mes shiny (' + fmt(mine.length) + ')']]) $('tabs').append(h('button', { class: 'tab' + (onMine === (key === 'mine') ? ' active' : ''), onclick: () => { local().tab = key; persist(); render(); } }, label));
     for (const id of ['toolbar', 'chips', 'legend']) $(id).classList.add('hidden');
     clearInterval(S.honeyTimer);
     S.toolTurn = (S.toolTurn || 0) + 1; // annule un outil encore en chargement
     const content = $('content'), id = current(), x = all()[id];
-    local().cur = id; // la chasse affichée reste la même quand l'ordre de la liste change
     content.innerHTML = '';
+    if (onMine) { renderMine(content, mine); return; }
+    local().cur = id; // la chasse affichée reste la même quand l'ordre de la liste change
     for (const y of Object.values(all())) for (const k of ['mode', 'pause', 'snd', 'img']) delete y[k]; // restes des anciens comptages automatiques
     content.append(h('div', { class: 'hunt-list' }, list().map(([k, y]) => h('button', { class: 'hunt-item' + (k === id ? ' active' : ''), onclick: () => { local().cur = k; persist(); render(); } },
-      img(S.defForm[y.sp].spr, true, false, ''), h('span', null, name(y) + (y.done ? ' ✓' : ''), h('small', null, S.core.games[y.v].name)), h('b', { 'data-hunt': k }, fmt(y.n)))),
+      img(S.defForm[y.sp].spr, true, false, ''), h('span', null, name(y), h('small', null, S.core.games[y.v].name)), h('b', { 'data-hunt': k }, fmt(y.n)))),
       h('button', { class: 'hunt-item', onclick: createDialog }, '+ Nouvelle chasse')));
     if (!x) { content.append(h('div', { class: 'box muted' }, 'Aucune chasse en cours. Crée-en une pour commencer à compter.')); return; }
     content.append(h('div', { class: 'hunt-main' },
       img(S.defForm[x.sp].spr, true, false, name(x) + ' shiny'), h('h2', null, name(x)), h('div', { class: 'muted' }, vName(x.v)),
       h('button', { class: 'hunt-count', title: 'Corriger le compteur', 'data-hunt': id, onclick: () => countDialog(id) }, fmt(x.n)), h('div', { class: 'muted' }, 'rencontres'),
       h('div', { class: 'hunt-btns' }, h('button', { onclick: () => add(id, -1) }, '−1'), h('button', { class: 'plus', onclick: () => add(id, 1) }, '+1')),
-      h('div', { class: 'hunt-foot' }, h('button', { class: 'ghost', onclick: () => found(id) }, x.done ? 'Reprendre la chasse' : 'Shiny trouvé !'), h('button', { class: 'ghost', onclick: () => removeDialog(id) }, 'Supprimer'))));
-    if (window.api.gameWindows && !x.done) content.append(watchBox(id)); // PC seulement
+      h('div', { class: 'hunt-foot' }, h('button', { class: 'ghost', onclick: () => found(id) }, 'Shiny trouvé !'), h('button', { class: 'ghost', onclick: () => removeDialog(id) }, 'Supprimer'))));
+    if (window.api.gameWindows) content.append(watchBox(id)); // PC seulement
   }
   return { render };
 })();

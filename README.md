@@ -54,7 +54,7 @@ Les sprites sont chargés depuis le dépôt PokeAPI sur GitHub (connexion néces
 
 - **Outils** : Équipes et Combat (voir plus haut), arbres à Coup d'Boule d'Or / Argent / Cristal (carte avec les arbres rares selon l'ID dresseur) et arbres à Miel de Diamant / Perle / Platine (arbres à Goinfrex, chances, minuteur, et sur émulateur : avancer l'heure du PC de 6h10 puis la remettre).
 
-- **Chasse shiny** : un compteur par Pokémon cherché (+1 / −1), synchronisé entre PC et téléphone (les +1 des deux appareils s'additionnent). Sur PC, +1 automatique en lisant la phrase de rencontre dans la fenêtre du jeu (émulateur ou carte d'acquisition, jeux en français ou en anglais).
+- **Chasse shiny** : un compteur par Pokémon cherché (+1 / −1), synchronisé entre PC et téléphone (les +1 des deux appareils s'additionnent). Sur PC, +1 automatique en lisant la phrase de rencontre dans la fenêtre du jeu (émulateur ou carte d'acquisition, jeux en français ou en anglais). Un onglet garde la trace de tous les shiny obtenus.
 
 - **Défi du Prof. Chen** (onglet dans chaque jeu) : les Pokémon à attraper avant chaque badge, d'après les listes de Mewlax (r/ProfessorOak), avec avancement par partie. Import : `tools/import_oak.py`.
 

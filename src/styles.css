@@ -467,3 +467,10 @@ table.t.honey-table td { vertical-align: middle; }
 .hunt-wins button { padding: 6px; background: var(--bg3); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
 .hunt-wins img { width: 100%; height: 90px; object-fit: contain; display: block; }
 .hunt-wins span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.shiny-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.shiny-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; text-align: center; background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); }
+button.shiny-card { cursor: pointer; }
+button.shiny-card:hover { border-color: var(--shiny); }
+.shiny-card img { width: 96px; height: 96px; object-fit: contain; }
+.shiny-card small { color: var(--muted); }
+.shiny-card > span { color: var(--shiny); font-weight: 600; }
