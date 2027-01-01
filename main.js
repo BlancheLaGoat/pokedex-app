@@ -1,5 +1,5 @@
 // Processus principal Electron : fenêtre, lecture des données, sauvegarde du suivi.
-const { app, BrowserWindow, ipcMain, shell, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, dialog, desktopCapturer } = require('electron');
 // electron-updater est optionnel en développement : si le module manque (npm install pas relancé), l'appli démarre quand même
 let autoUpdater = null;
 try { ({ autoUpdater } = require('electron-updater')); } catch { console.warn('electron-updater absent : lance « npm install » pour activer les mises à jour'); }
@@ -48,6 +48,7 @@ function createWindow() {
   });
   mainWin = win;
   win.on('close', (e) => askRestoreClock(win, e));
+  win.webContents.session.setDisplayMediaRequestHandler(giveGameWindow);
   win.loadFile(path.join(__dirname, 'src', 'index.html'));
   // Les liens externes s'ouvrent dans le navigateur
   win.webContents.setWindowOpenHandler(({ url }) => {
@@ -143,6 +144,33 @@ ipcMain.handle('gamesave:open', async () => {
   const st = await fs.promises.stat(filePaths[0]);
   if (st.size > 4 * 1024 * 1024) return { name: path.basename(filePaths[0]), tooBig: true };
   return { name: path.basename(filePaths[0]), data: await fs.promises.readFile(filePaths[0]) };
+});
+
+// Chasse shiny : +1 automatique en lisant le texte de la fenêtre du jeu choisie par le joueur
+let reader = null;
+let gameSource = null;
+ipcMain.handle('game:windows', async () => {
+  const own = mainWin.getMediaSourceId();
+  const list = await desktopCapturer.getSources({ types: ['window'], thumbnailSize: { width: 240, height: 150 } });
+  return list.filter((s) => s.id !== own && !s.thumbnail.isEmpty()).map((s) => ({ id: s.id, name: s.name, thumb: s.thumbnail.toDataURL() }));
+});
+ipcMain.handle('game:choose', (_e, id) => { gameSource = typeof id === 'string' && id.startsWith('window:') ? id : null; });
+// l'appli ne reçoit que la fenêtre choisie juste avant, une seule fois
+function giveGameWindow(_req, callback) {
+  const id = gameSource;
+  gameSource = null;
+  callback(id ? { video: { id, name: '' } } : null);
+}
+ipcMain.handle('game:read', (_e, png) => {
+  if (!reader) reader = require('./reader').createTextReader();
+  mainWin.webContents.setBackgroundThrottling(false); // continue de compter derrière la fenêtre du jeu
+  return reader.read(png);
+});
+ipcMain.handle('game:stop', async () => {
+  mainWin.webContents.setBackgroundThrottling(true);
+  const r = reader;
+  reader = null;
+  if (r) await r.stop();
 });
 
 ipcMain.handle('journal:open', async () => {

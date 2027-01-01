@@ -26,9 +26,15 @@
       "main.js",
       "preload.js",
       "clock.js",
+      "reader.js",
       "src/**/*",
       "data/**/*",
-      "journal/**/*"
+      "journal/**/*",
+      "!node_modules/@tesseract.js-data/eng/4.0.0/**",
+      "!node_modules/tesseract.js/dist/**",
+      "!node_modules/tesseract.js/{docs,scripts}/**",
+      "!node_modules/tesseract.js-core/*.wasm.js",
+      "!node_modules/tesseract.js-core/*-lstm.*"
     ],
     "win": {
       "target": "nsis",
@@ -53,7 +59,9 @@
     ]
   },
   "dependencies": {
-    "electron-updater": "^6.8.9"
+    "@tesseract.js-data/eng": "^1.0.0",
+    "electron-updater": "^6.8.9",
+    "tesseract.js": "^7.0.0"
   },
   "repository": {
     "type": "git",
